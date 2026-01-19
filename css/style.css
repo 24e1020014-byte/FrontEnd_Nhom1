@@ -1,0 +1,243 @@
+/* 1. IMPORT FONT */
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Jost:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Mulish:wght@300;400;600;700;800&display=swap&subset=vietnamese');
+
+:root {
+    --bg-color: #ffffff; --text-primary: #5d3324; --text-accent: #9c281e;  
+    --font-serif: 'EB Garamond', serif; 
+    --font-sans: 'Jost', sans-serif;           
+    --font-product: 'Be Vietnam Pro', sans-serif; 
+    --font-price: 'Mulish', sans-serif;        
+    --footer-bg-orange: #d34b2c;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background-color: var(--bg-color); font-family: var(--font-sans); color: var(--text-primary); overflow-x: hidden; line-height: 1.5; }
+a { text-decoration: none; color: inherit; transition: 0.3s; } ul { list-style: none; } img { width: 100%; display: block; }
+
+/* HEADER & NAV */
+.announcement-bar { background-color: #d34b2c; color: white; padding: 2px 0; font-size: 11px; letter-spacing: 2px; font-weight: 500; overflow: hidden; white-space: nowrap; font-family: var(--font-sans); }
+.marquee-content { display: inline-block; animation: marquee 20s linear infinite; } @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+header { position: sticky; top: 0; z-index: 1000; background-color: rgba(255, 255, 255, 0.95); padding: 15px 40px; border-bottom: 1px solid rgba(0,0,0,0.05); transition: all 0.3s ease; }
+.header-inner { display: flex; align-items: center; width: 100%; margin: 0 auto; max-width: 1440px; }
+header.scrolled { padding: 10px 40px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); background-color: rgba(255, 255, 255, 0.98); }
+.logo { margin-right: auto; } .logo img { height: 40px; width: auto; display: block; }
+.main-nav { display: flex; align-items: center; } .main-nav ul { display: flex; gap: 25px; margin: 0; padding: 0; margin-right: 40px; }
+.main-nav a { font-family: var(--font-sans); font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 400; color: var(--text-primary); position: relative; padding: 5px 0; }
+.main-nav ul a:hover, .main-nav ul a.active { color: var(--text-accent); }
+.header-actions { display: flex; align-items: center; gap: 15px; font-family: var(--font-sans); font-size: 13px; font-weight: 400; }
+.cart-icon { display: block; margin-left: 10px; width: 50px; height: auto; } .mobile-menu-btn { display: none; cursor: pointer; font-size: 24px; }
+
+/* HERO & INTRO */
+.hero-section { position: relative; width: 100%; margin-bottom: 0; } .hero-content { position: absolute; bottom: 10%; left: 5%; }
+.btn-white { background: #fff; color: #000; padding: 15px 35px; font-family: var(--font-sans); font-size: 11px; letter-spacing: 2px; font-weight: 400; display: inline-block; text-transform: uppercase; }
+.btn-white:hover { background: var(--text-accent); color: white; }
+.intro-section { text-align: center; padding: 40px 30px; }
+.bakes-heading { font-family: var(--font-serif); font-size: 42px; font-weight: 400; color: #70120f; margin-bottom: 50px; letter-spacing: -0.5px; }
+.bakes-subheading { font-family: var(--font-sans); font-size: 15px; font-weight: 400; letter-spacing: 2.5px; text-transform: uppercase; color: #70120f; margin: 0; }
+.intro-line { width: 30px; height: 3px; background-color: #e6c4c0; margin: 15px auto 0; opacity: 0.8; }
+
+/* --- GRID SYSTEM --- */
+.container { max-width: 1380px; margin: 0 auto; padding: 0 20px; } 
+.collection-section { margin-bottom: 0; padding-bottom: 60px; }
+.product-grid { display: grid; gap: 20px; margin-bottom: 30px; } 
+.col-3 { grid-template-columns: repeat(3, 1fr); }
+.col-4 { grid-template-columns: repeat(4, 1fr); }
+.product-item { text-align: center; cursor: pointer; position: relative; }
+
+/* --- PRODUCT CARD STYLES --- */
+.p-img { position: relative; width: 100%; margin-bottom: 10px; overflow: hidden; background-color: #f5f5f5; }
+/* Tỷ lệ ảnh mặc định (bánh kem, tết) */
+.col-3 .p-img { aspect-ratio: 1 / 1; }
+/* Tỷ lệ ảnh French Pastries & Baked Goods (nhỏ hơn) */
+.col-4 .p-img, .french-grid .p-img { aspect-ratio: 10 / 11; }
+
+.img-slide { width: 100%; height: 100%; object-fit: cover; display: block; position: absolute; top: 0; left: 0; opacity: 0; transition: opacity 0.5s ease; z-index: 1; }
+.img-slide:nth-of-type(2) { opacity: 1; z-index: 2; } 
+.img-slide.active { opacity: 1 !important; z-index: 5; }
+
+/* Story Progress */
+.story-progress { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; gap: 4px; z-index: 50; height: 2px; opacity: 0; transition: opacity 0.3s ease; pointer-events: none; }
+.product-item:hover .story-progress { opacity: 1; }
+.story-progress .bar { flex: 1; background-color: rgba(255, 255, 255, 0.3); border-radius: 10px; overflow: hidden; position: relative; }
+.story-progress .bar::after { content: ''; position: absolute; top: 0; left: 0; bottom: 0; width: 0%; background-color: #ffffff; transition: none; }
+.story-progress .bar.active::after { width: 100%; transition: width 2s linear; }
+.story-progress .bar.filled::after { width: 100%; transition: none; }
+
+/* Add to Cart Button */
+.add-to-cart-btn { position: absolute; bottom: 15px; left: 50%; width: 92%; transform: translateX(-50%) translateY(20px); padding: 12px 0; background-color: #ffffff; font-family: var(--font-sans); color: #5d3324; border: none; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; opacity: 0; z-index: 20; cursor: pointer; transition: all 0.4s ease; }
+.product-item:hover .add-to-cart-btn { opacity: 1; transform: translateX(-50%) translateY(0); }
+.add-to-cart-btn:hover { opacity: 0.8 !important; }
+
+/* Badges */
+.product-badge { position: absolute; top: 10px; right: 10px; background-color: #ffffff; padding: 4px 8px; font-family: var(--font-sans); font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: #000; z-index: 30; transition: opacity 0.3s ease; pointer-events: none; }
+.product-item:hover .product-badge { opacity: 0; }
+
+/* Product Info - ĐÃ SỬA FONT CHO GIỐNG MẪU (ĐẬM HƠN) */
+.p-info { padding-top: 5px; text-align: center; }
+.p-info h3 { 
+    font-family: var(--font-product); 
+    font-size: 16px; 
+    font-weight: 700; /* Đổi từ 600 lên 700 (Bold) */
+    margin-bottom: 4px; 
+    color: #340c0c; /* Đen tuyền */
+    letter-spacing: 0.2px; 
+    text-transform: none; 
+    line-height: 1.3; 
+}
+.price { 
+    font-family: var(--font-price); 
+    font-size: 15px; 
+    color: #310b0b; /* Đổi từ xám sang Đen tuyền */
+    font-weight: 200; /* Đổi từ 400 lên 700 (Bold) */
+    letter-spacing: 0px; 
+}
+.price .sale-price { color: #d34b2c; font-weight: 700; margin-right: 8px; }
+.price .old-price { text-decoration: line-through; color: #999; font-size: 13px; font-weight: 400; }
+
+/* Headings */
+.sub-heading { text-align: center; font-size: 15px; letter-spacing: 2.5px; text-transform: uppercase; color: #70120f; margin: 60px 0 30px; position: relative; font-family: var(--font-sans); font-weight: 400; }
+.sub-heading::after { content: ''; display: block; width: 30px; height: 3px; background-color: #e6c4c0; margin: 15px auto 0; opacity: 0.8; }
+.bg-cream { background-color: #f9f5f0; }
+
+/* --- SECTION: ÍT NGỌT NHẤT (STATIC IMAGES) --- */
+.static-grid .p-img { 
+    aspect-ratio: 10 / 11; 
+    margin-bottom: 20px; /* Tăng khoảng cách từ ảnh xuống chữ */
+} 
+.static-grid img { width: 100%; height: 100%; object-fit: cover; }
+
+/* 1. Tiêu đề nhỏ (KHÔNG HƯƠNG LIỆU...) - GIỐNG MẪU TÍCH XANH */
+/* --- SỬA LẠI ĐOẠN NÀY ĐỂ GIỐNG WEB GỐC --- */
+
+/* Tiêu đề mục tĩnh (KHÔNG HƯƠNG LIỆU...) */
+.info-block h4 { 
+    font-family: var(--font-serif); /* QUAN TRỌNG: Dùng font có chân (EB Garamond) */
+    font-size: 20px;                /* Tăng kích thước lên một chút cho dễ đọc */
+    letter-spacing: 0.5px;          /* Giãn chữ ít lại để chữ kết dính đẹp hơn */
+    text-transform: uppercase;       
+    margin-bottom: 10px;             
+    color: var(--text-heading);     /* Màu đỏ mận (#70120f) */
+    font-weight: 500;               /* Độ đậm vừa phải, đừng để 700 */
+    line-height: 1.3;
+}
+
+/* Nội dung bên dưới (Bánh của Bakes...) giữ nguyên font không chân cho dễ đọc */
+.info-block p { 
+    font-family: var(--font-body); 
+    font-size: 17px;                 
+    color: var(--text-primary); /* Nâu đậm */                  
+    line-height: 1.6;                
+    max-width: 100%;                  
+    margin: 0 auto;                  
+}
+/* --- SECTION: LOCATIONS (ĐỊA ĐIỂM) --- */
+.locations-section { width: 100%; }
+.location-row { display: flex; width: 100%; height: 500px; /* Chiều cao cố định cho 1 hàng */ }
+.location-row.reverse { flex-direction: row-reverse; } /* Đảo chiều cho hàng chẵn */
+
+.loc-text, .loc-img { flex: 1; width: 50%; }
+.loc-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.loc-text { display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 40px; background-color: #fff; text-align: center; }
+.loc-title { 
+    font-size: 15px; letter-spacing: 2.5px; text-transform: uppercase; color: #70120f; margin-bottom: 20px; position: relative; font-family: var(--font-sans); font-weight: 400; 
+}
+.loc-title::after { content: ''; display: block; width: 30px; height: 3px; background-color: #e6c4c0; margin: 15px auto 0; opacity: 0.8; }
+
+.loc-details p { font-family: var(--font-product); font-size: 14px; color: #70120f; line-height: 1.8; margin-bottom: 0; }
+.loc-details strong { font-weight: 600; color: #70120f; }
+
+/* --- SECTION: FEATURES (ICONS) --- */
+.features-section { padding: 80px 20px; text-align: center; max-width: 1200px; margin: 0 auto; }
+.feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.feature-item { padding: 0 10px; }
+.feature-icon { width: 40px; height: auto; margin: 0 auto 20px; display: block; }
+.feature-item h4 { 
+    font-family: var(--font-serif); /* Đổi sang font có chân (EB Garamond) */
+    font-size: 16px;                /* Tăng kích thước chữ lên */
+    letter-spacing: 0.5px;          /* Giãn chữ ít lại */
+    text-transform: uppercase;      /* Viết hoa */
+    margin-bottom: 15px; 
+    color: var(--text-heading);     /* Màu nâu đỏ (#70120f) */
+    font-weight: 500;               /* Độ đậm vừa phải */
+    line-height: 1.3;
+}
+.feature-item p { font-family: var(--font-product); font-size: 13px; color: #822929; line-height: 1.6; }
+
+/* --- FOOTER (NEW LAYOUT 7:3 FIXED) --- */
+footer { padding: 0; margin-top: 0; background: #fff; border-top: 1px solid #eee; }
+.main-footer { 
+    display: flex; 
+    width: 100%; 
+    flex-wrap: nowrap; /* QUAN TRỌNG: Ngăn chặn vỡ giao diện */
+}
+
+/* Bên trái 70% */
+.footer-content { width: 60%; padding: 60px 40px; display: flex; justify-content: space-between; background-color: #f9f5f0; }
+.f-col { flex: 1; padding-right: 20px; }
+
+.f-title { 
+    font-family: var(--font-serif); /* Đổi sang font có chân (EB Garamond) */
+    font-size: 15px;                /* Tăng kích thước lên một chút */
+    font-weight: 500;               /* Độ đậm vừa phải */
+    letter-spacing: 0.5px;          /* Giãn chữ ít lại để nét chữ liền mạch */
+    text-transform: uppercase; 
+    margin-bottom: 25px; 
+    color: #160c0c     /* Màu nâu đỏ */
+}
+.f-text p { font-family: var(--font-price); font-size: 13px; color: #333; line-height: 1.8; margin-bottom: 10px; }
+.f-text strong { font-family: var(--font-price); font-weight: 700; color: #000; }
+
+/* Email hover effect */
+.f-link { color: #333; text-decoration: underline; transition: 0.3s; }
+.f-link:hover { text-decoration: none; }
+
+/* Bên phải 30% - Màu cam */
+.footer-newsletter { 
+    width: 40%; 
+    background-color: var(--footer-bg-orange); 
+    color: white; 
+    padding: 60px 40px; 
+    display: flex; 
+    flex-direction: column; 
+    justify-content: flex-start; /* QUAN TRỌNG: Căn nội dung lên đầu để thẳng hàng với Logo */
+}
+
+.newsletter-content h3 { 
+    font-family: var(--font-serif); 
+    font-size: 35px; 
+    font-weight: 400; 
+    margin-top: 0; /* QUAN TRỌNG: Xóa khoảng trống thừa phía trên để bằng hàng với Logo */
+    margin-bottom: 20px; 
+    line-height: 1.2; 
+}
+.newsletter-content p { font-family: var(--font-price); font-size: 30px; line-height: 1.6; }
+.newsletter-content a { color: white; text-decoration: underline; font-weight: 600; }
+.newsletter-content a:hover { text-decoration: none; }
+
+/* Bottom Bar */
+.footer-bottom-bar { display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; border-top: 1px solid #f0f0f0; background: #fff; }
+.lang-switcher { position: relative; font-family: var(--font-sans); font-size: 11px; letter-spacing: 1px; cursor: pointer; text-transform: uppercase; }
+.lang-current:hover { color: var(--text-accent); }
+/* Dropdown mockup (hiện khi hover) */
+.lang-dropdown { display: none; position: absolute; bottom: 100%; left: 0; background: white; border: 1px solid #eee; padding: 10px; min-width: 100px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+.lang-switcher:hover .lang-dropdown { display: block; }
+.lang-dropdown div { padding: 5px 0; color: #999; }
+.lang-dropdown div.active { color: #000; font-weight: 600; }
+
+.copyright { font-family: var(--font-sans); font-size: 10px; letter-spacing: 2px; color: #999; text-transform: uppercase; }
+
+/* Responsive */
+@media (max-width: 992px) { 
+    .main-nav { display: none; } 
+    .mobile-menu-btn { display: block; margin-right: 20px;} 
+    .col-4, .col-3, .feature-grid { grid-template-columns: repeat(2, 1fr); }
+    .main-footer, .location-row { flex-direction: column !important; height: auto; }
+    .footer-content, .footer-newsletter, .loc-text, .loc-img { width: 100%; }
+    .loc-img { height: 300px; }
+}
+@media (max-width: 768px) { 
+    .col-3, .col-4, .feature-grid { grid-template-columns: 1fr; } 
+    .footer-content { flex-direction: column; gap: 30px; }
+    .hero-content { left: 50%; transform: translateX(-50%); width: 100%; text-align: center; } 
+}

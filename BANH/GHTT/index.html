@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giỏ Hàng của bạn - Bakes Saigon</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+</head>
+
+<body>
+
+    <div class="promo-banner">
+        <div class="marquee-inner">
+            <span>FREESHIP 50K & BIRTHDAY KIT FOR YOUR SPECIAL DAY! </span>
+            <span>FREESHIP 50K & BIRTHDAY KIT FOR YOUR SPECIAL DAY! </span>
+            <span>FREESHIP 50K & BIRTHDAY KIT FOR YOUR SPECIAL DAY! </span>
+            <span>FREESHIP 50K & BIRTHDAY KIT FOR YOUR SPECIAL DAY! </span>
+            <span>FREESHIP 50K & BIRTHDAY KIT FOR YOUR SPECIAL DAY! </span>
+            <span>FREESHIP 50K & BIRTHDAY KIT FOR YOUR SPECIAL DAY! </span>
+        </div>
+    </div>
+
+    <header class="main-header">
+        <div class="logo">B A K E S</div>
+        <nav class="main-nav">
+            <ul class="nav-list">
+                <li><a href="#">A FRIENDLY CHRISTMAS</a></li>
+                <li><a href="#">TẾT 2026</a></li>
+                <li><a data-i18n="BÁNH SINH NHẬT" href="#">BÁNH SINH NHẬT</a></li>
+                <li class="has-dropdown"><a data-i18n="ĐẶT HÀNG TRƯỚC" href="#">ĐẶT HÀNG TRƯỚC</a>
+                    <div class="mega-menu">
+
+                        <div class="menu-column">
+                            <span data-i18n="BÁNH NƯỚNG" class="column-title">BÁNH NƯỚNG</span>
+                            <hr>
+                        </div>
+
+                        <div class="menu-column">
+                            <span data-i18n="BÁNH SINH NHẬT" class="column-title">BÁNH SINH NHẬT</span>
+                            <hr>
+                        </div>
+
+                        <div class="menu-column">
+                            <span data-i18n="BÁNH NGỌT PHÁP" class="column-title">BÁNH NGỌT PHÁP</span>
+                            <hr>
+                        </div>
+
+                        <div class="menu-column">
+                            <span data-i18n="COMBO/GIFT" class="column-title">COMBO/GIFT</span>
+                            <hr>
+                        </div>
+
+                        <div class="menu-column drink-menu">
+                            <span data-i18n="ĐỒ UỐNG" class="column-title">ĐỒ UỐNG</span>
+                            <hr>
+                            <ul>
+                                <li><a data-i18n="Cà Phê" href="#">Cà Phê</a></li>
+                                <li><a data-i18n="Trà" href="#">Trà</a></li>
+                                <li><a data-i18n="Trà Sữa Hương Vị" href="#">Trà Sữa Hương Vị</a></li>
+                                <li><a data-i18n="Nước Ép" href="#">Nước Ép</a></li>
+                            </ul>
+                        </div>
+
+                    </div>
+                </li>
+                <li class="has-dropdown"><a data-i18n="VỀ BAKES" href="#">VỀ BAKES</a></li>
+            </ul>
+        </nav>
+        <div class="header-icons">
+            <li class="lang-dropdown has-dropdown">
+                <span class="lang-switch-main">EN</span>
+                <ul class="lang-submenu">
+                    <li><a href="#" class="lang-vn">VN</a></li>
+                </ul>
+            </li>
+            <a href="#" class="cart-icon-header">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M5 9C5 7.89543 5.89543 7 7 7H17C18.1046 7 19 7.89543 19 9V19C19 20.1046 18.1046 21 17 21H7C5.89543 21 5 20.1046 5 19V9Z"
+                        stroke="#915744" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M9 7V5C9 3.34315 10.3431 2 12 2C13.6569 2 15 3.34315 15 5V7" stroke="#915744"
+                        stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </a>
+            <button class="menu-toggle">☰</button>
+        </div>
+    </header>
+
+    <main class="cart-page">
+        <div class="cart-container">
+            <h1 data-i18n="Giỏ hàng của bạn" class="cart-title">Giỏ hàng của bạn</h1>
+
+            <div class="cart-table-wrapper">
+                <div class="cart-header">
+                    <span class="header-item item-product">
+                        <a data-i18n="TIẾP TỤC MUA" href="#" onclick="history.back(); return false;"
+                            class="continue-shopping-link-small">❮ TIẾP TỤC MUA</a>
+                    </span>
+                    <span data-i18n="GIÁ" class="header-item item-price">GIÁ</span>
+                    <span data-i18n="SỐ LƯỢNG" class="header-item item-quantity">SỐ LƯỢNG</span>
+                    <span data-i18n="TỔNG CỘNG" class="header-item item-total">TỔNG CỘNG</span>
+                </div>
+
+                <div class="cart-item">
+                    <div class="item-details item-product">
+                        <div class="product-info-wrapper">
+                            <img src="img/aiyu-jelly-lemon-iced-tea-691066.webp" alt="Trà Chanh Thạch Aiyu"
+                                class="product-image">
+                            <div class="product-text">
+                                <span data-i18n="Trà Chanh Thạch Aiyu" class="product-name">Trà Chanh Thạch Aiyu</span>
+                                <span class="product-variant">320ML</span>
+                                <span data-i18n="BỎ" class="product-note">BỎ</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="item-price">
+                        <span class="unit-price-value" data-unit-price="68000">68.000₫</span>
+                    </div>
+                    <div class="item-quantity">
+                        <div class="quantity-control">
+                            <button class="qty-btn minus">-</button>
+                            <input type="text" value="1" class="qty-input">
+                            <button class="qty-btn plus">+</button>
+                        </div>
+                    </div>
+                    <div class="item-total">
+                        <span class="item-total-value">68.000₫</span>
+                    </div>
+                </div>
+
+                <hr class="cart-divider">
+            </div>
+            <div class="cart-footer">
+                <div class="cart-summary">
+                    <p class="cart-total-value">
+                        <span data-i18n="TỔNG">TỔNG</span>
+                        <span class="grand-total-value">68.000 VND
+                    </p>
+                    <p data-i18n="Vận chuyển & thuế được tính khi thanh toán" class="shipping-note">
+                        Vận chuyển & thuế được tính khi thanh toán
+                    </p>
+                </div>
+
+                <div class="cart-actions">
+                    <a data-i18n="Cập Nhật Giỏ Hàng" href="#" class="update-cart-btn">Cập Nhật Giỏ Hàng</a>
+                    <button data-i18n="THỦ TỤC THANH TOÁN" class="checkout-btn">THỦ TỤC THANH TOÁN</button>
+                </div>
+            </div>
+
+            <div class="delivery-section">
+                <div class="delivery-container">
+                    <h3 class="delivery-title">Pick a Date</h3>
+
+                    <div id="inline-calendar"></div>
+
+                    <div class="time-picker-wrapper">
+                        <select id="delivery-time" class="time-select" disabled>
+                            <option value="" selected disabled>Pick a Time</option>
+                            <option value="09:00 AM">09:00 AM</option>
+                            <option value="10:00 AM">10:00 AM</option>
+                            <option value="11:00 AM">11:00 AM</option>
+                            <option value="12:00 PM">12:00 PM</option>
+                            <option value="01:00 PM">01:00 PM</option>
+                            <option value="02:00 PM">02:00 PM</option>
+                            <option value="03:00 PM">03:00 PM</option>
+                            <option value="04:00 PM">04:00 PM</option>
+                            <option value="05:00 PM">05:00 PM</option>
+                            <option value="06:00 PM">06:00 PM</option>
+                            <option value="07:00 PM">07:00 PM</option>
+                            <option value="08:00 PM">08:00 PM</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <footer class="bakes-footer">
+        <div class="footer-content-wrapper">
+            <div class="footer-col about-bakes">
+                <div class="footer-logo">
+                    <img src="/img/monogramz-01.avif" alt="Bakes Logo">
+                </div>
+                <h3>ABOUT BAKES</h3>
+                <p>Bakes is a French pâtisserie that believes pastry should be like <i>love</i>: exciting, thoughtful,
+                    honest.</p>
+                <p>The rest is just packaging.</p>
+            </div>
+
+            <div class="footer-col customer-service">
+                <h3>CUSTOMER SERVICE</h3>
+                <p>Hotline: +84 902 77 42 44
+                    <br>Brand Partners: +84 909 55 88 49
+                    <br>(Mon - Fri, 09:00 - 18:00)
+                    <br>Email: team@bakes-saigon.com
+                </p>
+            </div>
+
+            <div class="footer-col visit-us">
+                <h3>VISIT US</h3>
+                <p><strong>Bakes Thao Dien</strong><br>Bakery, Patisserie16<br>Thao Dien, District 2, HCMC</p>
+                <p><strong>Bakes Turtle Lake</strong><br>Bakery, Patisserie16<br>47B Tran Cao Van, District 3, HCMC</p>
+                <p><strong>Bakes Phu My Hung</strong><br>Bakery, Patisserie16<br>169 Nguyen Duc Canh, District 7, HCMC
+                </p>
+            </div>
+
+            <div class="footer-col bakes-club">
+                <h2 class="guide-follow">Join Bakes Club</h2>
+                <p class="guide-follow">Get the occasional news and special offers only for our members by following</p>
+                <p><a href="#" class="zalo-link">Bakes Zalo Official Account</a></p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="language-selector">
+                <span class="lang-text">TIẾNG VIỆT</span> <span class="lang-icon">⌵</span>
+            </div>
+            <div class="copyright">
+                © BAKES SAIGON 2025 GỬI LỜI NHẮN ĐẾN BAKES .
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/vn.js"></script>
+
+    <script src="script.js"></script>
+    <script src="quantity.js"></script>
+</body>
+
+</html>

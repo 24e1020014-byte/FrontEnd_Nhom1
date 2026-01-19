@@ -1,0 +1,1059 @@
+/* RESET CƠ BẢN */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+    background-color: #fff;
+    color: #333;
+    line-height: 1.5;
+}
+
+/* Tổng thể Header */
+.checkout-header {
+    padding: 15px 0; /* Chỉ để padding trên dưới */
+    border-bottom: 1px solid #eee;
+    background: #fff;
+}
+
+/* Container chứa nội dung */
+.header-container {
+   max-width: 1100px;    /* Đảm bảo chiều rộng khớp với phần thân trang */
+    margin: 0 auto;
+    padding: 0 20px;      /* Khoảng cách lề nhẹ hai bên */
+    display: flex;
+    justify-content: space-between; /* Đẩy chữ sang TRÁI và icon sang PHẢI */
+    align-items: center;  /* Căn giữa theo chiều dọc */
+}
+
+/* Tiêu đề chính */
+.header-container h1 {
+    font-size: 1.4rem;
+    margin: 0;
+    margin-left: 30px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: #333;
+    text-transform: uppercase;
+}
+
+/* Icon túi bên phải */
+.cart-icon-link {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    margin-right: 60px;
+    transition: opacity 0.2s ease;
+}
+
+/* Hiệu ứng Hover cho icon */
+/* Hiệu ứng Hover - ĐÃ SỬA LỖI */
+.cart-icon-link:hover {
+    transform: scale(1.1); /* Chỉ phóng to, không dùng translateY vì icon đang ở luồng tự nhiên */
+    opacity: 0.8;
+}
+
+/* CONTAINER CHIA ĐÔI 50/50 - TRÀN MÀN HÌNH */
+.checkout-container {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* CỘT TRÁI (NHẬP LIỆU) - NỀN TRẮNG */
+.checkout-form {
+   flex: 6; 
+    background-color: #ffffff;
+    padding: 20px 0;
+}
+
+.form-inner-content {
+    width: 100%;
+    max-width: 760px;
+    padding-right: 0; 
+    padding-left: 260px; 
+    transform: translateY(-5px) ;
+}
+
+/* CỘT PHẢI (TÓM TẮT ĐƠN HÀNG) - NỀN XÁM */
+.order-summary {
+    flex: 4;
+    background-color: #fafafa;
+    border-left: 1px solid #e1e1e1;
+    padding: 40px 10% 40px 2%;
+    /* Đảm bảo cột cha có độ cao đủ để con dính theo */
+    min-height: 100vh;
+}
+
+/* --- PHẦN FORM NHẬP LIỆU --- */
+:root {
+    --primary-brown: #915744;
+    --primary-brown-hover: #8a4d3a;
+    --light-brown-bg: #fdf6f4;
+    --border-color: #d9d9d9;
+    --text-main: #333;
+    --text-muted: #737373;
+}
+
+/* 1. Cấu trúc chung & Input */
+.section-title {
+    font-size: 1.2rem;
+    margin: 25px 0 15px;
+    font-weight: 500;
+}
+
+/* Thêm style cho tiêu đề nhỏ của các phương thức */
+.sub-title {
+    font-size: 1rem;
+    margin: 20px 0 10px;
+    font-weight: 600;
+}
+
+.full-input, 
+.row-inputs input, 
+.country-wrapper {
+    width: 100%;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    background-color: #fff;
+    transition: all 0.2s ease;
+}
+
+.full-input, 
+.row-inputs input {
+    padding: 12px;
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.full-input:focus, 
+.row-inputs input:focus,
+.country-wrapper:focus-within {
+    border-color: #a35d46;
+    box-shadow: 0 0 0 1px #a35d46;
+}
+
+.row-inputs {
+    display: flex;
+    gap: 12px;
+}
+
+/* 2. Cụm Giao hàng Chính (Shipping Options - Tab chọn) */
+.shipping-options {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.radio-card {
+    position: relative; /* Để z-index hoạt động */
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    cursor: pointer;
+    border-bottom: 1px solid var(--border-color);
+    transition: all 0.2s;
+    background-color: #fff;
+}
+
+.radio-card:first-child {
+    border-top-left-radius: 9px; /* Nhỏ hơn khung cha 1px để khít tuyệt đối */
+    border-top-right-radius: 9px;
+}
+
+.radio-card:last-child {
+    border-bottom: none;
+    border-bottom-left-radius: 9px;
+    border-bottom-right-radius: 9px;
+}
+
+.radio-card.selected {
+    background-color: var(--light-brown-bg);
+    box-shadow: inset 0 0 0 1.5px var(--primary-brown);
+    z-index: 2;
+}
+
+/* Icon bên phải của tab chính */
+.radio-card .icon {
+    margin-left: auto;
+    font-size: 1.2rem;
+}
+
+/* Khi thẻ cha radio-card có class .selected */
+.radio-card.selected .icon svg path {
+    stroke: #915744; /* Màu đỏ đất */
+}
+
+/* 3. Container chứa các phương thức con (Phí ship / Cửa hàng) */
+.method-container {
+    border: 1px solid #d9d9d9;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #fff;
+    margin-top: 10px;
+}
+
+/* Điều chỉnh radio-card bên trong container con */
+.method-container .radio-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start; /* Căn đỉnh để chữ không bị lệch khi có 2 dòng */
+    padding: 14px 16px;
+    border: none;
+    border-bottom: 1px solid #d9d9d9;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background-color: #fff;
+    position: relative;
+}
+
+.method-container .radio-card.selected {
+    background-color: #fdf6f4 !important; /* Màu nền hồng nâu rất nhạt */
+    /* Viền nâu 2px dùng inset để không làm nhảy vị trí các thành phần khác */
+    box-shadow: inset 0 0 0 2px #915744 !important; 
+    z-index: 2;
+}
+
+.method-container .radio-card:last-child {
+    border-bottom: none;
+}
+
+/* Vòng tròn Radio kiểu Bullseye */
+.radio-text {
+    font-size: 14px;
+    line-height: 1.4;
+    color: #333;
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 12px;
+}
+
+.radio-text::before {
+    content: "";
+    width: 18px;
+    height: 18px;
+    border: 1px solid #d9d9d9;
+    border-radius: 50%;
+    margin-right: 12px;
+    margin-top: 2px; /* Căn giữa với dòng chữ đầu tiên */
+    flex-shrink: 0;
+    background: #fff;
+    box-sizing: border-box;
+}
+
+.radio-card.selected .radio-text::before {
+    border: 6px solid var(--primary-brown);
+}
+
+/* Hiển thị Giá tiền (Price) hoặc Trạng thái (Status) bên phải */
+
+.status {
+    text-align: right;
+    font-size: 14px;
+    font-weight: 600;
+    color: #000;
+    line-height: 1.3;
+}
+
+.price, .status {
+    font-weight: 600;
+    text-align: right;
+    font-size: 0.9rem;
+    color: var(--text-main);
+}
+
+.radio-text, .status {
+    font-size: 13px !important; 
+}
+
+.status small {
+    display: block;
+    font-size: 10.5px !important;
+    color: #737373;
+    font-weight: 400;
+    margin-top: 4px;
+}
+
+/* 4. Style riêng cho phần Lấy hàng (Pickup) */
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 5px;
+}
+
+.section-header .sub-title {
+    margin: 0; 
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.desc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin: 4px 0 15px 0; /* Khoảng cách giữa tiêu đề và mô tả */
+}
+
+.location-tag {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13px;
+    color: #915744;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+.radio-text::before {
+    /* ... giữ các thuộc tính cũ của bạn ... */
+    flex-shrink: 0; /* Đảm bảo vòng tròn không bị bóp méo khi địa chỉ quá dài */
+}
+
+.radio-info {
+    display: block !important; /* Bỏ flex-column đi */
+    text-align: left;
+    flex: 1; /* Để nó vẫn chiếm hết khoảng trống giữa icon và chữ MIỄN PHÍ */
+}
+
+.radio-text strong {
+    color: #000;
+    display: inline-block; /* Quan trọng: để nó nằm cùng hàng với chữ phía sau */
+    font-size: 14px;
+    font-weight: 600;
+    margin-right: 4px; /* Tạo khoảng cách nhỏ với số km */
+}
+
+/* Đảm bảo địa chỉ luôn ở dòng dưới */
+.radio-text small {
+    display: block !important; 
+    margin-top: 2px;
+    color: #737373;
+    font-size: 11.5px !important;
+    line-height: 1.4;
+}
+
+/* Chỉnh riêng cho số km cho giống mẫu */
+.distance {
+    color: #737373;
+    font-size: 13px;
+    font-weight: 400;
+}
+
+/* Khung bao ngoài chứa toàn bộ các section ở cột trái */
+.checkout-main-content {
+    display: flex;
+    flex-direction: column; /* Xếp chồng theo chiều dọc */
+}
+
+/* Gán thứ tự mặc định cho các phần tử */
+#delivery-method-section, 
+#pickup-location-section {
+    order: 1; /* Luôn nằm trên cùng sau phần chọn tab */
+}
+
+#shipping-address-section {
+    order: 2; /* Mặc định nằm ở giữa */
+}
+
+.payment-methods-container {
+    order: 3; /* Mặc định nằm dưới cùng */
+}
+
+.col-main-checkout {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Thứ tự hiển thị mặc định */
+#delivery-method-section { order: 1; }
+#pickup-location-section   { order: 1; }
+#shipping-address-section  { order: 2; }
+#payment-section-wrapper   { order: 3; }
+/* 5. Ô Quốc gia & Checkbox */
+.country-wrapper {
+    padding: 4px 12px;
+    margin-bottom: 12px;
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    height: 52px;
+    justify-content: center;
+}
+
+
+.country-wrapper label {
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-bottom: 2px;
+}
+
+.country-wrapper select {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 0.95rem;
+    background: transparent;
+    appearance: none;
+    cursor: pointer;
+}
+
+.save-info-container {
+    display: flex;
+    align-items: center;
+    margin-top: 15px;
+}
+
+.save-info-container input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-right: 10px;
+    accent-color: var(--primary-brown);
+}
+
+/* --- PHẦN TỐI ƯU ĐỒNG BỘ: GIAO HÀNG & THANH TOÁN --- */
+
+/* 1. Khung chứa lớn (Dùng cho cả Vận chuyển & Thanh toán) */
+.shipping-options, .payment-methods-container {
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    overflow: hidden; /* Quan trọng để bo góc đẹp */
+    margin-bottom: 20px;
+    background-color: #fff;
+}
+
+/* 2. Style chung cho các ô chọn (Card) */
+.radio-card, .payment-card {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    cursor: pointer;
+    background-color: #fff;
+    border-bottom: 1px solid var(--border-color);
+    position: relative;
+    transition: all 0.2s ease;
+}
+
+.radio-card:last-child, .payment-card:last-child {
+    border-bottom: none; /* Ô cuối không có gạch dưới */
+}
+
+/* 3. Xử lý bo góc cho dòng đầu và dòng cuối để không bị lẹm viền nâu */
+.radio-card:first-child, .payment-card:first-child {
+    border-top-left-radius: 9px;
+    border-top-right-radius: 9px;
+}
+
+.radio-card:last-child, .payment-card:last-child {
+    border-bottom-left-radius: 9px;
+    border-bottom-right-radius: 9px;
+}
+
+/* 4. TRẠNG THÁI KHI ĐƯỢC CHỌN (Quan trọng nhất) */
+.radio-card.selected, .payment-card.selected {
+    background-color: var(--light-brown-bg) !important;
+    /* Dùng box-shadow 2px để viền nổi bật và tô hết 4 góc */
+    box-shadow: 0 0 0 2px var(--primary-brown) inset !important;
+    z-index: 5; 
+}
+
+
+.radio-text::before {
+    content: "";
+    width: 18px;
+    height: 18px;
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    margin-right: 12px;
+    background: #fff;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+}
+
+/* Khi được chọn -> Hiện chấm tròn màu nâu */
+.selected .radio-text::before {
+   border: 5px solid #915744 !important;
+}
+
+/* 6. Các thành phần phụ (Logos, Giá tiền) */
+.payment-logos {
+    display: flex;
+    align-items: center;
+    gap: 6px; /* Khoảng cách giữa các logo */
+    margin-left: auto;
+}
+
+.payment-logos img {
+    /* Đặt kích thước cố định để tất cả bằng nhau */
+    width: 38px;  
+    height: 24px;    
+    /* Giữ nguyên tỉ lệ logo, không bị móp hay kéo dãn */
+    object-fit: contain;   
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    padding: 2px 4px; /* Tạo khoảng trống bên trong cho logo dễ nhìn */
+    background: #fff;
+    box-sizing: border-box; /* Đảm bảo padding không làm tăng kích thước thực tế */
+}
+
+/* Cái ô "+2" cũng cho bằng kích thước luôn */
+.more-count {
+    width: 38px;
+    height: 24px;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.price, .status {
+    font-weight: 600;
+    margin-left: auto;
+}
+
+/* --- CẤU TRÚC CARD TỔNG THỂ --- */
+.payment-card {
+    display: flex;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    padding: 0 !important;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.payment-header {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    width: 100%;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+/* --- PHẦN NỘI DUNG (ẨN MẶC ĐỊNH) --- */
+.payment-content {
+    display: none; /* Luôn ẩn cho đến khi có class .selected */
+    width: 100%;
+    box-sizing: border-box;
+    background-color: #f9f9f9;
+    border-top: 1px solid var(--border-color);
+}
+
+/* --- HIỆN NỘI DUNG KHI ĐƯỢC CHỌN --- */
+/* Khi OnePAY được chọn: Hiện dạng Flex để căn giữa icon */
+.payment-card.selected .method-onepay {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;    /* CĂN GIỮA NỘI DUNG */
+    padding: 5px 20px;
+}
+
+/* Khi Pickup/COD được chọn: Hiện dạng Block để căn trái chữ */
+.payment-card.selected .method-pickup {
+    display: block !important;
+    padding: 10px 25px;
+    padding-top: 15px;
+}
+
+/* --- CHI TIẾT ICON SVG (ONEPAY) --- */
+.payment-icon {
+    display: flex;
+    justify-content: center; /* Căn giữa ngang */
+    align-items: center;
+    width: 100%;
+    margin-bottom: 15px;
+    margin-left: 40px !important; /* ĐÃ XÓA 40px gây lệch */
+    margin-top: 0 !important;
+}
+
+.payment-icon svg {
+    width: 200px; /* Độ to vừa phải như mẫu Bakes */
+    height: auto;
+}
+
+.method-onepay p {
+    margin: 0;
+    max-width: 360px;
+    text-align: center;
+    color: #333;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+/* --- CHI TIẾT PICKUP (CĂN TRÁI) --- */
+.method-pickup {
+    text-align: left;
+    color: var(--text-main);
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+/* Hiệu ứng viền nâu khi card được chọn */
+.payment-card.selected {
+    box-shadow: inset 0 0 0 2px #915744;
+    background-color: #fcf6f4;
+}
+
+.pickup-info{
+    margin-left: -10px;
+    line-height: 1.3;
+}
+
+/* Container tổng */
+.checkout-footer {
+    margin-top: 0px;
+    width: 100%;
+}
+
+/* Nút thanh toán: To toàn chiều ngang */
+.pay-now-btn {
+    width: 100%;
+    background: #a35d46;
+    color: white;
+    padding: 18px;
+    border: none;
+    border-radius: 8px; /* Bo góc nhẹ giống ảnh */
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+    display: block;
+}
+
+/* Container bọc dòng Đơn huỷ để căn phải */
+.cancel-container {
+    display: flex;
+    justify-content: flex-end; /* Đẩy sang sát bên phải */
+    margin-top: 15px;
+}
+
+.billing-section input[type="radio"] {
+    display: none;
+}
+
+/* 2. Tạo hình tròn giả thay thế */
+.billing-section .radio-input {
+    width: 18px;
+    height: 18px;
+    border: 1px solid #d9d9d9;
+    border-radius: 50%;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+}
+
+.billing-section {
+    margin-top: -35px;
+}
+
+/* Container bọc 2 ô radio */
+.billing-section .method-container {
+    border: 1px solid #d9d9d9;
+    border-radius: 8px;
+    overflow: hidden; /* Để bo góc khớp với các ô bên trong */
+}
+
+/* Style cho từng ô chọn */
+.billing-section .radio-card {
+    display: flex;
+    align-items: center;
+    padding: 18px 15px;
+    cursor: pointer;
+    background: #fff;
+    border-bottom: 1px solid #d9d9d9;
+    gap: 12px;
+}
+
+.billing-section .radio-card:last-child {
+    border-bottom: none;
+}
+
+/* Khi ô được chọn */
+.billing-section .radio-card.selected {
+    background: #fdf6f4; /* Màu nền nhạt giống ảnh */
+    border: 1px solid #915744; /* Viền nâu */
+    z-index: 1; /* Để viền nâu hiện lên trên */
+    margin: -1px; /* Tránh bị lệch viền */
+}
+
+.billing-section .radio-label {
+    font-size: 0.95rem;
+    color: #333;
+    cursor: pointer;
+}
+
+/* 3. Hiệu ứng Bullseye khi được chọn (Giống các phần trên) */
+.billing-section .radio-card.selected .radio-input {
+    border: 6px solid #915744; /* Tạo viền dày để chừa lỗ trắng ở giữa */
+}
+
+/* Container của form thanh toán */
+.billing-address-form {
+    background-color: #f9f9f9;
+    padding: 12px; /* Giảm từ 15px xuống 12px */
+    border-top: 1px solid #d9d9d9;
+}
+
+/* Các ô input nhỏ hơn */
+.billing-address-form input, 
+.billing-address-form select {
+    font-size: 13px !important; /* Chữ nhỏ hơn */
+    padding: 8px 10px !important; /* Ô nhập thấp hơn */
+    border: 1px solid #d9d9d9;
+    border-radius: 4px;
+    background: #fff;
+    width: 100%;
+    margin-bottom: 8px; /* Giảm khoảng cách giữa các hàng */
+}
+
+/* Chia đôi hàng cho form nhỏ */
+.row-inputs-small {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px; /* Khoảng cách giữa 2 ô hẹp hơn */
+}
+
+/* Wrapper quốc gia nhỏ gọn */
+.country-wrapper-small {
+    border: 1px solid #d9d9d9;
+    border-radius: 4px;
+    padding: 4px 10px;
+    margin-bottom: 8px;
+    background: #fff;
+}
+
+.country-wrapper-small label {
+    display: block;
+    font-size: 10px; /* Nhãn cực nhỏ */
+    color: #888;
+    margin-bottom: -2px;
+}
+
+.country-wrapper-small select {
+    border: none !important;
+    padding: 0 !important;
+    height: auto !important;
+    font-size: 13px !important;
+}
+
+/* Ô input chiếm 100% chiều ngang */
+.full-input-small {
+    display: block;
+}
+
+/* Link đơn huỷ: Căn phải, có gạch chân */
+.cancel-link {
+    color: #915744;
+    text-decoration: underline; /* Gạch chân giống ảnh */
+    font-size: 0.95rem;
+    transition: opacity 0.2s;
+}
+
+.cancel-link:hover {
+    opacity: 0.8;
+}
+
+/* --- Style bổ sung cho phần Tiền boa giống ảnh --- */
+/* --- PHẦN TIỀN BOA CHUẨN BAKES --- */
+.tip-section { margin-top: 25px; }
+
+.tip-card-wrapper {
+    border: 1px solid #d9d9d9;
+    border-radius: 8px;
+    background: #fff;
+    overflow: hidden;
+}
+
+.tip-header-row {
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.tip-header-row label { font-size: 14px; cursor: pointer; color: #333; }
+
+#tip-check { width: 18px; height: 18px; accent-color: #915744; cursor: pointer; }
+
+#tip-content-area {
+    padding: 0 16px 16px 16px;
+    border-top: 1px solid #f0f0f0;
+    background-color: #f4f4f4;
+}
+
+.tip-grid-box {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border: 1px solid #d9d9d9;
+    border-radius: 8px;
+    margin: 15px 0;
+    overflow: hidden;
+}
+
+.tip-box {
+    position: relative; /* Bắt buộc để z-index hoạt động */
+    background-color: #fff;
+    padding: 10px;
+    text-align: center;
+    cursor: pointer;
+    border-right: 1px solid #d9d9d9;
+    display: flex;
+    flex-direction: column;
+}
+
+.tip-box:last-child { border-right: none; }
+
+.tip-box .p { font-weight: 600; font-size: 14px; }
+.tip-box .v { font-size: 12px; color: #737373; }
+
+.tip-box.selected {
+    background-color: #fffaf9 !important; /* Nền hồng nhạt */
+    outline: 1.5px solid #915744;        /* Dùng outline để hiện đè lên viền grid */
+    outline-offset: -1px;               /* Đẩy outline vào trong một chút cho đẹp */
+    z-index: 2;                         /* Đưa ô được chọn lên lớp trên cùng */
+    position: relative;
+}
+
+#tip-error-msg {
+    color: #333;
+    font-size: 13px;
+    margin-top: 10px;
+    display: none; /* Mặc định ẩn */
+}
+
+/* Hàng nhập tiền: Ép nằm ngang (Flex) */
+.tip-input-group {
+   display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.currency-symbol { margin: 0 10px;
+    color: #333;
+}
+
+/* SỬA CHÍNH: Chuyển step-controls thành hàng ngang */
+.step-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px; /* Khoảng cách giữa dấu - và + */
+    border-left: 1px solid #eee; /* Đường gạch dọc ngăn cách */
+    padding-left: 12px;
+}
+
+.step-controls span {
+    cursor: pointer;
+    font-size: 20px;
+    font-weight: 600; 
+    color: #333;
+    opacity:0.7;
+    user-select: none;
+    line-height: 1;
+    transition: color 0.2s;
+}
+
+.input-field-custom {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    border: 1px solid #e6e6e6;
+    border-radius: 8px;
+    padding: 8px 12px;
+    background: #fff;
+}
+
+.input-field-custom input {
+   border: none;
+    outline: none;
+    flex: 1;
+    font-size: 14px;
+}
+
+.input-field-custom:focus-within {
+    border-color: #915744 !important;
+    box-shadow: 0 0 0 1px #915744; /* Tạo độ dày cho viền */
+}
+
+/* Hiệu ứng mượt mà khi đổi màu */
+.input-field-custom, .add-tip-button {
+    transition: all 0.2s ease-in-out;
+}
+
+.add-tip-button {
+    background: #f5f5f5;
+    border: 1px solid #e6e6e6;
+    border-radius: 8px;
+    padding: 0 15px;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* 5. Nút chuyển màu đỏ đất khi có class .active (do JS thêm vào) */
+.add-tip-button.active {
+    background-color: #915744 !important;
+    color: #ffffff !important;
+    border-color: #915744 !important;
+}
+
+.thanks-note { font-size: 12.5px; color: #333; margin-top: 12px; }
+/* --- PHẦN TÓM TẮT ĐƠN HÀNG (BÊN PHẢI) --- */
+.order-part {
+    position: -webkit-sticky;
+    position: sticky;
+    top: 60px;
+    
+    /* Cố định kích thước như bạn muốn */
+    width: 410px;
+    height: 270px; /* Lưu ý: Nếu quá nhiều sản phẩm sẽ hiện thanh cuộn bên trong */
+    overflow-y: auto;
+    
+    background: transparent; /* Để lộ nền xám của order-summary */
+    padding-right: 10px; /* Tạo khoảng trống nhỏ để thanh cuộn không đè vào chữ */
+}
+
+.order-part::-webkit-scrollbar {
+    width: 0px;
+    background: transparent;
+}
+
+.product-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    margin-top: 10px;
+}
+
+.product-img {
+    position: relative;
+    width: 65px;
+    height: 65px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.product-img img { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
+    border-radius: 8px; 
+    box-shadow: 0 0 4px 1px rgba(0, 0, 0, 0.15); 
+}
+
+.product-img .badge {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background: #666;
+    color: white;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    font-size: 0.75rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.product-info {
+    flex: 1;
+    padding: 0 15px;
+}
+
+.product-info .name { font-weight: 500; font-size: 0.95rem; display: block; }
+.product-info .variant { font-size: 0.85rem; color: #777; }
+
+/* Giảm giá */
+.discount-code {
+    display: flex;
+    gap: 8px;
+    margin: 12px 0; /* Giảm margin */
+}
+
+.discount-code input {
+    flex: 1;
+    height: 42px; /* Thu nhỏ lại */
+    padding: 0 12px;
+    font-size: 14px; /* Chữ nhỏ hơn */
+    border: 1px solid #d9d9d9;
+    border-radius: 5px;
+    outline: none;
+}
+
+.discount-code button {
+    height: 42px; /* Khớp với input */
+    padding: 0 20px; /* Thu hẹp chiều ngang nút */
+    font-size: 14px;
+    background-color: #f1f1f1;
+    border: 1px solid #d9d9d9;
+    border-radius: 5px;
+    color: #333;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.discount-code button:hover {
+    background-color: #e8e8e8;
+}
+
+/* Tổng tiền */
+.summary-lines { 
+    padding-top: 10px; /* Giảm từ 20px */
+}
+
+.line {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px; /* Giảm từ 12px */
+    font-size: 0.85rem; /* Chữ nhỏ lại một chút */
+    color: #000;
+}
+
+.line.total {
+    margin-top: 10px;  /* Giảm từ 20px */
+    padding-top: 10px; /* Giảm từ 20px */
+    border-top: 1px solid #e1e1e1;
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+.grand-total { 
+    font-size: 1.2rem; /* Thu nhỏ từ 1.4rem */
+}
+.grand-total small { font-size: 0.8rem; color: #777; margin-right: 5px; }
+
+.line small{
+    font-weight: normal;
+}
+/* RESPONSIVE CHO MOBILE */
+@media (max-width: 1000px) {
+    .checkout-form, .order-summary {
+        flex: 0 0 100%;
+        padding: 30px 20px;
+    }
+    .order-summary {
+        order: -1; /* Đưa giỏ hàng lên trên đầu khi xem điện thoại */
+        border-left: none;
+        border-bottom: 1px solid #eee;
+    }
+}

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tài khoản - Bakes Saigon</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Jost:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Mulish:wght@300;400;600;700&display=swap&subset=vietnamese" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+    <div class="announcement-bar">
+        <div class="marquee-content">
+            <span>KHÁM PHÁ <u>BST TẾT BÍNH NGỌ 2026!</u> &nbsp; • &nbsp; KHÁM PHÁ <u>BST TẾT BÍNH NGỌ 2026!</u> &nbsp; • &nbsp; KHÁM PHÁ <u>BST TẾT BÍNH NGỌ 2026!</u> &nbsp; • &nbsp;</span>
+            <span>KHÁM PHÁ <u>BST TẾT BÍNH NGỌ 2026!</u> &nbsp; • &nbsp; KHÁM PHÁ <u>BST TẾT BÍNH NGỌ 2026!</u> &nbsp; • &nbsp;</span>
+        </div>
+    </div>
+
+    <header id="main-header">
+        <div class="header-inner">
+            <div class="mobile-menu-btn">☰</div>
+            <div class="logo"><a href="index.html"><img src="img/BAKES__Logo-06.png" alt="BAKES"></a></div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">TẾT 2026</a></li>
+                    <li><a href="BANH/bakes-birthday-cakes/index.html">BÁNH LỚN - BÁNH SINH NHẬT</a></li>
+                    <li><a href="BANH/BNPV2/index.html">BÁNH NGỌT PHÁP</a></li>
+                    <li><a href="#">BÁNH NƯỚNG</a></li>
+                    <li><a href="#">VỀ BAKES</a></li>
+                </ul>
+                <div class="header-actions">
+                    <a href="#">VN</a><a href="#">EN</a><a href="BANH/GHTT/index.html" class="cart-icon"><img src="img/ghang-removebg-preview.png" alt="Cart"></a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <div class="auth-wrapper">
+        <div class="auth-container">
+            
+            <div id="login-form">
+                <h2 class="auth-title">ĐĂNG NHẬP</h2>
+                <form onsubmit="event.preventDefault();">
+                    <div class="form-group">
+                        <input type="email" class="auth-input" placeholder="E-mail" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" class="auth-input" placeholder="Mật khẩu" required>
+                    </div>
+                    <button class="btn-submit">ĐĂNG NHẬP</button>
+                    
+                    <div class="auth-actions">
+                        <span class="link-text" onclick="showForm('register-form')">TẠO TÀI KHOẢN</span>
+                        &nbsp; • &nbsp;
+                        <span class="link-text" onclick="showForm('forgot-form')">QUÊN MẬT KHẨU</span>
+                    </div>
+                </form>
+            </div>
+
+            <div id="register-form" class="hidden">
+                <h2 class="auth-title">TẠO TÀI KHOẢN</h2>
+                <form onsubmit="event.preventDefault();">
+                    <div class="form-group">
+                        <input type="text" class="auth-input" placeholder="Tên đầu tiên" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" class="auth-input" placeholder="Họ" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" class="auth-input" placeholder="E-mail" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" class="auth-input" placeholder="Mật khẩu" required>
+                    </div>
+                    
+                    <button class="btn-submit">TẠO TÀI KHOẢN</button>
+                    
+                    <div class="auth-actions">
+                        <span class="link-text" onclick="showForm('login-form')">ĐĂNG NHẬP</span>
+                    </div>
+                </form>
+
+                <div class="hcaptcha-note">
+                    Trang web này được bảo vệ bằng hCaptcha. Ngoài ra, cũng áp dụng <a href="#">Chính sách quyền riêng tư</a> và <a href="#">Điều khoản dịch vụ</a> của hCaptcha.
+                </div>
+            </div>
+
+            <div id="forgot-form" class="hidden">
+                <h2 class="auth-title">ĐẶT LẠI MẬT KHẨU CỦA BẠN</h2>
+                <p class="auth-desc">Chúng tôi sẽ gửi cho bạn một email để thiết lập lại mật khẩu của bạn.</p>
+                <form onsubmit="event.preventDefault();">
+                    <div class="form-group">
+                        <input type="email" class="auth-input" placeholder="E-mail" required>
+                    </div>
+                    
+                    <button class="btn-submit">NỘP</button>
+                    
+                    <div class="auth-actions">
+                        <span class="link-text" onclick="showForm('login-form')">HUỶ BỎ</span>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+    <div class="main-footer">
+        <div class="footer-content">
+            <div class="f-col">
+                <div class="logo" style="margin-bottom: 15px;">
+                    <img src="img/monogramz-01.png" alt="B" style="height: 70px; width: auto;">
+                </div>
+                
+                <div class="f-title">VỀ BAKES</div>
+                <div class="f-text">
+                    <p>Bakes là một tiệm bánh ngọt kiểu Pháp với niềm tin rằng bánh ngọt cũng giống như tình yêu: giản dị, chu đáo và trung thực.</p>
+                </div>
+            </div>
+
+            <div class="f-col" style="padding-top: 65px;"> <div class="f-title">LIÊN HỆ</div>
+                <div class="f-text">
+                    <p>Hotline: +84 902 77 42 44</p>
+                    <p>Hợp tác thương hiệu: +84 909 55 88 49<br>(Thứ Hai – Thứ Sáu, 09:00 – 18:00)</p>
+                    <p>Email: <a href="mailto:team@bakes-saigon.com" class="f-link">team@bakes-saigon.com</a></p>
+                </div>
+            </div>
+
+            <div class="f-col" style="padding-top: 65px;"> <div class="f-title">ĐỊA CHỈ</div>
+                <div class="f-text">
+                    <p><strong>Bakes Thảo Điền</strong><br>16 Thảo Điền, Quận 2, TP.HCM</p>
+                    <p><strong>Bakes Hồ Con Rùa</strong><br>47B Trần Cao Vân, Quận 3, TP.HCM</p>
+                    <p><strong>Bakes Phú Mỹ Hưng</strong><br>169 Nguyễn Đức Cảnh, Quận 7, TP.HCM</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-newsletter">
+            <div class="newsletter-content">
+                <h3>Tham gia Bakes Club</h3>
+                <p>Nhận tin mới và ưu đãi riêng chỉ dành cho thành viên qua <a href="#">Bakes Zalo Official Account</a></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom-bar">
+        <div class="lang-switcher">
+            <span class="lang-current">TIẾNG VIỆT ^</span>
+            <div class="lang-dropdown">
+                <div class="active">TIẾNG VIỆT</div>
+                <div>ENGLISH</div>
+            </div>
+        </div>
+        <div class="copyright">&copy; BAKES SAIGON 2026 SAY HELLO.</div>
+    </div>
+</footer>
+    
+    <script src="auth.js"></script>
+</body>
+</html>

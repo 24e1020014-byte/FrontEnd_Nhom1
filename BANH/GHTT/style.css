@@ -1,0 +1,869 @@
+/* --- Thiết lập cơ bản (Reset & Fonts) --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.6;
+    color: #333;
+}
+
+.promo-banner {
+    background-color: #d1573c;
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 2px 0;
+    display: flex;
+    align-items: center;
+}
+
+.marquee-inner {
+    display: flex;
+    width: max-content;
+    /* Chỉnh số giây nhỏ lại (ví dụ 10s) nếu muốn chạy nhanh hơn */
+    animation: scroll-seamless 6s linear infinite; 
+    /* Đảm bảo không có padding-left ở đây để tránh khoảng cam trống */
+}
+
+.marquee-inner span {
+    padding-right: 40px; /* Khoảng cách giữa các cụm */
+    color: white;
+    font-size: 0.85em;
+    font-weight: bold;
+    text-transform: uppercase;
+    display: inline-block;
+}
+
+@keyframes scroll-seamless {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        /* Chỉnh thông số này sao cho khi kết thúc, vị trí chữ khớp với cụm kế tiếp */
+        transform: translateX(-16.66%); /* (100% chia cho 6 bản sao = 16.66%) */
+    }
+}
+
+/* --- HEADER & NAVIGATION --- */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    background-color: #fff;
+    border-bottom: 1px solid #eee;
+    height: 70px;
+}
+
+.logo {
+    font-size: 2.6em;
+    font-weight: normal;
+    color: #8B4513; /* Màu nâu đậm */
+    margin-left: 60px;
+}
+
+.main-nav {
+    flex-grow: 1; /* Cho phép Nav chiếm không gian */
+    margin-left: 50px;
+}
+
+.nav-list {
+    list-style: none;
+    display: flex;
+    justify-content: flex-end; /* Căn menu sang phải */
+}
+
+.nav-list li a {
+    text-decoration: none;
+    color: #8B4513;
+    padding: 10px 15px;
+    display: block;
+    font-size: 0.75em;
+    transition: color 0.3s;
+}
+
+.nav-list li a:hover {
+    color: #d1573c;
+}
+
+/* --- 1. Cài đặt cơ bản cho Dropdown --- */
+.nav-list .has-dropdown {
+    position: relative; /* Rất quan trọng: Để menu con định vị tuyệt đối so với mục cha */
+}
+
+.mega-menu {
+    /* Mặc định ẩn menu */
+    display: none; 
+    
+    /* Định vị tuyệt đối */
+    position: absolute;
+    top: 100%; /* Đặt menu ngay dưới mục cha ("ĐẶT HÀNG TRƯỚC") */
+    transform: translateX(-60%);
+    /* Kiểu dáng */
+    background-color: white;
+    border: 1px solid #f0f0f0;
+    padding: 30px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    min-width: 900px; /* Đảm bảo menu rộng để chứa các cột */
+    
+    /* Bố cục cột (giống như trong ảnh) */
+    
+}
+
+/* --- 2. Hiển thị Menu khi Hover --- */
+.nav-list .has-dropdown:hover .mega-menu {
+    display: flex; /* Hiển thị menu khi di chuột vào <li> cha */
+}
+
+/* --- 3. Định kiểu các cột và tiêu đề --- */
+.menu-column {
+    flex: 1; /* Chia đều không gian giữa các cột */
+    padding: 0 15px;
+    margin-right: 15px; /* Khoảng cách giữa các cột */
+    /* Định kiểu tiêu đề cột */
+}
+
+.menu-column:last-child {
+    margin-right: 0; /* Xóa khoảng cách ở cột cuối cùng */
+}
+
+.column-title {
+    font-size: 0.86em;
+    font-weight: bold;
+    color: #8B4513; /* Màu nâu đậm */
+    display: block; /* Đảm bảo hr nằm dưới tiêu đề */
+    margin-bottom: 5px;
+}
+
+.menu-column hr {
+    border: 0;
+    border-top: 1px solid #f0f0f0; /* Đường phân cách mỏng */
+    margin-top: 5px;
+    margin-bottom: 10px;
+    width: 80%; /* Chiều rộng đường kẻ */
+}
+
+/* --- 4. Định kiểu cho mục ĐỒ UỐNG (có danh sách con) --- */
+.drink-menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.drink-menu ul li a {
+    text-decoration: none;
+    color: #8D6E63; /* Màu nâu nhạt hơn cho mục con */
+    padding: 5px 0;
+    display: block;
+    font-size: 0.9em;
+}
+
+.drink-menu ul li a:hover {
+    color: #d1573c; /* Hiệu ứng hover cho mục con */
+}
+
+.header-icons {
+    display: flex;
+    align-items: center;
+}
+
+.header-icon-list li {
+    padding: 0 5px;
+    cursor: pointer;
+}
+
+/* --- Định kiểu Dropdown Ngôn ngữ --- */
+
+.lang-dropdown {
+    /* Quan trọng: Để menu con định vị tương đối so với LI này */
+    position: relative; 
+    /* Thay vì padding-right, hãy dùng padding đều hai bên để chữ VN nằm giữa khung */
+    padding: 0 15px !important; 
+    font-size: 0.9em;
+    cursor: pointer;
+    list-style: none;
+    display: flex;       /* Thêm flex để căn giữa chữ VN */
+    align-items: center; 
+}
+
+.lang-switch-main {
+    font-size: 0.9em;
+    font-weight: normal;
+    display: block;
+    color: #8B4513; /* Màu nâu đậm */
+}
+
+
+/* Menu con Ngôn ngữ (Submenu) */
+.lang-submenu {
+    list-style: none;
+    padding: 5px 0; /* Giảm padding cho gọn */
+    margin: 0;
+    
+    /* Vị trí */
+    position: absolute;
+    top: 100%; 
+    
+    /* --- CĂN GIỮA HOÀN HẢO --- */
+    left: 50%;             /* Đẩy sang phải 50% khung cha */
+    transform: translateX(-50%); /* Kéo ngược lại 50% chiều rộng chính nó */
+    
+    /* Kiểu dáng */
+    background-color: white;
+    border: 1px solid #eee;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Đổ bóng đậm hơn chút cho sang */
+    min-width: 50px;       /* Độ rộng tối thiểu cho hộp */
+    z-index: 20;
+    text-align: center;    /* Căn giữa chữ bên trong hộp */
+    
+    /* Mặc định ẩn */
+    display: none;
+}
+
+.lang-submenu li a {
+    text-decoration: none;
+    color: #8B4513;
+    font-size: 0.9em;
+    padding: 5px 15px;
+    display: block;
+}
+
+.lang-submenu li a:hover {
+    background-color: #f7f3ed; /* Màu nền be nhạt khi hover */
+    color: #d1573c; /* Màu đỏ cam */
+}
+
+/* --- HIỂN THỊ KHI HOVER --- */
+.lang-dropdown:hover .lang-submenu {
+    display: block; /* Hiện menu con khi di chuột vào LI cha */
+}
+
+.cart-icon-header {
+    font-size: 1.2em;
+    margin-left: 15px;
+    cursor: pointer;
+}
+
+.menu-toggle { /* Ẩn trên desktop */
+    display: none;
+}
+
+/* --- TRANG GIỎ HÀNG (Main Content) --- */
+.cart-page {
+    /* Đảm bảo chiều cao tối thiểu cho nội dung không quá ngắn */
+    min-height: 80vh; 
+    padding: 50px 0;
+    background-color: #fff; /* Nền trắng */
+}
+
+.cart-container {
+    max-width: 1250px;
+    margin: 0 auto;
+}
+
+.cart-title {
+    font-size: 2.5em;
+    color: #a04040; /* Màu đỏ đất/nâu đỏ */
+    margin: 0;
+    margin-top: 60px;
+    font-weight: normal;
+}
+
+/* Thiết lập Grid cho Bảng Giỏ Hàng */
+.cart-table-wrapper {
+    width: 100%;
+}
+
+.cart-header, .cart-item {
+    display: grid;
+    /* Mới: Sản phẩm (5fr) | Giá (1fr) | Số lượng (1fr) | Tổng cộng (1fr) */
+    grid-template-columns:3fr 2fr 3fr 1fr; 
+    align-items: center;
+    padding: 15px 0;
+}
+
+.cart-header {
+    border-bottom: 1px solid #e0e0e0;
+    margin: 0;
+    font-size: 0.9em;
+    font-weight: bold;
+    color: #a04040;
+    letter-spacing: 0.5px;
+}
+
+.header-item {
+    text-align: center;
+}
+
+.header-item.item-product {
+    text-align: left; /* Căn lề trái cho cột Sản phẩm */
+}
+
+/* Chi tiết Sản phẩm */
+.cart-item {
+    padding: 0;
+    font-size: 0.9em;
+    color:#a04040;
+}
+
+.item-product {
+    display: flex;
+    flex-direction: column; /* Để liên kết "Tiếp tục mua" nằm trên */
+    text-align: left;
+}
+
+.continue-shopping-link-small {
+    font-size: 1.2em;
+    color: #a04040;
+    text-decoration: none;
+    font-weight: bold;
+    /* KHÔNG CẦN display: block; nữa vì nó nằm trong <span> */
+    display: inline-block; 
+    /* Xóa margin-bottom nếu có để nó nằm ngang hàng với header */
+    margin-bottom: 0;
+}
+
+.product-info-wrapper {
+    display: flex;
+    align-items: center;
+}
+
+.product-image {
+    width: 120px; 
+    height: 120px; 
+    
+    /* Giúp ảnh luôn hiển thị đẹp, không bị méo nếu ảnh gốc không vuông */
+    object-fit: cover;
+    margin-right: 15px;
+    border: none;
+}
+
+.product-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.product-name {
+    font-weight: bold;
+    margin-bottom: 2px;
+    color: #000;
+}
+
+.product-variant {
+    font-size: 0.85em;
+    margin-bottom: 2px;
+}
+
+.product-note {
+    /* 1. Quan trọng nhất: Giúp background tự ôm khít theo độ dài của chữ */
+    display: inline-block;
+    width: fit-content; 
+    
+    /* 2. Tạo khoảng cách giữa chữ và mép background (giúp chữ không bị dính sát) */
+    padding: 2px 8px; 
+    
+    /* 3. Bỏ dòng margin-right: 88% cũ để tránh bóp nghẹt chữ REMOVE */
+    margin-top: 5px; 
+
+    /* 4. Giữ nguyên định dạng của bạn */
+    font-size: 0.75em;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    background-color: #f7e6e6;
+    color: #8b2626; /* Thêm màu đỏ đặc trưng của Bakes nếu chưa có */
+    text-transform: uppercase;
+    border-radius: 2px; /* Bo góc nhẹ nếu muốn giống website gốc */
+}
+
+/* Căn giữa các cột số và giá */
+.item-price, .item-total {
+    text-align: center;
+}
+.item-total {
+    font-weight: bold;
+}
+.item-price {
+    font-weight: bold;
+}
+
+.item-details { 
+    /* Đảm bảo nó không có margin/padding thừa đẩy nó vào */
+    text-align: left; 
+}
+
+/* Điều khiển Số Lượng */
+.quantity-control {
+    display: flex; /* Bật Flexbox để căn chỉnh ngang */
+    width: 90px;
+    margin: 0 auto;
+    border: 1px solid #ccc;
+    height: 35px;
+    align-items: center; /* Căn giữa nội dung theo chiều dọc */
+    overflow: hidden; /* Quan trọng: Ngăn không cho nội dung tràn ra ngoài */
+}
+
+.qty-btn {
+    flex-grow: 1; /* Chia đều không gian còn lại cho 2 nút */
+    flex-shrink: 0; /* Không co lại */
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2em;
+    color: #a04040;
+    padding: 0;
+    height: 100%; 
+    line-height: 1; /* Căn chỉnh ký tự '-' và '+' */
+}
+
+.qty-input {
+    width: 40px; /* Độ rộng cố định cho ô nhập */
+    text-align: center;
+    border: none;
+    outline: none;
+    font-size: 1em;
+    padding: 0;
+    height: 100%;
+}
+
+.cart-divider {
+    border: none; /* Xóa các viền mặc định */
+    height: 1px; /* Đặt chiều cao là 1px (rất mỏng) */
+    background-color: #e0e0e0; /* Sử dụng màu xám nhạt thay vì màu đỏ đất */
+    margin: 0; /* Giữ nguyên khoảng cách trên dưới */
+}
+
+.cart-footer {
+    display: flex;
+    justify-content: flex-end; /* Đẩy khối tổng cộng và nút sang phải */
+    width: 100%;
+    padding-top: 30px;
+    flex-direction: column; /* Để căn chỉnh các khối con */
+    align-items: flex-end; /* Quan trọng để căn phải nội dung bên trong */
+}
+
+.cart-summary {
+    text-align: right;
+    margin-bottom: 20px;
+}
+
+.cart-total-value {
+    font-size: 0.9em;
+    font-weight: normal;
+    color: #a04040;
+    margin-bottom: 5px;
+}
+
+.total-vnd {
+    font-size: 1.4em;
+    font-weight: bold;
+    color: #a04040; /* Màu đỏ đất/nâu đỏ */
+    margin-left: 10px;
+}
+
+.shipping-note {
+    font-size: 1em;
+    color: #a04040;
+    font-style: italic;
+    opacity: 0.7;
+}
+
+.cart-actions {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.update-cart-btn {
+    background: none;
+    border: none;
+    font-size: 0.9em;
+    text-decoration: none;
+    color: #a04040;
+    font-weight: normal;
+    cursor: pointer;
+    padding: 10px 0;
+    transition: opacity 0.3s;
+    text-decoration: underline;
+}
+
+.update-cart-btn:hover {
+    opacity: 0.8;
+}
+
+.checkout-btn {
+    width: 275px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #a04040; /* Màu đỏ đất */
+    color: white;
+    border: none;
+    padding: 21px 36px;
+    font-size: 0.9em;
+    font-weight: bold;
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: background-color 0.3s;
+}
+
+.checkout-btn:hover {
+    background-color: #833434; /* Màu đậm hơn khi hover */
+}
+
+/* --- LỊCH VÀ GIỜ GIAO HÀNG --- */
+/* --- KHUNG CHỨA LỊCH --- */
+.delivery-section {
+    margin-top: 30px;
+    padding-top: 20px;
+}
+
+.delivery-container {
+    max-width: 315px; /* Giữ độ rộng này để 7 cột ngày chia đều đẹp nhất */
+    margin: 0 auto !important; /* Căn toàn bộ khối lịch vào giữa trang */
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Căn các thành phần con vào giữa */
+}
+
+.delivery-title {
+    display: block !important;   /* Ép thành khối để căn giữa theo chiều ngang */
+    width: 100% !important;      /* Chiếm hết chiều ngang container */
+    text-align: center !important; /* Căn chữ vào giữa */
+    color: #a04040 !important;   /* Đổi lại màu đỏ đất cho đồng bộ với lịch */
+    font-family: sans-serif; 
+    font-weight: bold;
+    font-size: 1.2rem;           /* Chỉnh kích thước cho cân đối */
+    margin-bottom: 20px;         /* Khoảng cách với phần lịch bên dưới */
+    margin-top: 10px;
+}
+
+/* Ép cả lịch và ô chọn giờ luôn rộng bằng container */
+.flatpickr-calendar.inline, 
+.time-picker-wrapper, 
+.time-select {
+    width: 100% !important;
+}
+
+/* --- HIỂN THỊ LỊCH (XÓA VIỀN & FIX CỘT CHỦ NHẬT) --- */
+.flatpickr-calendar.inline {
+    width: 100% !important;
+    box-shadow: none !important;
+    border: none !important; /* ĐÃ BỎ VIỀN NGOÀI */
+    background: transparent !important;
+}
+
+/* Xóa padding/margin của các container nội bộ để không bị che mất cột Su */
+.flatpickr-innerContainer, 
+.flatpickr-rContainer, 
+.flatpickr-days {
+    width: 100% !important;
+    min-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.dayContainer {
+    width: 100% !important;
+    min-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    justify-content: flex-start !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+}
+
+/* Ô Ngày: Chia đúng 7 cột, không khoảng cách */
+.flatpickr-day {
+    font-family: sans-serif !important;
+    color: #333 !important;
+    border-radius: 0 !important; /* Vuông vức để dính liền nhau */
+    height: 40px !important;
+    line-height: 40px !important;
+    margin: 0 !important;
+    
+    /* Tỷ lệ 1/7 hoàn hảo */
+    flex-basis: 14.285% !important; 
+    max-width: 14.285% !important;
+    
+    border: none !important; /* Xóa mọi viền của từng ô */
+    box-sizing: border-box !important;
+}
+
+/* Hàng Thứ: Căn chỉnh lại để thẳng hàng với cột ngày */
+.flatpickr-weekdays {
+    width: 100% !important;
+    margin-bottom: 40px;
+}
+
+.flatpickr-weekday {
+    font-family: sans-serif !important;
+    color: #a04040 !important;
+    font-weight: 600 !important;
+    font-size: 18px !important;
+    flex: 1 !important; /* Chia đều 7 cột */
+}
+
+/* Ngày hôm nay: Chỉ để viền đỏ, không làm lệch khối */
+.flatpickr-day.today {
+    border: none !important;
+    box-shadow: none !important; 
+}
+
+/* Ngày được chọn: Đỏ toàn bộ */
+.flatpickr-day.selected {
+    background: #a04040 !important;
+    color: #fff !important;
+}
+
+/* Ngày không thể chọn: Nền xám dính liền, số xám */
+.flatpickr-day.flatpickr-disabled, 
+.flatpickr-day.flatpickr-disabled:hover {
+    background: #f2f2f2 !important; 
+    color: #d0d0d0 !important;
+    cursor: not-allowed !important;
+}
+
+/* Ẩn các ngày của tháng khác */
+.flatpickr-day.prevMonthDay, 
+.flatpickr-day.nextMonthDay {
+    visibility: hidden;
+}
+
+/* --- Ô CHỌN GIỜ --- */
+.time-picker-wrapper {
+    width: 100% !important; /* Ép phần bao quanh dãn hết 315px */
+    margin-top: 20px;
+}
+
+/* Ô select chọn giờ */
+.time-picker-wrapper {
+    width: 100% !important;
+    margin-top: -25px; /* Giữ nguyên ý định của bạn */
+    
+    /* CÁC DÒNG QUAN TRỌNG ĐỂ SỬA LỖI KHÔNG ẤN ĐƯỢC */
+    position: relative !important; 
+    z-index: 99 !important; /* Đẩy nó lên trên cùng để không bị lịch đè lên */
+    
+    border: 1px solid #ccc !important; 
+    height: 35px !important;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    background-color: #fff !important; /* Đảm bảo có nền trắng để không bị lộ phần lịch bên dưới */
+}
+
+/* --- 4. Ô CHỌN GIỜ CHIẾM TRỌN KHUNG --- */
+.time-select {
+    width: 100% !important;
+    height: 100% !important; /* Ép select cao bằng đúng cái khung wrapper */
+    
+    border: none !important; /* Bỏ viền riêng của select */
+    background: transparent !important; /* Nhìn xuyên qua khung wrapper */
+    
+    /* Chữ Pick a Time màu xám và nằm bên trái */
+    color: #757575 !important;
+    font-size: 16px;
+    text-align: left !important;
+    text-align-last: left !important;
+    padding-left: 15px !important;
+    
+    cursor: pointer !important;
+    appearance: auto !important; /* Giữ mũi tên để người dùng biết là vùng bấm */
+}
+
+.time-select:disabled {
+    background-color: #fff !important;
+    color: #ccc !important;
+    border-color: #eee !important;
+    cursor: not-allowed; /* Hiện biểu tượng cấm khi di chuột vào */
+    opacity: 1;
+}
+
+/* --- FOOTER STYLING --- */
+/* --- TỔNG THỂ FOOTER --- */
+
+.bakes-footer {
+   background-color: #f5f2eb; /* Màu beige nền của Bakes */
+    width: 100%;
+    border-top: 1px solid #eee;
+}
+
+/* --- TỔNG THỂ --- */
+.bakes-footer {
+    background-color: #f5f2eb;
+    width: 100%;
+    border-top: 1px solid #eee;
+}
+
+.footer-content-wrapper {
+    display: flex;
+    width: 100%;
+    min-height: 520px;
+    position: relative; /* Để logo canh theo khung này */
+}
+
+/* --- LOGO: Đặt tuyệt đối để không đẩy chữ --- */
+.footer-logo {
+    position: absolute;
+    top: 50px;  /* Cách đỉnh đúng 50px */
+    left: 58px; /* Thẳng lề với chữ ABOUT */
+}
+
+.footer-logo img {
+    width: 130px;
+    height: auto;
+}
+
+/* --- CỘT TRÁI (60%): Chứa 3 cột thông tin --- */
+/* Chúng ta dùng padding-top lớn để đẩy cả 3 tiêu đề xuống cùng một lúc */
+.about-bakes, .customer-service, .visit-us {
+    flex: 0 0 20%; /* 20% x 3 = 60% */
+    padding-top: 140px; /* Đẩy tất cả H3 xuống ngang hàng nhau */
+    color: #4a4a4a;
+    display: flex;
+    flex-direction: column;
+}
+
+.about-bakes { padding-left: 58px; }
+.customer-service { padding-left: 18px; }
+.visit-us { padding-left: 5px;
+    margin-right: 10px; }
+
+.footer-col h3 {
+    font-size: 0.85em;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #000;
+    letter-spacing: 1px;
+}
+
+.footer-col p {
+    font-size: 1.05em;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+/* --- CỘT PHẢI (40%): Màu cam --- */
+.bakes-club {
+    flex: 0 0 40%; /* Khóa cứng 40% */
+    background-color: #d1573c;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 60px;
+    padding-left: 40px;
+}
+
+.bakes-club h2 {
+    font-size: 3em;
+    margin-bottom: 20px;
+    font-weight: normal;
+}
+
+.bakes-club p{
+    font-size: 1.7em;
+}
+
+.guide-follow{
+    opacity: 0.9;
+ }
+
+.zalo-link {
+    color: white;
+    text-decoration: underline;
+    font-weight: bold;
+}
+
+/* --- FOOTER BOTTOM --- */
+.footer-bottom {
+    padding: 30px 58px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75em;
+    border-top: 1px solid #e8e4db;
+}
+
+.lang-text{
+    font-size: 1.2em;
+}
+
+.language-selector {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+
+/* --- MEDIA QUERIES (Tùy chỉnh cho thiết bị di động - Dưới 900px) --- */
+@media (max-width: 900px) {
+    /* --- HEADER/MENU MOBILE --- */
+    .nav-list {
+        /* Mặc định ẩn trên mobile */
+        display: none; 
+        flex-direction: column;
+        
+        /* Định vị menu trượt xuống */
+        position: absolute; 
+        top: 70px; 
+        left: 0;
+        width: 100%;
+        background-color: #fff;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        z-index: 10;
+        padding: 10px 0;
+    }
+
+    /* Hiển thị menu khi có class 'active' (JS sẽ thêm class này) */
+    .nav-list.active {
+        display: flex;
+    }
+    
+    .nav-list li a {
+        padding: 15px 30px;
+        border-bottom: 1px solid #eee;
+    }
+    
+    .main-header {
+        padding: 15px 20px; /* Giảm padding trên mobile */
+    }
+
+    .main-nav {
+        margin-left: 0;
+    }
+
+    .menu-toggle {
+        display: block; /* Hiện nút toggle menu */
+        border: none;
+        background: none;
+        font-size: 1.5em;
+        margin-left: 15px;
+        cursor: pointer;
+    }
+
+    /* --- FOOTER MOBILE --- */
+    .footer-content-wrapper {
+        /* Chuyển sang bố cục 2 cột trên màn hình nhỏ */
+        grid-template-columns: 1fr 1fr; 
+        padding: 30px 20px;
+    }
+    
+    .bakes-club {
+        grid-column: 1 / -1; /* Khối đỏ chiếm toàn bộ chiều ngang */
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+        padding: 15px 20px;
+    }
+    
+    .copyright {
+        margin-top: 10px;
+    }
+}

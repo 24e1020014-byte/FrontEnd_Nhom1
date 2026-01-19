@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thanh toán - Bakes Saigon</title>
+    <link rel="stylesheet" href="checkout-style.css">
+</head>
+<body>
+    <header class="checkout-header">
+         <div class="header-container">
+             <h1>BAKES SAIGON</h1>
+             <a href="index.html" class="cart-icon-link">
+                 <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                     <path d="M5 9C5 7.89543 5.89543 7 7 7H17C18.1046 7 19 7.89543 19 9V19C19 20.1046 18.1046 21 17 21H7C5.89543 21 5 20.1046 5 19V9Z" stroke="#915744" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                     <path d="M9 7V5C9 3.34315 10.3431 2 12 2C13.6569 2 15 3.34315 15 5V7" stroke="#915744" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                 </svg>
+             </a>
+         </div>
+    </header>
+
+    <main class="checkout-container">
+        <section class="checkout-form">
+          <div class="form-inner-content">
+
+            <form>
+                  <div class="form-section">
+                      <h2 class="section-title">Liên hệ</h2>
+                      <input type="text" placeholder="Email hoặc điện thoại số" class="full-input">
+                  </div>
+
+                  <div class="form-section">
+                         <h2 class="section-title">Giao hàng</h2>
+                         <div class="shipping-options">
+                             <div class="radio-card selected" onclick="toggleShipping('delivery')">
+                                 <div class="radio-text">Vận chuyển</div>
+                                 <span class="icon">
+                                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                         <path d="M2 8H6M2 12H6M2 16H6" stroke="#717171" stroke-width="1.5" stroke-linecap="round"/>
+                                         <path d="M8 17H18M8 17C8 18.1046 8.89543 19 10 19C11.1046 19 12 18.1046 12 17M8 17V6C8 4.89543 8.89543 4 10 4H16C17.1046 4 18 4.89543 18 6V9H21C21.75 9 22.4 9.5 22.6 10.2L23.4 13.7C23.8 15.1 22.8 16.4 21.3 16.4H18M18 17C18 18.1046 18.8954 19 20 19C21.1046 19 22 18.1046 22 17" stroke="#717171" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                     </svg>
+                                 </span>
+                             </div>
+                     
+                             <div class="radio-card" onclick="toggleShipping('pickup')">
+                                 <div class="radio-text">Lấy hàng</div>
+                                 <span class="icon">
+                                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                         <path d="M5 20H19M5 20C4.44772 20 4 19.5523 4 19V9C4 8.44772 4.44772 8 5 8H19C19.5523 8 20 8.44772 20 9V19C20 19.5523 19.5523 20 19 20M5 20V8" stroke="#717171" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                         <path d="M4 8C4 8 5.5 6 8 6C10.5 6 12 8 12 8C12 8 13.5 6 16 6C18.5 6 20 8 20 8" stroke="#717171" stroke-width="1.5" stroke-linecap="round"/>
+                                         <path d="M10 20V16C10 15.4477 10.4477 15 11 15H13C13.5523 15 14 15.4477 14 16V20" stroke="#717171" stroke-width="1.5" stroke-linecap="round"/>
+                                     </svg>
+                                 </span>
+                             </div>
+                         </div>
+                    </div>
+
+                  <div class="col-main-checkout" id="main-content-wrapper">
+                      
+                      <div class="address-fields" id="shipping-address-section">
+                          <div class="country-wrapper">
+                              <label>Quốc gia</label>
+                              <select><option>Việt Nam</option></select>
+                          </div>
+                          <div class="row-inputs">
+                              <input type="text" placeholder="Tên đầu tiên">
+                              <input type="text" placeholder="Tên cuối cùng">
+                          </div>
+                          <input type="text" placeholder="Địa chỉ" class="full-input">
+                          <input type="text" placeholder="Apt, mật, vv (tùy chọn)" class="full-input">
+                          <div class="row-inputs">
+                              <input type="text" placeholder="Thành phố">
+                              <input type="text" placeholder="Mã bưu chính (không bắt buộc)">
+                          </div>
+                          <input type="text" placeholder="Điện thoại" class="full-input">
+                          <div class="save-info-container">
+                              <input type="checkbox" id="save-info" name="save-info">
+                              <label for="save-info">Lưu thông tin này cho thời gian tới</label>
+                          </div>
+                      </div>
+
+                      <div id="delivery-method-section">
+                          <h3 class="sub-title">Phương thức vận chuyển</h3>
+                          <div class="method-container">
+                              <div class="radio-card selected" onclick="selectCard(this, 'delivery')">
+                                  <div class="radio-text">0 -> 3.5km từ Bakes gần nhất</div>
+                                  <div class="price">35.000 ₫</div>
+                              </div>
+                              <div class="radio-card" onclick="selectCard(this, 'delivery')">
+                                  <div class="radio-text">3.5 -> 6km từ Bakes gần nhất</div>
+                                  <div class="price">50.000 ₫</div>
+                              </div>
+                              <div class="radio-card" onclick="selectCard(this, 'delivery')">
+                                  <div class="radio-text">6 -> 10km từ Bakes gần nhất</div>
+                                  <div class="price">65.000 ₫</div>
+                              </div>
+                          </div>
+                      </div>
+
+                      <div id="pickup-location-section" style="display: none;">
+                          <div class="section-header">
+                              <div>
+                                  <h3 class="sub-title">Địa điểm nhận hàng</h3>
+                                  <p class="desc">Có 2 địa điểm còn hàng gần bạn</p>
+                              </div>
+                              <div class="location-tag">
+                                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                                  <span>Việt Nam</span>
+                              </div>
+                          </div>
+                          <div class="method-container">
+                              <div class="radio-card selected" onclick="selectCard(this, 'pickup')">
+                                  <div class="radio-text">
+                                      <div class="radio-info">
+                                          <strong>Bakes Turtle Lake</strong> (8,9 km)
+                                          <small>47B Tran Cao Van, Ho Chi Minh City</small>
+                                      </div>
+                                  </div>
+                                  <div class="status">MIỄN PHÍ<br><small>Thường sẵn sàng trong 24 tiếng</small></div>
+                              </div>
+                              <div class="radio-card" onclick="selectCard(this, 'pickup')">
+                                  <div class="radio-text" >
+                                      <div class="radio-info">
+                                         <strong>Bakes Thao Dien</strong> (9,6 km)
+                                         <small>16 Thảo Điền, Ho Chi Minh City</small>
+                                      </div>
+                                  </div>
+                                  <div class="status">MIỄN PHÍ<br><small>Thường sẵn sàng trong 24 tiếng</small></div>
+                              </div>
+                          </div>
+                      </div>
+              
+                      <div class="form-section" id="payment-section-wrapper">
+                          <div class="section-title">Phương thức thanh toán</div>
+                          <p class="desc">Tất cả các giao dịch là an toàn và được mã hóa.</p>
+              
+                          <div class="payment-methods-container">
+                              <div class="payment-card" onclick="selectPayment(this)">
+                                  <div class="payment-header">
+                                      <div class="radio-text">
+                                          <input type="radio" name="payment_method" value="onepay" style="display:none">
+                                          OnePAY - Credit/ATM card/QR
+                                      </div>
+                                      <div class="payment-logos">
+                                          <img src="https://upload.wikimedia.org/wikipedia/commons/d/d6/Visa_2021.svg" alt="Visa">
+                                          <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="Mastercard">
+                                          <img src="/img/jcb.BgZHqF0u.svg" alt="jbc">
+                                          <span class="more-count">+2</span>
+                                      </div>
+                                  </div>
+                                  <div class="payment-content method-onepay">
+                                      <div class="payment-icon">
+                                          <svg viewBox="0 0 120 60" xmlns="http://www.w3.org/2000/svg" class="browser-svg">
+                                             <path d="M85 27 V7 H5 V53 H85 V33" fill="none" stroke="#737373" stroke-width="1.2" stroke-linejoin="miter"/>
+            
+                                             <line x1="5" y1="17" x2="85" y2="17" stroke="#737373" stroke-width="1.2"/>
+            
+                                             <circle cx="10" cy="12" r="1.5" fill="#737373"/>
+                                             <circle cx="16" cy="12" r="1.5" fill="#737373"/>
+                                             <circle cx="22" cy="12" r="1.5" fill="#737373"/>
+            
+                                             <g>
+                                                 <line x1="70" y1="30" x2="95" y2="30" stroke="#737373" stroke-width="1.2" stroke-linecap="round"/>
+                                                 <path d="M92 28L95 30L92 32" fill="none" stroke="#737373" stroke-width="1.2" stroke-linecap="round"/>
+                                             </g>
+                                         </svg>
+                                      </div>
+                                      <p>Sau khi nhấp vào "Thanh toán ngay", bạn sẽ được chuyển hướng đến OnePAY - Credit/ATM card/QR để hoàn thành mua hàng của bạn một cách an toàn.</p>
+                                  </div>
+                              </div>
+
+                              <div class="payment-card selected" onclick="selectPayment(this)">
+                                  <div class="payment-header">
+                                      <div class="radio-text">
+                                          <input type="radio" name="payment_method" value="cod" checked style="display:none">
+                                          Thanh toán khi nhận hàng (COD)
+                                      </div>
+                                  </div>
+                              </div>
+              
+                              <div class="payment-card" onclick="selectPayment(this)">
+                                  <div class="payment-header">
+                                      <div class="radio-text">
+                                          <input type="radio" name="payment_method" value="pickup_pay" style="display:none">
+                                          Pickup in store
+                                      </div>
+                                  </div>
+                                  <div class="payment-content method-pickup">
+                                      <div class="pickup-info">
+                                          Bakes<br>47 Tran Cao Van<br>District 3, Ward 6<br>Monday-Sunday: 8am - 10pm
+                                      </div>
+                                  </div>
+                              </div>
+                          </div>
+                     </div>
+                 
+                 <div id="billing-address-section" class="billing-section">
+                     <h3 class="section-title">Địa chỉ thanh toán</h3>
+                     <div class="method-container">
+                         <div class="radio-card selected" onclick="window.selectBillingMethod(this, false)">
+                             <div class="radio-input">
+                                 <input type="radio" name="billing_option" checked>
+                             </div>
+                            <label class="radio-label">Giống như địa chỉ giao hàng</label>
+                         </div>
+        
+                         <div class="radio-card" onclick="window.selectBillingMethod(this, true)">
+                              <div class="radio-input">
+                                  <input type="radio" name="billing_option">
+                              </div>
+                              <label class="radio-label">Sử dụng địa chỉ thanh toán khác</label>
+                         </div>
+                         <div class="billing-address-form" id="extra-billing-fields" style="display: none;">
+                             <div class="compact-row">
+                                 <div class="country-wrapper-small">
+                                     <label>Quốc gia</label>
+                                     <select><option>Việt Nam</option></select>
+                                 </div>
+                             </div>
+            
+                             <div class="row-inputs-small">
+                                 <input type="text" placeholder="Tên đầu tiên">
+                                 <input type="text" placeholder="Tên cuối cùng">
+                             </div>
+
+                             <input type="text" placeholder="Địa chỉ" class="full-input-small">
+                             <input type="text" placeholder="Apt, mật, vv (tùy chọn)" class="full-input-small">
+
+                             <div class="row-inputs-small">
+                                 <input type="text" placeholder="Thành phố">
+                                 <input type="text" placeholder="Mã bưu chính">
+                             </div>
+                 
+                             <input type="text" placeholder="Điện thoại (tùy chọn)" class="full-input-small">
+                         </div>
+                     </div>
+                 </div>             
+
+                 <div id="tip-section-wrapper" class="tip-section">
+                        <h3 class="section-title">Thêm tiền boa</h3>
+                        <div class="tip-card-wrapper">
+                            <div class="tip-header-row">
+                                <input type="checkbox" id="tip-check" onchange="toggleTipSection(this)">
+                                <label for="tip-check">Thể hiện sự ủng hộ của bạn đối với đội ngũ tại BAKES SAIGON</label>
+                            </div>
+
+                            <div id="tip-content-area" style="display: none;">
+                                <div class="tip-grid-box">
+                                    <div class="tip-box" onclick="selectTip(this, 5)">
+                                        <span class="p">5%</span>
+                                        <span id="tip-5-val" class="v">0 ₫</span>
+                                    </div>
+                                    <div class="tip-box" onclick="selectTip(this, 10)">
+                                        <span class="p">10%</span>
+                                        <span id="tip-10-val" class="v">0 ₫</span>
+                                    </div>
+                                    <div class="tip-box selected" onclick="selectTip(this, 0)">
+                                        <span class="p">Không</span>
+                                    </div>
+                                </div>
+                    
+                                <div class="tip-input-group">
+                                    <div class="input-field-custom">
+                                        <input type="text" id="custom-tip-input" placeholder="Tiền boa tùy chỉnh" oninput="handleCustomInput(this.value)">
+                                        <span class="currency-symbol">₫</span>
+                                        <div class="step-controls">
+                                            <span onclick="adjustTip(-1)">-</span>
+                                            <span onclick="adjustTip(1)">+</span>
+                                        </div>
+                                    </div>
+                                    <button type="button" class="add-tip-button" onclick="window.applyCustomTip()">Thêm tiền boa</button>
+                                </div>
+                                <p id="tip-error-msg" style="display: none; font-size: 13px; color: #333; margin-top: 8px; text-align: left;"></p>
+                                <p class="thanks-note">Cảm ơn bạn, chúng tôi đánh giá cao điều này.</p>
+                            </div>
+                        </div>
+                  </div>
+
+                 <div id="checkout-footer" class="checkout-footer">
+                     <button type="button" class="pay-now-btn">Hoàn thành đơn đặt hàng</button>
+                     <div class="cancel-container">
+                         <a href="#" class="cancel-link">Đơn huỷ</a>
+                     </div>
+                 </div>
+            </form>
+
+          </div>
+        </section>
+
+        <aside class="order-summary">
+          <div class="order-part">
+            <div class="product-item">
+                <div class="product-img">
+                    <img src="img/aiyu-jelly-lemon-iced-tea-691066.webp" alt="product">
+                    <span class="badge" id="cart-qty">1</span>
+                </div>
+                <div class="product-info">
+                    <span class="name">Trà Chanh Thạch Aiyu</span>
+                    <span class="variant">320ML</span>
+                </div>
+                <div class="price" id="product-total-price">68.000 ₫</div>
+            </div>
+
+            <div class="discount-code">
+                <input type="text" placeholder="Giảm giá">
+                <button>Áp dụng</button>
+            </div>
+
+            <div class="summary-lines">
+                <div class="line">
+                    <span>Tổng cộng tiền hàng</span>
+                    <span id="subtotal">68.000 ₫</span>
+                </div>
+                <div class="line">
+                    <span>Vận chuyển</span>
+                    <span id="shipping-fee">35.000 ₫</span>
+                </div>
+                <div class="line total">
+                    <span>Tổng cộng</span>
+                    <span class="grand-total" id="final-total"><small>VND</small> 103.000 ₫</span>
+                </div>
+            </div>
+          </div>
+        </aside>
+    </main>
+    <script src="checkout.js"></script>
+</body>
+</html>

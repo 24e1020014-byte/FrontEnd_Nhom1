@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bakes Saigon | Birthday Cakes</title>
+  <link rel="icon" href="assets/images/monogramz_footer.webp" type="image/webp">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/header.css" />
+  <link rel="stylesheet" href="assets/css/products.css" />
+  <link rel="stylesheet" href="assets/css/footer.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+  <link rel="stylesheet" href="assets/css/product-detail.css" />
+
+</head>
+
+<body>
+
+  <!-- 🔹 Top Bar -->
+  <div class="topbar">
+    <div class="marquee" id="myMarquee" aria-hidden="true">
+        <div class="marquee__wrapper">
+            <div class="marquee__item">Tung tăng chơi trăng – Now available in stores!</div>
+            <div class="marquee__item">Tung tăng chơi trăng – Now available in stores!</div>
+            <!-- <div class="marquee__item">Tung tăng chơi trăng – Now available in stores!</div> -->
+        </div>
+    </div>
+  </div>
+
+
+
+
+
+<!-- 🔹 HEADER -->
+<header class="site-header">
+  <div class="container header-container">
+      
+      <!-- Logo -->
+      <div class="header-logo">
+          <a href="../../../index.html" class="logo-link">
+              <img src="assets/images/BAKES__Logo.avif" alt="Bakes Logo">
+          </a>
+      </div>
+
+      <!-- Menu chính -->
+      <nav class="main-nav">
+          <ul class="nav-list">
+              <li><a href="#">TUNG TĂNG CHƠI TRĂNG 2025</a></li>
+              <li><a href="#">B2B</a></li>
+              <li><a href="#">COMBO/GIFT</a></li>
+              <li><a href="#">BIRTHDAY CAKE</a></li>
+              <li><a href="#">ORDER FOR LATER</a></li>
+              <li><a href="#">ABOUT US</a></li>
+          </ul>
+      </nav>
+
+      <!-- Khu bên phải -->
+      <div class="header-actions">
+          <div class="lang-switch">
+              <select>
+                  <option>EN</option>
+                  <option>VN</option>
+              </select>
+          </div>
+
+          <a href="../../../login.html" class="header-icon account">
+              <i class="fa-regular fa-user"></i>
+          </a>
+
+          <a href="../../GHTT/index.html" class="header-icon cart">
+              <i class="fa-solid fa-cart-shopping"></i>
+              <span class="cart-count">0</span>
+          </a>
+      </div>
+
+  </div>
+</header>
+
+
+<div class="container product-detail-wrapper" style="margin-top: 40px; margin-bottom: 80px;">
+  <div class="product-layout">
+    
+    <div class="product-gallery-side">
+      <div class="main-image-container">
+        <img id="mainImage" src="assets/images/cheesecake12/CopyofBIRTHDAYREBIRTHCAKE6786.webp" alt="Main Cake">
+        <span class="badge-detail">NEW IN</span>
+      </div>
+      
+      <div class="thumbnail-list">
+        <div class="thumb-item active" onclick="changeImage(this, 'assets/images/cheesecake12/CopyofBIRTHDAYREBIRTHCAKE6786.webp')">
+          <img src="assets/images/cheesecake12/CopyofBIRTHDAYREBIRTHCAKE6786.webp">
+        </div>
+        <div class="thumb-item" onclick="changeImage(this, 'assets/images/cheesecake12/CopyofBIRTHDAYREBIRTHCAKE6809-Edit-Edit-Edit.webp')">
+          <img src="assets/images/cheesecake12/CopyofBIRTHDAYREBIRTHCAKE6809-Edit-Edit-Edit.webp">
+        </div>
+        <div class="thumb-item" onclick="changeImage(this, 'assets/images/cheesecake12/CopyofBIRTHDAYREBIRTHCAKE6887.webp')">
+          <img src="assets/images/cheesecake12/CopyofBIRTHDAYREBIRTHCAKE6887.webp">
+        </div>
+        <div class="thumb-item" onclick="changeImage(this, 'assets/images/cheesecake12/CopyofBIRTHDAYREBIRTHCAKE6850-Edit-2.webp')">
+          <img src="assets/images/cheesecake12/CopyofBIRTHDAYREBIRTHCAKE6850-Edit-2.webp">
+        </div>
+      </div>
+    </div>
+
+    <div class="product-info-side">
+      <h1 class="product-title-large">Salted Plum Strawberry No-Bake Cheesecake | ⌀12cm</h1>
+      
+      <div class="product-price-large">400.000₫</div>
+
+      <div class="quantity-selector">
+        <button onclick="decreaseQty()">-</button>
+        <input type="number" id="qtyInput" value="1" min="1" readonly>
+        <button onclick="increaseQty()">+</button>
+      </div>
+
+      <button class="btn-add-cart-large" id="addToCartBtn">
+        <span class="btn-text">ADD TO CART</span>
+        <span class="btn-price">• 400.000₫</span>
+      </button>
+
+      <div class="product-accordions">
+        <div class="accordion-item open">
+          <div class="accordion-header" onclick="toggleAccordion(this)">
+            DESCRIPTIONS <i class="fa-solid fa-chevron-down"></i>
+          </div>
+          <div class="accordion-body" style="display: block;">
+            <p>A poetic strawberry garden with fresh fruity and light flavors. Our Bakes creative take on a no-bake cheesecake with layers of strawberry marmalade, red velvet cake and salted jelly.
+
+Eat all layers in one bite for an explosion of flavors and textures: soft, creamy, crunchy; sour, sweet, salty, buttery.</p>
+            <p><strong>Inside:</strong> Cream cheese & yogurt mousse, salted plum tea jelly, strawberry marmalade (chunky), red velvet cake, buttery biscuit base.</p>
+            <p><strong>Outside:</strong> Raspberry jelly belt.</p>
+            <p><strong>Top:</strong> strawberry-shaped salted plum tea jelly, ladybug bonbon filled with strawberry jam, chocolate leaf, chocolate ladybug.</p>
+            <p><em>Size: 12cm (2–4 servers) |  15cm (5–8 servers) </em></p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="toggleAccordion(this)">
+            WHAT'S SPECIAL? <i class="fa-solid fa-chevron-down"></i>
+          </div>
+          <div class="accordion-body">
+            <p>Our pastries are handmade daily by a team of passionate French-trained bakers using the best ingredients, from local (organic when we can) fruits, French butter, Belgium chocolate, and are free of food coloring and chemicals.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+
+<section class="related-products-section">
+  <div class="container">
+    
+    <div class="section-title">
+      <h3>YOU MIGHT ALSO LIKE</h3>
+      <div class="title-divider"></div>
+    </div>
+
+    <div class="product-gallery layout-4">
+      
+        <div class="product">
+            <div class="image-wrapper">
+                <img src="assets/images/matcha12/MATCHA_TIRA_01.webp" class="img img1 active" alt="Product 3">
+                <img src="assets/images/matcha12/MATCHA_TIRA_02.webp" class="img img2" alt="Product 3 Hover">
+                <img src="assets/images/matcha12/MATCHA_TIRAMISU_12cm.webp" class="img img3" alt="Product 3 Hover">
+                <div class="progress-container"></div>
+                <button class="add-to-cart-btn">ADD TO CART</button>
+            </div>
+            <p class="title">Matcha Tiramisu | ⌀12cm</p>
+            <p class="price">450.000₫</p>
+        </div>
+
+        <div class="product">
+            <div class="image-wrapper">
+                <span class="badge">NEW IN</span>
+                <img src="assets/images/mousse12/BIRTHDAYREBIRTH9008-Edit_1.webp" class="img img1 active" alt="Product 4">
+                <img src="assets/images/mousse12/BIRTHDAYREBIRTH9020_2.webp" class="img img2" alt="Product 4 Hover">
+                <img src="assets/images/mousse12/fresh-avocado-mousse-254674.webp" class="img img3" alt="Product 4 Hover">
+                <div class="progress-container"></div>
+                <button class="add-to-cart-btn">ADD TO CART</button>
+            </div>
+            <p class="title">Fresh Avocado Mousse | ⌀12cm</p>
+            <p class="price">400.000₫</p>
+        </div>
+
+        <div class="product">
+            <div class="image-wrapper">
+                <img src="assets/images/classTir/CLASSIC_TIRAMISU_4_5b46aae3-482a-4934-8206-eddb0e20773f.webp" class="img img1 active" alt="Product 7">
+                <img src="assets/images/classTir/CLASSIC_TIRAMISU_5_a12e352e-5dfd-4bd8-9225-596a51e8c6cc.webp" class="img img2" alt="Product 7 Hover">
+                <img src="assets/images/classTir/ClassicTiramisu12cm.webp" class="img img3" alt="Product 7 Hover">
+                <div class="progress-container"></div>
+                <button class="add-to-cart-btn">ADD TO CART</button>
+            </div>
+            <p class="title">Classic Tiramisu | ⌀12cm</p>
+            <p class="price">435.000₫</p>
+        </div>
+
+        <div class="product">
+            <div class="image-wrapper">
+                <span class="badge">NEW IN</span>
+                <img src="assets/images/tirasu12/RaspberryTiramisu12cm.webp" class="img img1 active" alt="Product 9">
+                <img src="assets/images/tirasu12/RASPBERRYTIRAMISU_1.webp" class="img img2" alt="Product 9 Hover">
+                <img src="assets/images/tirasu12/RASPBERRYTIRAMISU_6.webp" class="img img3" alt="Product 9 Hover">
+                <div class="progress-container"></div>
+                <button class="add-to-cart-btn">ADD TO CART</button>
+            </div>
+            <p class="title">Raspberry Tiramisu | ⌀12cm</p>
+            <p class="price">450.000₫</p>
+        </div>
+        
+    </div>
+  </div>
+</section>
+
+
+
+
+<section class="service-perks">
+  <div class="container perks-container">
+    <div class="perks-content">
+      <h4 class="perks-title">BIRTHDAY SERVICE PERKS</h4>
+      <p class="perks-subtitle">Every Bakes birthday cake now comes with:</p>
+      <ul class="perks-list">
+        <li><strong>Free shipping up to 50K</strong> for orders from 450K</li>
+        <li><strong>10% off</strong> for Bakes Club members</li>
+        <li><strong>Full party set</strong>, including: knife, candles, paper plates, spoons, birthday hat, topper, reusable bag & ice packs</li>
+      </ul>
+      <p class="perks-note">We’ve packed the whole party — so you don’t have to. 🎂</p>
+    </div>
+    <div class="perks-image">
+      <img src="assets/images/Package.webp" alt="Bakes Party Set">
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    
+    <div class="footer-col about-col">
+      <div class="footer-logo">
+        <img src="assets/images/monogramz_footer.webp" alt="Bakes Symbol" style="height: 50px;"> 
+      </div>
+      <h5 class="footer-heading">ABOUT BAKES</h5>
+      <p class="footer-text">
+        Bakes is a French pâtisserie that believes pastry should be like <em>love</em>: exciting, thoughtful, honest.<br>
+        The rest is just packaging.
+      </p>
+    </div>
+
+    <div class="footer-col">
+      <h5 class="footer-heading">CUSTOMER SERVICE</h5>
+      <p class="footer-text">
+        Hotline: +84 902 77 42 44<br>
+        Brand Partners: +84 909 55 88 49<br>
+        (Mon - Fri, 09:00 - 18:00)<br>
+        Email: team@bakes-saigon.com
+      </p>
+    </div>
+
+    <div class="footer-col">
+      <h5 class="footer-heading">VISIT US</h5>
+      
+      <div class="address-group" style="margin-bottom: 20px;">
+        <strong>Bakes Thao Dien</strong>
+        <p class="footer-text">
+          Bakery, Patisserie<br>
+          16 Thao Dien, District 2, HCMC
+        </p>
+      </div>
+
+      <div class="address-group" style="margin-bottom: 20px;">
+        <strong>Bakes Turtle Lake</strong>
+        <p class="footer-text">
+          Bakery, Patisserie<br>
+          47B Tran Cao Van, District 3, HCMC
+        </p>
+      </div>
+
+      <div class="address-group">
+        <strong>Bakes Phu My Hung</strong>
+        <p class="footer-text">
+          Bakery, Patisserie<br>
+          169 Nguyen Duc Canh, District 7, HCMC
+        </p>
+      </div>
+    </div>
+
+    <div class="footer-col club-col">
+      <h3 class="club-title">Join Bakes Club</h3>
+      <p class="club-desc">
+        Get the occasional news and special offers only for our members by following<br>
+        <a href="https://zalo.me/1592279760487466872" target="_blank" class="zalo-link" style="text-decoration: underline;">Bakes Zalo Official Account</a>
+      </p>
+    </div>
+
+  </div>
+  
+  <div class="footer-bottom container">
+    <div class="lang-dropdown">
+        <div class="lang-selected">
+            ENGLISH <i class="fa-solid fa-chevron-down"></i>
+        </div>
+        <ul class="lang-list">
+          <li data-lang="ENGLISH" class="hidden">ENGLISH</li> 
+          <li data-lang="VIETNAMESE">VIETNAMESE</li>
+      </ul>
+    </div>
+
+    <div class="copyright">© BAKES SAIGON 2025 · SAY HELLO</div>
+</div>
+</footer>
+
+
+<script src="assets/js/main.js"></script>
+  <script src="assets/js/menu.js"></script>
+  <script src="assets/js/filter.js"></script>
+  <script src="assets/js/cart.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+        const SPEED_PX_PER_SEC = 60; // tốc độ: pixel/giây — chỉnh nhanh/chậm ở đây
+        const marquees = document.querySelectorAll('.marquee');
+
+        marquees.forEach(m => initMarquee(m, SPEED_PX_PER_SEC));
+        window.addEventListener('resize', debounce(() => {
+            marquees.forEach(m => initMarquee(m, SPEED_PX_PER_SEC));
+        }, 200));
+        });
+
+        function initMarquee(marqueeEl, speedPxPerSec) {
+        // hủy style cũ nếu có
+        if (marqueeEl._marqueeStyleTag) {
+            marqueeEl._marqueeStyleTag.remove();
+            marqueeEl._marqueeStyleTag = null;
+        }
+
+        const wrapper = marqueeEl.querySelector('.marquee__wrapper');
+        const item = marqueeEl.querySelector('.marquee__item');
+        if (!wrapper || !item) return;
+
+        // reset: chỉ giữ 1 bản sao ban đầu
+        wrapper.innerHTML = '';
+        wrapper.appendChild(item.cloneNode(true));
+
+        // đảm bảo trình duyệt đã tính toán kích thước
+        void wrapper.offsetWidth;
+
+        const containerW = marqueeEl.clientWidth || marqueeEl.getBoundingClientRect().width;
+        // Nhân bản item tới khi tổng chiều rộng >= 2 * container (đảm bảo ít nhất 2 sequence)
+        let safety = 0;
+        while (wrapper.scrollWidth < containerW * 2 && safety < 100) {
+            wrapper.appendChild(item.cloneNode(true));
+            safety++;
+        }
+
+        // Nếu vẫn không đủ thì thoát
+        const totalWidth = wrapper.scrollWidth;
+        if (!totalWidth) return;
+
+        // slideDistance = 1 sequence = half tổng vì chúng ta xây dựng 2 sequence liên tiếp
+        const slideDistance = totalWidth / 2;
+        if (!slideDistance) return;
+
+        // thời gian = quãng đường / tốc độ
+        const durationSec = Math.max(4, slideDistance / speedPxPerSec); // tối thiểu 4s để không quá nhanh
+
+        // tạo tên keyframe duy nhất và inject style
+        const keyframeName = 'marqueeAnim_' + Math.floor(Math.random() * 1e6);
+        const styleTag = document.createElement('style');
+        styleTag.innerHTML = `
+            @keyframes ${keyframeName} {
+            0%   { transform: translateX(0); }
+            100% { transform: translateX(-${slideDistance}px); }
+            }
+        `;
+        document.head.appendChild(styleTag);
+        marqueeEl._marqueeStyleTag = styleTag;
+
+        // gán animation cho wrapper
+        wrapper.style.animation = `${keyframeName} ${durationSec}s linear infinite`;
+        wrapper.style.animationTimingFunction = 'linear';
+        wrapper.style.willChange = 'transform';
+        }
+
+        // debounce nhỏ
+        function debounce(fn, wait) {
+        let t;
+        return (...args) => {
+            clearTimeout(t);
+            t = setTimeout(() => fn.apply(this, args), wait);
+        };
+        }
+    </script>
+
+<!--  ẩn topbar khi cuộn trang -->
+    <script>
+        const topbar = document.querySelector('.topbar');
+        const root = document.documentElement;
+        const topbarH = parseInt(getComputedStyle(root).getPropertyValue('--topbar-h')) || 40;
+
+        window.addEventListener('scroll', () => {
+        if (window.scrollY >= topbarH) {
+            document.body.classList.add('topbar-hidden');
+            document.querySelector('.site-header').style.top = '0';
+        } else {
+            document.body.classList.remove('topbar-hidden');
+            document.querySelector('.site-header').style.top = topbarH + 'px';
+        }
+        });
+    </script>
+
+
+    <script>
+        document.querySelectorAll('.product').forEach(product => {
+            const wrapper = product.querySelector('.image-wrapper');
+            const imgs = wrapper.querySelectorAll('img');
+            const progressContainer = wrapper.querySelector('.progress-container');
+            
+            let timer;
+            let currentIndex = 0;
+            const DISPLAY_TIME = 2000; // Thời gian mỗi ảnh (2 giây)
+
+            // Hàm vẽ lại các thanh progress
+            function renderProgressBars() {
+                // Nếu chưa có container (do HTML chưa sửa) thì return để tránh lỗi
+                if (!progressContainer) return; 
+
+                progressContainer.innerHTML = ''; // Xóa thanh cũ
+                
+                imgs.forEach((_, i) => {
+                    // Tạo khung xám
+                    const segment = document.createElement('div');
+                    segment.classList.add('progress-segment');
+
+                    // Tạo thanh trắng bên trong
+                    const fill = document.createElement('div');
+                    fill.classList.add('progress-fill');
+
+                    // Logic hiển thị:
+                    if (i < currentIndex) {
+                        fill.style.width = '100%'; // Ảnh đã qua -> Full trắng
+                    } else if (i > currentIndex) {
+                        fill.style.width = '0%';   // Ảnh chưa tới -> Rỗng
+                    } else {
+                        // Ảnh đang xem -> Chạy Animation
+                        fill.style.animation = `fillAnimation ${DISPLAY_TIME}ms linear forwards`;
+                    }
+
+                    segment.appendChild(fill);
+                    progressContainer.appendChild(segment);
+                });
+            }
+
+            // Hàm chuyển ảnh tiếp theo
+            function nextImage() {
+                // Ẩn ảnh cũ
+                imgs[currentIndex].classList.remove('active');
+                
+                // Tăng index
+                currentIndex = (currentIndex + 1) % imgs.length;
+                
+                // Hiện ảnh mới
+                imgs[currentIndex].classList.add('active');
+                
+                // Vẽ lại thanh progress
+                renderProgressBars();
+            }
+
+            // SỰ KIỆN HOVER
+            product.addEventListener('mouseenter', () => {
+                // 1. Reset về ảnh đầu tiên khi hover vào
+                imgs.forEach(img => img.classList.remove('active'));
+                currentIndex = 0;
+                imgs[0].classList.add('active');
+
+                // 2. Vẽ thanh progress đầu tiên
+                renderProgressBars();
+
+                // 3. Bắt đầu đếm giờ chuyển ảnh
+                timer = setInterval(nextImage, DISPLAY_TIME);
+            });
+
+            // SỰ KIỆN RỜI CHUỘT
+            product.addEventListener('mouseleave', () => {
+                // Dừng chuyển ảnh
+                clearInterval(timer);
+                
+                // Xóa thanh progress để gọn gàng
+                if (progressContainer) progressContainer.innerHTML = '';
+                
+                // Reset ảnh về ảnh gốc (ảnh 1)
+                imgs.forEach(img => img.classList.remove('active'));
+                imgs[0].classList.add('active');
+                currentIndex = 0;
+            });
+        });
+    </script>
+
+    <!-- xử lý tăng giỏ hàng khi add to cart -->
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+          const cartCountEl = document.querySelector('.cart-count');
+
+          // --- PHẦN 1: XỬ LÝ CÁC NÚT NHỎ (Ở LIST SẢN PHẨM) ---
+          const addToCartBtns = document.querySelectorAll('.add-to-cart-btn');
+          addToCartBtns.forEach(btn => {
+              btn.addEventListener('click', function(e) {
+                  // ... (Code cũ của bạn giữ nguyên) ...
+                  e.preventDefault();
+                  let currentCount = parseInt(cartCountEl.innerText);
+                  currentCount++;
+                  cartCountEl.innerText = currentCount;
+                  // ... hiệu ứng ...
+              });
+          });
+
+          // --- PHẦN 2: XỬ LÝ NÚT LỚN (MỚI THÊM VÀO ĐÂY) ---
+          const mainAddToCartBtn = document.getElementById('addToCartBtn');
+          if (mainAddToCartBtn) {
+              mainAddToCartBtn.addEventListener('click', function(e) {
+                  e.preventDefault();
+                  
+                  // Tăng số
+                  let currentCount = parseInt(cartCountEl.innerText);
+                  currentCount++;
+                  cartCountEl.innerText = currentCount;
+
+                  // Rung giỏ hàng
+                  const cartIcon = document.querySelector('.header-icon.cart');
+                  cartIcon.classList.add('cart-shake');
+                  setTimeout(() => { cartIcon.classList.remove('cart-shake'); }, 500);
+
+                  // Hiệu ứng nút lớn
+                  const originalHTML = this.innerHTML;
+                  this.innerHTML = '<span class="btn-text" style="font-weight:700">ADDED! ✓</span>';
+                  this.style.backgroundColor = "#8b1e14";
+                  this.style.color = "#fff";
+
+                  setTimeout(() => {
+                      this.innerHTML = originalHTML;
+                      this.style.backgroundColor = "";
+                      this.style.color = "";
+                  }, 1000);
+              });
+          }
+      });
+    </script>
+
+    <script>
+      /* --/* --- LOGIC CHUYỂN ĐỔI NGÔN NGỮ (ẨN MỤC ĐÃ CHỌN) --- */
+    document.addEventListener('DOMContentLoaded', () => {
+        const langDropdown = document.querySelector('.lang-dropdown');
+        const langSelected = document.querySelector('.lang-selected');
+        const langItems = document.querySelectorAll('.lang-list li');
+
+        // 1. Bật/Tắt menu
+        if (langDropdown) {
+            langDropdown.addEventListener('click', (e) => {
+                e.stopPropagation();
+                langDropdown.classList.toggle('active');
+            });
+
+            document.addEventListener('click', () => {
+                langDropdown.classList.remove('active');
+            });
+        }
+
+        // 2. Xử lý khi chọn ngôn ngữ
+        langItems.forEach(item => {
+            item.addEventListener('click', (e) => {
+                // Ngăn việc sự kiện click lan ra ngoài làm đóng menu ngay lập tức (nếu cần xử lý thêm)
+                // e.stopPropagation(); 
+                
+                const selectedText = item.innerText;
+
+                // BƯỚC QUAN TRỌNG: 
+                // 1. Hiện lại tất cả các mục trong danh sách (xóa class hidden)
+                langItems.forEach(li => li.classList.remove('hidden'));
+
+                // 2. Ẩn mục vừa được bấm chọn (thêm class hidden)
+                item.classList.add('hidden');
+                
+                // 3. Cập nhật chữ hiển thị bên ngoài
+                langSelected.innerHTML = `${selectedText} <i class="fa-solid fa-chevron-down"></i>`;
+
+                // --- HIỆU ỨNG FADE ---
+                document.body.classList.add('switching-lang');
+                setTimeout(() => {
+                    document.body.classList.remove('switching-lang');
+                }, 500); 
+            });
+        });
+    });
+    </script>
+
+    <script>
+      // 1. Đổi ảnh khi bấm Thumbnail
+      function changeImage(element, src) {
+          document.getElementById('mainImage').src = src;
+          
+          // Xóa active cũ
+          document.querySelectorAll('.thumb-item').forEach(el => el.classList.remove('active'));
+          // Thêm active mới
+          element.classList.add('active');
+      }
+
+      // 2. Tăng giảm số lượng
+      function increaseQty() {
+          let input = document.getElementById('qtyInput');
+          input.value = parseInt(input.value) + 1;
+          updatePriceBtn();
+      }
+
+      function decreaseQty() {
+          let input = document.getElementById('qtyInput');
+          if (parseInt(input.value) > 1) {
+              input.value = parseInt(input.value) - 1;
+              updatePriceBtn();
+          }
+      }
+
+      // Cập nhật giá trên nút
+      function updatePriceBtn() {
+          let qty = parseInt(document.getElementById('qtyInput').value);
+          let price = 400000;
+          let total = qty * price;
+          
+          // Format tiền tệ (VD: 400.000₫)
+          let formatted = total.toLocaleString('vi-VN') + '₫';
+          
+          document.querySelector('.btn-price').innerText = '• ' + formatted;
+      }
+
+      // 3. Accordion (Mở rộng/Thu gọn mô tả)
+      function toggleAccordion(header) {
+          let item = header.parentElement;
+          
+          // Toggle class open
+          if (item.classList.contains('open')) {
+              item.classList.remove('open');
+              item.querySelector('.accordion-body').style.display = 'none';
+          } else {
+              // (Tuỳ chọn) Đóng các mục khác nếu muốn chỉ mở 1 cái
+              // document.querySelectorAll('.accordion-item').forEach(i => {
+              //     i.classList.remove('open');
+              //     i.querySelector('.accordion-body').style.display = 'none';
+              // });
+
+              item.classList.add('open');
+              item.querySelector('.accordion-body').style.display = 'block';
+          }
+      }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,2995 @@
+<!DOCTYPE html>
+<html class="no-js" lang="vi">
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>
+    Bánh su gấu Teddy BAKES SAIGON
+
+  </title>
+  <meta name="description"
+    content="Bánh su giòn, kem Diplomat vị vanilla, sốt caramel thơm lừng, và chiếc ruy băng lụa thực phẩm Kích thước & Hạn sử dụng Kích thước: 16 x 12 x 5 cm – dùng cho 1–2 người Ngon nhất trong vòng 3 ngày kể từ ngày sản xuất Bảo quản lạnh">
+
+  <link href="css/theme.css" rel="stylesheet" type="text/css" media="all">
+
+  <script>
+    /* Chuyển đổi class từ 'no-js' sang 'js' để xác nhận trình duyệt có hỗ trợ JavaScript */
+    document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
+
+    /* Khởi tạo thư viện hoạt ảnh AOS (Animate On Scroll) */
+    document.documentElement.classList.add('aos-initialized');
+
+    /* Thiết lập đường dẫn gốc (root URL) cho website */
+    let root = '/';
+    if (root[root.length - 1] !== '/') {
+      root = `${root}/`;
+    }
+
+    /* Đối tượng 'theme' chứa toàn bộ cấu hình hoạt động của giao diện */
+    var theme = {
+      /* Định nghĩa các đường dẫn nội bộ quan trọng */
+      routes: {
+        root_url: root,
+        cart: '/cart',                                     /* Trang giỏ hàng */
+        cart_add_url: '/cart/add',                         /* Đường dẫn thêm vào giỏ */
+        product_recommendations_url: '/recommendations/products', /* Gợi ý sản phẩm */
+        account_addresses_url: '/account/addresses',        /* Địa chỉ tài khoản */
+        predictive_search_url: '/search/suggest'           /* Tìm kiếm thông minh */
+      },
+
+      /* Quản lý trạng thái giao diện */
+      state: {
+        cartOpen: null,                                    /* Trạng thái đóng/mở giỏ hàng */
+      },
+
+      /* Các mốc kích thước màn hình (Breakpoints) để xử lý giao diện phản hồi (Responsive) */
+      sizes: {
+        small: 480,
+        medium: 768,
+        large: 1100,
+        widescreen: 1400
+      },
+
+      /* Đường dẫn tới các tài nguyên (assets) hệ thống */
+      assets: {
+        photoswipe: './js/photoswipe.js',                  /* Thư viện xem ảnh phóng to */
+        smoothscroll: './js/smoothscroll.js',              /* Hiệu ứng cuộn mượt */
+        swatches: './js/swatches.json',                    /* Dữ liệu mẫu màu sắc */
+        noImage: './images/monogramz-01.png',              /* Ảnh mặc định khi thiếu ảnh */
+        base: './js/'                                      /* Thư mục gốc chứa tệp JS */
+      },
+
+      /* Các chuỗi văn bản hiển thị trên giao diện (hỗ trợ đa ngôn ngữ/tùy biến) */
+      strings: {
+        swatchesKey: "màu sắc, màu sắc",
+        addToCart: "Thêm vào giỏ hàng",
+        estimateShipping: "Phí Vận Chuyển Tạm Tính ",
+        noShippingAvailable: "Chúng tôi không gửi đến điểm đến này.",
+        free: "Miễn phí",
+        from: "Từ",
+        preOrder: "Đặt hàng trước",
+        soldOut: "Bán hết",
+        sale: "Giá sau giảm",
+        subscription: "Đăng ký",
+        unavailable: "Không có sẵn",
+        unitPrice: "đơn giá",
+        unitPriceSeparator: "mỗi",
+        stockout: "Có sẵn là trong giỏ hàng",
+        products: "Các sản phẩm",
+        pages: "trang",
+        collections: "bộ sưu tập",
+        resultsFor: "Kết quả cho",
+        noResultsFor: "Không có kết quả cho",
+        articles: "Bài viết",
+        successMessage: "Liên kết được sao chép vào khay nhớ tạm",
+      },
+
+      /* Các thiết lập hiệu ứng và tính năng bổ sung */
+      settings: {
+        badge_sale_type: "dollar",                         /* Kiểu hiển thị nhãn giảm giá */
+        animate_hover: true,                               /* Bật hiệu ứng khi di chuột */
+        animate_scroll: true,                              /* Bật hiệu ứng khi cuộn trang */
+        show_locale_desktop: null,
+        show_locale_mobile: null,
+        show_currency_desktop: null,
+        show_currency_mobile: null,
+        currency_select_type: "country",
+        currency_code_enable: false,
+        cycle_images_hover_delay: 1.5                      /* Độ trễ chuyển ảnh khi hover (giây) */
+      },
+
+      /* Thông tin định danh của giao diện */
+      info: {
+        name: 'pipeline'                                   /* Tên Theme: Pipeline */
+      },
+
+      /* Phiên bản và định dạng tiền tệ */
+      version: '8.1.0',
+      moneyFormat: "{{amount_no_decimals_with_comma_separator}}₫", /* Định dạng 1.000₫ */
+      shopCurrency: "VND",
+      currencyCode: "VND"
+    }
+    /* --- TÍNH TOÁN KÍCH THƯỚC MÀN HÌNH --- */
+    /* Lấy chiều cao thực tế của cửa sổ trình duyệt (viewport height) */
+    let windowInnerHeight = window.innerHeight;
+
+    /* Thiết lập các biến CSS tùy chỉnh dựa trên chiều cao màn hình để sử dụng trong giao diện */
+    document.documentElement.style.setProperty('--full-screen', `${windowInnerHeight}px`);           /* Toàn màn hình */
+    document.documentElement.style.setProperty('--three-quarters', `${windowInnerHeight * 0.75}px`); /* 3/4 màn hình */
+    document.documentElement.style.setProperty('--two-thirds', `${windowInnerHeight * 0.66}px`);     /* 2/3 màn hình */
+    document.documentElement.style.setProperty('--one-half', `${windowInnerHeight * 0.5}px`);        /* 1/2 màn hình */
+    document.documentElement.style.setProperty('--one-third', `${windowInnerHeight * 0.33}px`);      /* 1/3 màn hình */
+    document.documentElement.style.setProperty('--one-fifth', `${windowInnerHeight * 0.2}px`);       /* 1/5 màn hình */
+
+    /* Kiểm tra hướng đọc của văn bản (Phải sang trái - RTL) dựa trên thuộc tính 'dir' của thẻ html */
+    window.isRTL = document.documentElement.getAttribute('dir') === 'rtl';
+  </script>
+
+  <script src="js/vendor.js" defer="defer"></script>
+  <script src="js/theme.js" defer="defer"></script>
+
+  <script>
+    /* --- XỬ LÝ HIỆU ỨNG TẢI ẢNH (LOADING SHIMMER) --- */
+
+    /**
+     * Thêm class 'loading-shimmer' vào các ảnh chưa tải xong 
+     * nhằm tạo hiệu ứng chuyển động lấp lánh trong khi chờ đợi.
+     */
+    function addLoadingClassToLoadingImages(container) {
+      container.querySelectorAll('[data-needs-loading-animation] img').forEach((el) => {
+        if (!el.complete) {
+          el.parentNode.classList.add('loading-shimmer');
+        }
+      });
+    }
+
+    /**
+     * Loại bỏ class loading khỏi tất cả các hình ảnh đã tải xong hoàn toàn.
+     */
+    function removeLoadingClassFromLoadedImages(container) {
+      container.querySelectorAll('img').forEach((el) => {
+        if (el.complete) {
+          /* Xóa thuộc tính dữ liệu và class hiệu ứng */
+          delete el.parentNode.dataset.needsLoadingAnimation;
+          el.parentNode.classList.remove('loading-shimmer');
+        }
+      });
+    }
+
+    /**
+     * Xử lý xóa hiệu ứng loading cho một phần tử ảnh cụ thể khi sự kiện 'load' kích hoạt.
+     */
+    function handleImageLoaded(el) {
+      if (el.tagName == 'IMG' && el.parentNode.classList.contains('loading-shimmer')) {
+        delete el.parentNode.dataset.needsLoadingAnimation;
+        el.parentNode.classList.remove('loading-shimmer');
+      }
+    }
+
+    /**
+     * Lắng nghe mọi sự kiện 'load' nổi lên (bubble up) từ các phần tử con.
+     * true: Sử dụng cơ chế capture để bắt sự kiện sớm nhất.
+     */
+    document.addEventListener(
+      'load',
+      (e) => {
+        const el = e.target;
+        /* Kiểm tra và xử lý nếu phần tử vừa tải xong là thẻ IMG */
+        handleImageLoaded(el);
+      },
+      true
+    );
+
+    /**
+     * Chạy các tác vụ kiểm tra ảnh ngay khi cấu trúc DOM đã sẵn sàng (chưa cần đợi toàn bộ ảnh tải xong).
+     */
+    window.addEventListener('DOMContentLoaded', () => {
+      addLoadingClassToLoadingImages(document);
+    });
+  </script>
+  <!-- BEGIN sections: group-header -->
+  <div id="banhngot-section-sections--19689178464446__announcement"
+    class="banhngot-section banhngot-section-group-group-header"><!-- /sections/announcement.liquid -->
+    <div class="announcement bg-[--bg] text-[--text] relative z-[5500] overflow-hidden" style="
+      --PT: 0px;
+      --PB: 0px;
+      --bg: var(--COLOR-ANNOUNCEMENT-BG);
+      --text: var(--COLOR-ANNOUNCEMENT-TEXT);
+      --underline: calc(var(--font-3) * var(--FONT-ADJUST-ACCENT));" data-announcement-bar=""
+      data-section-id="sections--19689178464446__announcement" data-section-type="announcement" x-data="announcement()">
+      <div style="--items-spacing: 12px">
+        <div class="flex justify-between items-center text-center w-full">
+          <div class="w-full px-[--outer] text-[0] overflow-hidden" data-ticker-frame=""
+            x-data="announcementTicker({ stopClone: true })">
+            <div class="inline-flex items-center transition-opacity duration-500 ease-linear ticker--unloaded"
+              data-ticker-scale="">
+              <div class="rte--lock-font rte--lock-size flex flex-row items-center w-max accent-size-3"
+                data-ticker-text="">
+                <div x-ref="24c07149-544d-487c-b7ff-84d96fd0370e"
+                  class="section-padding items-center flex px-[--items-spacing]">
+                  <p>ㅤㅤㅤㅤㅤㅤㅤㅤㅤFreeship 50k & Birthday Kit For Your Special Day!</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="banhngot-section-sections--19689178464446__header"
+    class="banhngot-section banhngot-section-group-group-header">
+    <style main="">
+      :root {
+        --COLOR-NAV-TEXT-TRANSPARENT: #ffffff;
+        --COLOR-HEADER-TRANSPARENT-GRADIENT: rgba(0, 0, 0, 0.2);
+        --LOGO-PADDING: 15px;
+        --menu-backfill-height: auto;
+      }
+    </style>
+    <div class="header__wrapper" data-header-wrapper="" style="--bar-opacity: 0; --bar-width: 0; --bar-left: 0;"
+      data-header-transparent="false" data-underline-current="true" data-header-sticky="sticky"
+      data-header-style="split" data-section-id="sections--19689178464446__header" data-section-type="header">
+      <header class="theme__header" data-header-height="">
+
+
+        <div class="header__inner" data-header-cart-full="false">
+          <div class="wrapper">
+            <div class="header__mobile">
+
+              <div class="header__logo header__logo--image">
+                <a class="header__logo__link" href="../../../index.html" style="--LOGO-WIDTH: 180px">
+
+                  <img src="images/BAKES__Logo-06.png" alt="BAKES SAIGON" width="180" height="48" loading="eager"
+                    class="logo__img logo__img--color"
+                    srcset="images/BAKES__Logo-06_1.png 2x, images/BAKES__Logo-06_2.png 3x, images/BAKES__Logo-06.png">
+
+                </a>
+              </div>
+
+              <div class="header__mobile__right">
+                <a class="header__mobile__button" href="../../../login.html">
+
+                  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true"
+                    class="icon-theme icon-theme-stroke icon-set-classic-user" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+
+                  </svg>
+
+                  <span class="visually-hidden">Tài khoản</span>
+
+                </a>
+              </div>
+
+              <div class="header__mobile__right">
+                <a class="header__mobile__button" data-drawer-toggle="drawer-cart" href="../../GHTT/index.html">
+                  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true"
+                    class="icon-theme icon-theme-stroke icon-set-classic-bag" viewBox="0 0 24 24">
+                    <path d="M16.25 7.8V5.7h4.2l1.05 16.8H2.6L3.65 5.7h4.2a4.2 4.2 0 0 1 8.4 0h-8.4v2.1"></path>
+                    <circle class="icon-cart-full" cx="12" cy="15" r="4"></circle>
+                  </svg>
+                  <span class="visually-hidden">Giỏ Hàng </span>
+
+                  <span class="header__cart__status">
+                    <span data-header-cart-price="0">
+
+                    </span>
+                    <span data-header-cart-count="0">
+
+                    </span>
+                    <span data-header-cart-full="false"></span>
+                  </span>
+
+                </a>
+              </div>
+
+            </div>
+
+            <div data-header-desktop="" class="header__desktop header__desktop--split">
+              <div data-takes-space="" class="header__desktop__bar__l">
+
+                <div class="header__logo header__logo--image">
+                  <a class="header__logo__link" href="../../../index.html" style="--LOGO-WIDTH: 180px">
+
+                    <img src="images/BAKES__Logo-06.png" alt="BAKES SAIGON" width="180" height="48" loading="eager"
+                      class="logo__img logo__img--color"
+                      srcset="images/BAKES__Logo-06_1.png 2x, images/BAKES__Logo-06_2.png 3x, images/BAKES__Logo-06.png">
+
+                  </a>
+                </div>
+
+              </div>
+              <div data-takes-space="" class="header__desktop__bar__r">
+                <div class="header__desktop__bar__inline">
+
+                  <nav class="header__menu">
+                    <div class="header__menu__inner" data-text-items-wrapper="">
+
+                      <div class="menu__item  child" data-main-menu-text-item="">
+                        <a href="../../bakes-birthday-cakes/index.html" data-top-link=""
+                          class="navlink navlink--toplevel">
+                          <span class="navtext">Bánh Sinh Nhật</span>
+                        </a>
+
+                      </div>
+
+                      <div class="menu__item  grandparent kids-5 " data-main-menu-text-item="" role="button"
+                        aria-haspopup="true" aria-expanded="false"
+                        data-hover-disclosure-toggle="dropdown-fb221196a1c2a9f2bcc64594c146b317"
+                        aria-controls="dropdown-fb221196a1c2a9f2bcc64594c146b317">
+                        <a href="#" data-top-link="" class="navlink navlink--toplevel">
+                          <span class="navtext">Đặt Hàng Trước </span>
+                        </a>
+
+                        <div class="header__dropdown" data-hover-disclosure=""
+                          id="dropdown-fb221196a1c2a9f2bcc64594c146b317">
+                          <div class="header__dropdown__wrapper">
+                            <div class="header__dropdown__inner">
+
+                              <div class="dropdown__family dropdown__family--grandchild">
+                                <a href="#" data-stagger-first="" class="navlink navlink--child">
+                                  <span class="navtext">Bánh Nướng </span>
+                                </a>
+
+                              </div>
+
+                              <div class="dropdown__family dropdown__family--grandchild">
+                                <a href="../../bakes-birthday-cakes/index.html" data-stagger-first=""
+                                  class="navlink navlink--child">
+                                  <span class="navtext">Bánh Sinh Nhật </span>
+                                </a>
+
+                              </div>
+
+                              <div class="dropdown__family dropdown__family--grandchild">
+                                <a href="#" data-stagger-first="" class="navlink navlink--child">
+                                  <span class="navtext">Bánh Ngọt Pháp </span>
+                                </a>
+
+                              </div>
+
+                              <div class="dropdown__family dropdown__family--grandchild">
+                                <a href="#" data-stagger-first="" class="navlink navlink--child">
+                                  <span class="navtext">Combo/Gift</span>
+                                </a>
+
+                              </div>
+
+                              <div class="dropdown__family dropdown__family--grandchild">
+                                <a href="#" data-stagger-first="" class="navlink navlink--child">
+                                  <span class="navtext">Đồ Uống</span>
+                                </a>
+
+
+                                <a href="#" data-stagger-second="" class="navlink navlink--grandchild">
+                                  <span class="navtext">Cà Phê</span>
+                                </a>
+
+
+                                <a href="#" data-stagger-second="" class="navlink navlink--grandchild">
+                                  <span class="navtext">Trà</span>
+                                </a>
+
+
+                                <a href="#" data-stagger-second="" class="navlink navlink--grandchild">
+                                  <span class="navtext">Trà Sữa Hương Vị</span>
+                                </a>
+
+
+                                <a href="#" data-stagger-second="" class="navlink navlink--grandchild">
+                                  <span class="navtext">Nước Ép</span>
+                                </a>
+
+                              </div>
+
+                            </div>
+                          </div>
+                        </div>
+
+                      </div>
+
+                      <div class="menu__item  child" data-main-menu-text-item="">
+                        <a href="#" data-top-link="" class="navlink navlink--toplevel">
+                          <span class="navtext">Về Bakes </span>
+                        </a>
+
+                      </div>
+
+                      <div class="menu__item  parent" data-main-menu-text-item="" role="button" aria-haspopup="true"
+                        aria-expanded="false" data-hover-disclosure-toggle="dropdown-c70594b2c239fb7ae51ed316660b618e"
+                        aria-controls="dropdown-c70594b2c239fb7ae51ed316660b618e">
+                        <a href="#" data-top-link="" class="navlink navlink--toplevel">
+                          <span class="navtext">VI</span>
+                        </a>
+
+                        <div class="header__dropdown" data-hover-disclosure=""
+                          id="dropdown-c70594b2c239fb7ae51ed316660b618e">
+                          <div class="header__dropdown__wrapper">
+                            <div class="header__dropdown__inner">
+
+                              <a href="#" data-stagger="" class="navlink navlink--child">
+                                <span class="navtext">EN </span>
+                              </a>
+
+                            </div>
+                          </div>
+                        </div>
+
+                      </div>
+
+                      <div class="hover__bar"></div>
+                      <div class="hover__bg"></div>
+                    </div>
+                  </nav>
+
+                  <div class="header__desktop__buttons header__desktop__buttons--icons">
+
+                    <div class="header__desktop__button">
+                      <a href="../../../login.html" class="navlink navlink--account">
+
+                        <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true"
+                          class="icon-theme icon-theme-stroke icon-set-classic-user" viewBox="0 0 24 24" fill="none"
+                          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+                          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+
+                          <circle cx="12" cy="7" r="4"></circle>
+
+                        </svg>
+
+                        <span class="visually-hidden">Tài khoản</span>
+                      </a>
+                    </div>
+
+                    <div class="header__desktop__button ">
+                      <a href="../../GHTT/index.html" class="navlink navlink--cart" data-drawer-toggle="drawer-cart">
+
+                        <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true"
+                          class="icon-theme icon-theme-stroke icon-set-classic-bag" viewBox="0 0 24 24">
+                          <path d="M16.25 7.8V5.7h4.2l1.05 16.8H2.6L3.65 5.7h4.2a4.2 4.2 0 0 1 8.4 0h-8.4v2.1"></path>
+                          <circle class="icon-cart-full" cx="12" cy="15" r="4"></circle>
+                        </svg>
+                        <span class="visually-hidden">Giỏ Hàng </span>
+
+                        <span class="header__cart__status">
+                          <span data-header-cart-price="0">
+
+                          </span>
+                          <span data-header-cart-count="0">
+
+                          </span>
+                          <span data-header-cart-full="false"></span>
+                        </span>
+
+
+                      </a>
+                    </div>
+
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <nav class="drawer header__drawer display-none" data-drawer="hamburger" aria-label="Thực đơn chính"
+        id="header-menu">
+        <div class="drawer__content">
+          <div class="drawer__top">
+            <div class="drawer__top__left">
+
+            </div>
+
+            <button class="drawer__button drawer__close" data-first-focus="" data-drawer-toggle="hamburger"
+              aria-label="Đóng">
+              <svg xmlns="http://www.w3.org/2000/svg" stroke-linecap="square" stroke-linejoin="arcs" aria-hidden="true"
+                class="icon-theme icon-theme-stroke icon-core-x" viewBox="0 0 24 24">
+                <path d="M18 6 6 18M6 6l12 12"></path>
+              </svg>
+            </button>
+          </div>
+
+          <div class="drawer__inner" data-drawer-scrolls="">
+
+
+
+            <div class="drawer__menu" data-stagger-animation="" data-sliderule-pane="0">
+
+              <div class="sliderule__wrapper">
+                <div class="sliderow" data-animates="0">
+                  <a class="sliderow__title" href="../../bakes-birthday-cakes/index.html">Bánh Sinh Nhật</a>
+                </div>
+              </div>
+
+              <div class="sliderule__wrapper"><button class="sliderow" data-animates="0"
+                  data-sliderule-open="sliderule-62e1c8dce3b45ef01de95a3cd32b7e9c">
+                  <span class="sliderow__title">Đặt Hàng Trước </span>
+                  <span class="sliderule__chevron--right">
+                    <svg xmlns="http://www.w3.org/2000/svg" stroke-linecap="square" stroke-linejoin="arcs"
+                      aria-hidden="true" class="icon-theme icon-theme-stroke icon-core-chevron-right"
+                      viewBox="0 0 24 24">
+                      <path d="m9 18 6-6-6-6"></path>
+                    </svg>
+                    <span class="visually-hidden">Mở rộng trình đơn</span>
+                  </span>
+                </button>
+
+                <div class="mobile__menu__dropdown sliderule__panel" data-sliderule=""
+                  id="sliderule-62e1c8dce3b45ef01de95a3cd32b7e9c">
+                  <div class="sliderow sliderow__back" data-animates="1">
+                    <button class="drawer__button" data-sliderule-close="sliderule-62e1c8dce3b45ef01de95a3cd32b7e9c">
+                      <span class="sliderule__chevron--left">
+                        <svg xmlns="http://www.w3.org/2000/svg" stroke-linecap="square" stroke-linejoin="arcs"
+                          aria-hidden="true" class="icon-theme icon-theme-stroke icon-core-chevron-left"
+                          viewBox="0 0 24 24">
+                          <path d="m15 18-6-6 6-6"></path>
+                        </svg>
+                        <span class="visually-hidden">Ẩn menu</span>
+                      </span>
+                    </button>
+                    <a class="sliderow__title" href="#">Đặt Hàng Trước </a>
+                  </div>
+                  <div class="sliderow__links" data-links="">
+
+                    <div class="sliderule__wrapper">
+                      <div class="sliderow" data-animates="1">
+                        <a class="sliderow__title" href="#">Bánh Nướng </a>
+                      </div>
+                    </div>
+
+                    <div class="sliderule__wrapper">
+                      <div class="sliderow" data-animates="1">
+                        <a class="sliderow__title" href="../../bakes-birthday-cakes/index.html">Bánh Sinh Nhật </a>
+                      </div>
+                    </div>
+
+                    <div class="sliderule__wrapper">
+                      <div class="sliderow" data-animates="1">
+                        <a class="sliderow__title" href="#">Bánh Ngọt Pháp </a>
+                      </div>
+                    </div>
+
+                    <div class="sliderule__wrapper">
+                      <div class="sliderow" data-animates="1">
+                        <a class="sliderow__title" href="#">Combo/Gift</a>
+                      </div>
+                    </div>
+
+                    <div class="sliderule__wrapper"><button class="sliderow" data-animates="1"
+                        data-sliderule-open="sliderule-ca677be997a275e480313d835d02c4c7">
+                        <span class="sliderow__title">Đồ Uống</span>
+                        <span class="sliderule__chevron--right">
+                          <svg xmlns="http://www.w3.org/2000/svg" stroke-linecap="square" stroke-linejoin="arcs"
+                            aria-hidden="true" class="icon-theme icon-theme-stroke icon-core-chevron-right"
+                            viewBox="0 0 24 24">
+                            <path d="m9 18 6-6-6-6"></path>
+                          </svg>
+                          <span class="visually-hidden">Mở rộng trình đơn</span>
+                        </span>
+                      </button>
+
+                      <div class="mobile__menu__dropdown sliderule__panel" data-sliderule=""
+                        id="sliderule-ca677be997a275e480313d835d02c4c7">
+                        <div class="sliderow sliderow__back" data-animates="2">
+                          <button class="drawer__button"
+                            data-sliderule-close="sliderule-ca677be997a275e480313d835d02c4c7">
+                            <span class="sliderule__chevron--left">
+                              <svg xmlns="http://www.w3.org/2000/svg" stroke-linecap="square" stroke-linejoin="arcs"
+                                aria-hidden="true" class="icon-theme icon-theme-stroke icon-core-chevron-left"
+                                viewBox="0 0 24 24">
+                                <path d="m15 18-6-6 6-6"></path>
+                              </svg>
+                              <span class="visually-hidden">Ẩn menu</span>
+                            </span>
+                          </button>
+                          <a class="sliderow__title" href="#">Đồ Uống</a>
+                        </div>
+                        <div class="sliderow__links" data-links="">
+
+                          <div class="sliderule__wrapper">
+                            <div class="sliderow" data-animates="2">
+                              <a class="sliderow__title" href="#">Cà Phê</a>
+                            </div>
+                          </div>
+
+                          <div class="sliderule__wrapper">
+                            <div class="sliderow" data-animates="2">
+                              <a class="sliderow__title" href="#">Trà</a>
+                            </div>
+                          </div>
+
+                          <div class="sliderule__wrapper">
+                            <div class="sliderow" data-animates="2">
+                              <a class="sliderow__title" href="#">Trà Sữa Hương Vị</a>
+                            </div>
+                          </div>
+
+                          <div class="sliderule__wrapper">
+                            <div class="sliderow" data-animates="2">
+                              <a class="sliderow__title" href="#">Nước Ép</a>
+                            </div>
+                          </div>
+
+                        </div>
+                        <div class="sliderule-grid blocks-0">
+
+                        </div>
+                      </div>
+                    </div>
+
+
+                  </div>
+                  <div class="sliderule-grid blocks-0">
+
+                  </div>
+                </div>
+              </div>
+
+              <div class="sliderule__wrapper">
+                <div class="sliderow" data-animates="0">
+                  <a class="sliderow__title" href="#">Về Bakes </a>
+                </div>
+              </div>
+
+              <div class="sliderule__wrapper"><button class="sliderow" data-animates="0"
+                  data-sliderule-open="sliderule-3056be8ee2993c67417403c47a6a2fbb">
+                  <span class="sliderow__title">VI</span>
+                  <span class="sliderule__chevron--right">
+                    <svg xmlns="http://www.w3.org/2000/svg" stroke-linecap="square" stroke-linejoin="arcs"
+                      aria-hidden="true" class="icon-theme icon-theme-stroke icon-core-chevron-right"
+                      viewBox="0 0 24 24">
+                      <path d="m9 18 6-6-6-6"></path>
+                    </svg>
+                    <span class="visually-hidden">Mở rộng trình đơn</span>
+                  </span>
+                </button>
+
+                <div class="mobile__menu__dropdown sliderule__panel" data-sliderule=""
+                  id="sliderule-3056be8ee2993c67417403c47a6a2fbb">
+                  <div class="sliderow sliderow__back" data-animates="1">
+                    <button class="drawer__button" data-sliderule-close="sliderule-3056be8ee2993c67417403c47a6a2fbb">
+                      <span class="sliderule__chevron--left">
+                        <svg xmlns="http://www.w3.org/2000/svg" stroke-linecap="square" stroke-linejoin="arcs"
+                          aria-hidden="true" class="icon-theme icon-theme-stroke icon-core-chevron-left"
+                          viewBox="0 0 24 24">
+                          <path d="m15 18-6-6 6-6"></path>
+                        </svg>
+                        <span class="visually-hidden">Ẩn menu</span>
+                      </span>
+                    </button>
+                    <a class="sliderow__title" href="#">VI</a>
+                  </div>
+                  <div class="sliderow__links" data-links="">
+
+                    <div class="sliderule__wrapper">
+                      <div class="sliderow" data-animates="1">
+                        <a class="sliderow__title" href="#">EN</a>
+                      </div>
+                    </div>
+
+                  </div>
+                  <div class="sliderule-grid blocks-0">
+
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <span class="drawer__underlay" data-drawer-underlay="">
+          <span class="drawer__underlay__fill"></span>
+          <span class="drawer__underlay__blur"></span>
+        </span>
+      </nav>
+
+      <div data-product-add-popdown-wrapper="" class="product-add-popdown"></div>
+    </div>
+
+
+    <div class="header__backfill" data-header-backfill="" style="height: var(--menu-backfill-height);">
+
+      <div class="header__inner">
+        <div class="wrapper">
+          <div class="header__backfill__content">
+            <div class="header__logo">
+              <div class="header__logo__link" style="--LOGO-WIDTH: 180px">
+                <div class="overflow-hidden aspect-[--wh-ratio]" style="--wh-ratio: 3.7448275862068967">
+                  <img data-src="logo__img"
+                    src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVQYV2NgYAAAAAMAAWgmWQ0AAAAASUVORK5CYII="
+                    width="180" height="145" style="
+                    display: block;
+                    width: 100%;
+                    height: 145px;
+                  ">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div id="banhngot-section-sections--19689178497214__cart"
+    class="banhngot-section banhngot-section-group-group-overlay">
+
+  </div>
+  <div id="banhngot-section-sections--19689178497214__popups"
+    class="banhngot-section banhngot-section-group-group-overlay"></div>
+
+  <main class="main-content" id="MainContent">
+    <div id="banhngot-section-template--19689179906238__main" class="banhngot-section">
+      <div class="product-section section-padding palette--light bg--neutral" data-product-handle="teddy-bear-chou"
+        data-section-id="template--19689179906238__main" data-section-type="product" data-form-holder=""
+        data-enable-video-looping="true" data-enable-history-state="true"
+        style="--PT: 24px; --PB: 36px; --IMAGE-SPACING: 10px;">
+
+        <div data-morph-children-only="" x-data="productForm()" class="product-page">
+          <div class="wrapper  product__align-left">
+            <div class="float-grid product-single">
+
+              <div data-morph-skip=""
+                class="grid__item product__media__wrapper large-up--five-eighths medium--one-half product__mobile--carousel">
+
+                <div class="product__grid product__grid--slides flickity-lock-height" data-product-slideshow=""
+                  x-ref="slideshow" data-slideshow-desktop-style="slideshow" data-slideshow-mobile-style="carousel"
+                  style="--default-ratio: 100.0%">
+
+                  <div class="product__media" data-media-slide="" data-media-id="30430551539902" data-type="image"
+                    aria-label="Bánh su gấu Teddy" data-aspect-ratio="1.0">
+
+                    <div>
+                      <div class="product-image-wrapper">
+
+                        <div class="relative block w-full h-full overflow-hidden" style="--wh-ratio: ;  "
+                          data-needs-loading-animation="">
+                          <img src="images/TEDDYBEARChou.jpg" alt="Bánh su gấu Teddy" width="1000" height="1000"
+                            loading="eager"
+                            class="block overflow-hidden w-full h-full object-cover transition-opacity duration-300 ease-linear "
+                            srcset="images/TEDDYBEARChou_2.jpg 352w, images/TEDDYBEARChou_1.jpg 400w, images/TEDDYBEARChou_3.jpg 768w, images/TEDDYBEARChou_4.jpg 932w, images/TEDDYBEARChou.jpg 1000w"
+                            sizes="(min-width: 1100px) 70vw,
+            (min-width: 768px) 50vw,
+            calc(85vw - 20px)" fetchpriority="high" style="object-position: center center; ">
+                        </div>
+
+                        <div class="media__buttons__holder">
+
+                          <button class="media__button media__button--zoom" data-zoom-button="">
+                            <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true"
+                              class="icon-theme icon-theme-stroke icon-core-magnify" viewBox="0 0 24 24">
+                              <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M18.316 9.825c0 3.368-2.05 6.404-5.194 7.692a8.47 8.47 0 0 1-9.164-1.81A8.265 8.265 0 0 1 2.144 6.63C3.45 3.52 6.519 1.495 9.921 1.5c4.638.007 8.395 3.732 8.395 8.325ZM22.5 22.5l-6.558-6.87L22.5 22.5Z">
+                              </path>
+                            </svg>
+                            <span class="visually-hidden">Phóng</span>
+                          </button>
+
+                        </div>
+
+                      </div>
+                    </div>
+
+                  </div>
+
+                  <div class="product__media" data-media-slide="" data-media-id="30137347670206" data-type="image"
+                    aria-label="Bánh su gấu Teddy" data-aspect-ratio="1.0">
+
+                    <div>
+                      <div class="product-image-wrapper">
+
+                        <div class="relative block w-full h-full overflow-hidden" style="--wh-ratio: ;  "
+                          data-needs-loading-animation="">
+                          <img src="images/BAKES_TEDDY_BEAR6778-2.jpg" alt="Bánh su gấu Teddy" width="2000"
+                            height="2000" loading="lazy"
+                            class="block overflow-hidden w-full h-full object-cover transition-opacity duration-300 ease-linear "
+                            srcset="images/BAKES_TEDDY_BEAR6778-2_1.jpg 352w, images/BAKES_TEDDY_BEAR6778-2_2.jpg 400w, images/BAKES_TEDDY_BEAR6778-2_3.jpg 768w, images/BAKES_TEDDY_BEAR6778-2_6.jpg 932w, images/BAKES_TEDDY_BEAR6778-2_5.jpg 1024w, images/BAKES_TEDDY_BEAR6778-2_4.jpg 1200w, images/BAKES_TEDDY_BEAR6778-2_7.jpg 1920w, images/BAKES_TEDDY_BEAR6778-2_8.jpg 3059w"
+                            sizes="(min-width: 1100px) 70vw,
+            (min-width: 768px) 50vw,
+            calc(85vw - 20px)" fetchpriority="auto" style="object-position: center center; ">
+                        </div>
+
+                        <div class="media__buttons__holder">
+
+                          <button class="media__button media__button--zoom" data-zoom-button="">
+                            <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true"
+                              class="icon-theme icon-theme-stroke icon-core-magnify" viewBox="0 0 24 24">
+                              <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M18.316 9.825c0 3.368-2.05 6.404-5.194 7.692a8.47 8.47 0 0 1-9.164-1.81A8.265 8.265 0 0 1 2.144 6.63C3.45 3.52 6.519 1.495 9.921 1.5c4.638.007 8.395 3.732 8.395 8.325ZM22.5 22.5l-6.558-6.87L22.5 22.5Z">
+                              </path>
+                            </svg>
+                            <span class="visually-hidden">Phóng</span>
+                          </button>
+
+                        </div>
+
+                      </div>
+                    </div>
+
+                  </div>
+
+                  <div class="product__media" data-media-slide="" data-media-id="30137347702974" data-type="image"
+                    aria-label="Bánh su gấu Teddy" data-aspect-ratio="1.0">
+
+                    <div>
+                      <div class="product-image-wrapper">
+
+                        <div class="relative block w-full h-full overflow-hidden" style="--wh-ratio: ;  "
+                          data-needs-loading-animation="">
+                          <img src="images/BAKES_TEDDY_BEAR6798.jpg" alt="Bánh su gấu Teddy" width="2000" height="2000"
+                            loading="lazy"
+                            class="block overflow-hidden w-full h-full object-cover transition-opacity duration-300 ease-linear "
+                            srcset="images/BAKES_TEDDY_BEAR6798_1.jpg 352w, images/BAKES_TEDDY_BEAR6798_2.jpg 400w, images/BAKES_TEDDY_BEAR6798_3.jpg 768w, images/BAKES_TEDDY_BEAR6798_7.jpg 932w, images/BAKES_TEDDY_BEAR6798_4.jpg 1024w, images/BAKES_TEDDY_BEAR6798_5.jpg 1200w, images/BAKES_TEDDY_BEAR6798_6.jpg 1920w, images/BAKES_TEDDY_BEAR6798_8.jpg 4201w"
+                            sizes="(min-width: 1100px) 70vw,
+            (min-width: 768px) 50vw,
+            calc(85vw - 20px)" fetchpriority="auto" style="object-position: center center; ">
+                        </div>
+
+                        <div class="media__buttons__holder">
+
+                          <button class="media__button media__button--zoom" data-zoom-button="">
+                            <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true"
+                              class="icon-theme icon-theme-stroke icon-core-magnify" viewBox="0 0 24 24">
+                              <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M18.316 9.825c0 3.368-2.05 6.404-5.194 7.692a8.47 8.47 0 0 1-9.164-1.81A8.265 8.265 0 0 1 2.144 6.63C3.45 3.52 6.519 1.495 9.921 1.5c4.638.007 8.395 3.732 8.395 8.325ZM22.5 22.5l-6.558-6.87L22.5 22.5Z">
+                              </path>
+                            </svg>
+                            <span class="visually-hidden">Phóng</span>
+                          </button>
+
+                        </div>
+
+                      </div>
+                    </div>
+
+                  </div>
+
+
+                  <div class="product__media" data-media-slide="" data-media-id="30137347637438" data-type="image"
+                    aria-label="Bánh su gấu Teddy" data-aspect-ratio="1.0">
+
+                    <div>
+                      <div class="product-image-wrapper">
+
+                        <div class="relative block w-full h-full overflow-hidden" style="--wh-ratio: ;  "
+                          data-needs-loading-animation="">
+                          <img src="images/BAKES_TEDDY_BEAR6817.jpg" alt="Bánh su gấu Teddy" width="2000" height="2000"
+                            loading="lazy"
+                            class="block overflow-hidden w-full h-full object-cover transition-opacity duration-300 ease-linear "
+                            srcset="images/BAKES_TEDDY_BEAR6817_1.jpg 352w, images/BAKES_TEDDY_BEAR6817_3.jpg 400w, images/BAKES_TEDDY_BEAR6817_6.jpg 768w, images/BAKES_TEDDY_BEAR6817_5.jpg 932w, images/BAKES_TEDDY_BEAR6817_4.jpg 1024w, images/BAKES_TEDDY_BEAR6817_2.jpg 1200w, images/BAKES_TEDDY_BEAR6817_8.jpg 1920w, images/BAKES_TEDDY_BEAR6817_7.jpg 2821w"
+                            sizes="(min-width: 1100px) 70vw,
+            (min-width: 768px) 50vw,
+            calc(85vw - 20px)" fetchpriority="auto" style="object-position: center center; ">
+                        </div>
+
+                        <div class="media__buttons__holder">
+
+                          <button class="media__button media__button--zoom" data-zoom-button="">
+                            <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true"
+                              class="icon-theme icon-theme-stroke icon-core-magnify" viewBox="0 0 24 24">
+                              <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M18.316 9.825c0 3.368-2.05 6.404-5.194 7.692a8.47 8.47 0 0 1-9.164-1.81A8.265 8.265 0 0 1 2.144 6.63C3.45 3.52 6.519 1.495 9.921 1.5c4.638.007 8.395 3.732 8.395 8.325ZM22.5 22.5l-6.558-6.87L22.5 22.5Z">
+                              </path>
+                            </svg>
+                            <span class="visually-hidden">Phóng</span>
+                          </button>
+
+                        </div>
+
+                      </div>
+                    </div>
+
+                  </div>
+
+                  <div class="product__media" data-media-slide="" data-media-id="30137352487102" data-type="image"
+                    aria-label="Bánh su gấu Teddy" data-aspect-ratio="1.0">
+
+                    <div>
+                      <div class="product-image-wrapper">
+
+                        <div class="relative block w-full h-full overflow-hidden" style="--wh-ratio: ;  "
+                          data-needs-loading-animation="">
+                          <img src="images/3_df75c35d-ac23-47cd-91d9-0c3aa95bb16f.png" alt="Bánh su gấu Teddy"
+                            width="1080" height="1080" loading="lazy"
+                            class="block overflow-hidden w-full h-full object-cover transition-opacity duration-300 ease-linear "
+                            srcset="images/3_df75c35d-ac23-47cd-91d9-0c3aa95bb16f_2.png 352w, images/3_df75c35d-ac23-47cd-91d9-0c3aa95bb16f_1.png 400w, images/3_df75c35d-ac23-47cd-91d9-0c3aa95bb16f_3.png 768w, images/3_df75c35d-ac23-47cd-91d9-0c3aa95bb16f_4.png 932w, images/3_df75c35d-ac23-47cd-91d9-0c3aa95bb16f_5.png 1024w, images/3_df75c35d-ac23-47cd-91d9-0c3aa95bb16f.png 1080w"
+                            sizes="(min-width: 1100px) 70vw,
+            (min-width: 768px) 50vw,
+            calc(85vw - 20px)" fetchpriority="auto" style="object-position: center center; ">
+                        </div>
+
+                        <div class="media__buttons__holder">
+
+                          <button class="media__button media__button--zoom" data-zoom-button="">
+                            <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true"
+                              class="icon-theme icon-theme-stroke icon-core-magnify" viewBox="0 0 24 24">
+                              <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M18.316 9.825c0 3.368-2.05 6.404-5.194 7.692a8.47 8.47 0 0 1-9.164-1.81A8.265 8.265 0 0 1 2.144 6.63C3.45 3.52 6.519 1.495 9.921 1.5c4.638.007 8.395 3.732 8.395 8.325ZM22.5 22.5l-6.558-6.87L22.5 22.5Z">
+                              </path>
+                            </svg>
+                            <span class="visually-hidden">Phóng</span>
+                          </button>
+
+                        </div>
+
+                      </div>
+                    </div>
+
+                  </div>
+
+                </div>
+
+                <div class="media__thumb__holder " data-thumbs-holder="">
+                  <button class="media__thumb__button" data-thumbs-arrow-prev="">
+                    <svg xmlns="http://www.w3.org/2000/svg" stroke-linecap="square" stroke-linejoin="arcs"
+                      aria-hidden="true" class="icon-theme icon-theme-stroke icon-core-chevron-up" viewBox="0 0 24 24">
+                      <path d="m18 15-6-6-6 6"></path>
+                    </svg>
+                    <span class="visually-hidden">Trước</span>
+                  </button>
+
+                  <div data-product-thumbs=""
+                    class="media__thumb__wrapper rtl:[direction:ltr!important] rtl:**:[direction:ltr!important]">
+
+                    <div class="media__thumb is-activated" data-slideshow-thumbnail="" data-aspect-ratio="1.0"
+                      data-media-select="30430551539902" aria-label="Bánh su gấu Teddy">
+                      <img loading="lazy" src="images/TEDDYBEARChou_114x144_crop_center.jpg" alt="Bánh su gấu Teddy">
+                    </div>
+
+                    <div class="media__thumb" data-slideshow-thumbnail="" data-aspect-ratio="1.0"
+                      data-media-select="30137347670206" aria-label="Bánh su gấu Teddy">
+                      <img loading="lazy" src="images/BAKES_TEDDY_BEAR6778-2_114x144_crop_center.jpg"
+                        alt="Bánh su gấu Teddy">
+                    </div>
+
+                    <div class="media__thumb" data-slideshow-thumbnail="" data-aspect-ratio="1.0"
+                      data-media-select="30137347702974" aria-label="Bánh su gấu Teddy">
+                      <img loading="lazy" src="images/BAKES_TEDDY_BEAR6798_114x144_crop_center.jpg"
+                        alt="Bánh su gấu Teddy">
+                    </div>
+
+                    <div class="media__thumb" data-slideshow-thumbnail="" data-aspect-ratio="1.0"
+                      data-media-select="30137347637438" aria-label="Bánh su gấu Teddy">
+                      <img loading="lazy" src="images/BAKES_TEDDY_BEAR6817_114x144_crop_center.jpg"
+                        alt="Bánh su gấu Teddy">
+                    </div>
+
+                    <div class="media__thumb" data-slideshow-thumbnail="" data-aspect-ratio="1.0"
+                      data-media-select="30137352487102" aria-label="Bánh su gấu Teddy">
+                      <img loading="lazy" src="images/3_df75c35d-ac23-47cd-91d9-0c3aa95bb16f_114x144_crop_center.png"
+                        alt="Bánh su gấu Teddy">
+                    </div>
+
+                  </div>
+
+                  <button class="media__thumb__button" data-thumbs-arrow-next="">
+                    <svg xmlns="http://www.w3.org/2000/svg" stroke-linecap="square" stroke-linejoin="arcs"
+                      aria-hidden="true" class="icon-theme icon-theme-stroke icon-core-chevron-down"
+                      viewBox="0 0 24 24">
+                      <path d="m6 9 6 6 6-6"></path>
+                    </svg>
+                    <span class="visually-hidden">Kế tiếp</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="product__main__content grid__item large-up--three-eighths medium--one-half">
+                <div class="product__inner is-sticky" data-product-form-wrapper="">
+
+                  <div class="product__block__title" style="--PB: 20px;">
+                    <div class="product__headline">
+                      <div class="product__title__wrapper">
+                        <h1 class="product__title heading-size-9">
+
+                          Bánh su gấu Teddy
+
+                        </h1>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="product__block__variants" style="
+    --PB: 30px;
+    --OPTION-SPACE: 30px;
+    --OPTION-SIZE-RADIO: 50px;
+    --OPTION-SIZE-SWATCH: 34px;
+    "></div>
+
+                  <div class="product__block__quantity" style="--PB: 20px;">
+                    <div x-stepper="" x-effect="quantity = $stepper.value" class="quantity__wrapper">
+                      <button class="quantity__button quantity__button--minus" x-stepper:minus="" type="button"
+                        aria-label="Decrease quantity">-</button>
+                      <input aria-label="Số lượng" class="quantity__input" type="number" min="1" name="quantity"
+                        form="product-form-template--19689179906238__main-8517805277374" value="1" x-stepper:input=""
+                        x-init="
+          $watch('quantity', () => {
+            $dispatch('change')
+          })
+        ">
+                      <button class="quantity__button quantity__button--plus" x-stepper:plus="" type="button"
+                        aria-label="Increase quantity">+</button>
+                    </div>
+                  </div>
+
+                  <div class="product__block__buttons" style="--PB: 20px;">
+                    <div data-product-form-outer="">
+
+                      <form method="post" action="/cart/add"
+                        id="product-form-template--19689179906238__main-8517805277374" accept-charset="UTF-8"
+                        class="banhngot-product-form" enctype="multipart/form-data" data-product-form=""
+                        data-product-handle="teddy-bear-chou"><input type="hidden" name="form_type"
+                          value="product"><input type="hidden" name="utf8" value="✓">
+                        <div class="product__form__inner" data-form-inner="">
+
+
+                          <div class="product__submit" data-buttons-wrapper="" data-add-action-wrapper=""
+                            data-error-boundary="">
+                            <div data-error-display="" role="alert" class="add-action-errors"></div>
+                            <div class="product__submit__buttons product__submit__buttons--clear">
+                              <span class="sr-only" aria-live="polite" x-show="isLoading">
+                                Đang thêm vào giỏ hàng...
+                              </span>
+                              <span class="sr-only" aria-live="polite" x-show="isSuccess">
+                                Đã thêm vào giỏ hàng.
+                              </span>
+
+                              <button type="submit" name="add"
+                                class="btn--outline btn--full btn--primary btn--add-to-cart" data-add-to-cart=""
+                                aria-label="Thêm vào giỏ hàng" :class="{
+                  'has-success': isSuccess,
+                  'loading': isLoading
+                }">
+                                <span class="btn-state-ready flex justify-center">
+                                  <span data-add-to-cart-text="">
+                                    Thêm vào giỏ hàng
+                                  </span>
+
+                                  <span class="cta__dot opacity-50">•</span>
+                                  <span data-button-price=""
+                                    x-text="$formatCurrency(11800000* Math.max(quantity, 1), { form: 'short', currency: 'VND' })">118.000₫
+                                  </span>
+
+                                </span>
+
+                                <span class="btn-state-loading">
+                                  <svg height="18" width="18" class="svg-loader">
+                                    <circle r="7" cx="9" cy="9"></circle>
+                                    <circle stroke-dasharray="87.96459430051421 87.96459430051421" r="7" cx="9" cy="9">
+                                    </circle>
+                                  </svg>
+                                </span>
+
+                                <span class="btn-state-complete"></span>
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="shop-pay-terms"></div>
+                        <input type="hidden" name="id" x-model.fill="variantId" value="45183443599550"><input
+                          type="hidden" name="product-id" value="8517805277374"><input type="hidden" name="section-id"
+                          value="template--19689179906238__main">
+                      </form>
+                    </div>
+                  </div>
+
+                  <div data-morph-skip="" class="product__block__description rte body-size-4" style="--PB: 20px;">
+                    <div class="tabs-wrapper">
+
+                      <div class="product-accordion" data-accordion-group="">
+                        <div class="accordion__wrapper">
+                          <button class="accordion__title js  accordion-is-open"
+                            data-accordion-trigger="description-main" aria-controls="description-main"
+                            aria-haspopup="true" aria-expanded="true">
+
+                            Mô tả
+                          </button>
+
+                          <input type="checkbox" name="accordion-description-main"
+                            id="accordion-description-main-checkbox" class="no-js no-js-checkbox" checked="">
+
+                          <label for="accordion-description-main-checkbox" class="accordion__title no-js">
+
+                            Mô tả
+                          </label>
+
+                          <div class="accordion__body no-js-accordion" id="description-main" data-accordion-body="">
+                            <div class="accordion-content__holder ">
+                              <div class="accordion-content__inner">
+                                <div class="accordion-content__entry">
+
+                                  <p>
+                                    <meta charset="utf-8">Bánh su giòn, kem Diplomat vị vanilla, sốt caramel thơm lừng,
+                                    và chiếc ruy băng lụa thực phẩm<br>
+                                  </p>
+                                  <p>Kích thước & Hạn sử dụng</p>
+                                  <ul data-end="272" data-start="104">
+                                    <li data-end="155" data-start="104">
+                                      <p data-end="155" data-start="106">Kích thước: 16 x 12 x 5 cm – dùng cho 1–2 người
+                                      </p>
+                                    </li>
+                                    <li data-end="155" data-start="104">
+                                      <p data-end="155" data-start="106">Ngon nhất trong vòng 3 ngày kể từ ngày sản xuất
+                                      </p>
+                                    </li>
+                                    <li data-end="155" data-start="104">
+                                      <p data-end="155" data-start="106">Bảo quản lạnh</p>
+                                    </li>
+                                  </ul>
+
+                                </div>
+                              </div>
+
+
+                            </div>
+                          </div>
+                        </div>
+                        <div class="accordion__wrapper">
+                          <button class="accordion__title js" data-accordion-trigger="description-1"
+                            aria-controls="description-1" aria-haspopup="true" aria-expanded="false">
+
+                            Có gì đặc biệt?
+                          </button>
+
+                          <input type="checkbox" name="accordion-description-1--1"
+                            id="accordion-description-1--1-checkbox" class="no-js no-js-checkbox">
+
+                          <label for="accordion-description-1--1-checkbox" class="accordion__title no-js">
+
+                            Có gì đặc biệt?
+                          </label>
+
+                          <div class="accordion__body no-js-accordion" id="description-1" data-accordion-body="">
+                            <p>Bánh ngọt của chúng tôi được làm thủ công hàng ngày bởi đội ngũ thợ làm bánh đầy nhiệt
+                              huyết được đào tạo tại Pháp bằng cách sử dụng những nguyên liệu tốt nhất, từ trái cây địa
+                              phương (hữu cơ khi chúng tôi có thể), bơ Pháp, sô cô la Bỉ, đồng thời không chứa phẩm màu
+                              và hóa chất.</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="product__block__share " style="--PB: 20px;">
+                    <share-button key="45183443599550" class="share-holder">
+                      <button class="share__button is-hidden" data-share-button=""><svg
+                          xmlns="http://www.w3.org/2000/svg" stroke-linecap="square" stroke-linejoin="arcs"
+                          aria-hidden="true" class="icon-theme icon-theme-stroke icon-core-share-ios"
+                          viewBox="0 0 24 24">
+                          <path d="M22 12v7a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3v-7M12 2v14m4.243-9.757L12 2 7.757 6.243">
+                          </path>
+                        </svg>Chia sẻ
+                      </button>
+
+                      <details class="share__details" data-share-details="">
+                        <summary class="share__button" data-share-summary=""><svg xmlns="http://www.w3.org/2000/svg"
+                            stroke-linecap="square" stroke-linejoin="arcs" aria-hidden="true"
+                            class="icon-theme icon-theme-stroke icon-core-share-ios" viewBox="0 0 24 24">
+                            <path d="M22 12v7a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3v-7M12 2v14m4.243-9.757L12 2 7.757 6.243">
+                            </path>
+                          </svg>Chia sẻ
+                        </summary>
+
+                        <div class="share-button__fallback" data-share-holder="">
+                          <div class="field">
+                            <span class="share-button__message is-hidden" role="status" data-success-message=""></span>
+
+                            <input type="text" class="field__input" id="url" value="https://github.com/DuPjnn"
+                              placeholder="liên kết" readonly="" data-share-url="">
+
+                            <label class="field__label visually-hidden" for="url">liên kết</label>
+                          </div>
+
+                          <button class="share-button__close is-hidden" type="button" data-close-button=""><svg
+                              xmlns="http://www.w3.org/2000/svg" stroke-linecap="square" stroke-linejoin="arcs"
+                              aria-hidden="true" class="icon-theme icon-theme-stroke icon-core-x" viewBox="0 0 24 24">
+                              <path d="M18 6 6 18M6 6l12 12"></path>
+                            </svg><span class="visually-hidden">Đóng</span>
+                          </button>
+
+                          <button class="share-button__copy" type="button" data-share-copy=""><svg
+                              xmlns="http://www.w3.org/2000/svg" stroke-linecap="square" stroke-linejoin="arcs"
+                              aria-hidden="true" class="icon-theme icon-theme-stroke icon-core-copy"
+                              viewBox="0 0 24 24">
+                              <path
+                                d="M16.4 18v4H3.6V6h3.998m.003 12V2h7.2c1.327 0 2.4 1.072 2.4 2.4v.8h.8c1.327 0 2.4 1.072 2.4 2.4V18H7.6Z">
+                              </path>
+                            </svg><span class="visually-hidden">Sao chép đường dẫn</span>
+                          </button>
+                        </div>
+                      </details>
+                    </share-button>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="wrapper">
+          <div class="product-description rte body-size-4">
+            <meta charset="utf-8">
+            <p><strong>Bảo quản</strong></p>
+            <p><em>Các loại bánh ngọt khác nhau có yêu cầu bảo quản khác nhau. Bảo quản bánh ngọt của bạn đúng cách sẽ
+                đảm bảo hương vị tuyệt vời.</em></p>
+            <meta charset="utf-8">
+            <p><span>❄️ Giữ <span style="text-decoration: underline;"><strong>lạnh</strong></span> trong bao bì hoặc hộp
+                kín để tránh bị ám mùi từ thực phẩm khác.</span></p>
+            <p><span>🍽 Ăn trong vòng <span style="text-decoration: underline;"><strong>2 ngày</strong></span>.</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="pswp" tabindex="-1" role="dialog" aria-hidden="true" data-zoom-wrapper="">
+          <div class="pswp__bg"></div>
+          <div class="pswp__scroll-wrap">
+            <div class="pswp__container">
+              <div class="pswp__item"></div>
+              <div class="pswp__item"></div>
+              <div class="pswp__item"></div>
+            </div>
+
+            <div class="pswp__ui pswp__ui--hidden">
+              <div class="pswp__close--container">
+                <button class="pswp__button pswp__button--close" title="Close (Esc)">
+                  <svg xmlns="http://www.w3.org/2000/svg" stroke-linecap="square" stroke-linejoin="arcs"
+                    aria-hidden="true" class="icon-theme icon-theme-stroke icon-core-x" viewBox="0 0 24 24">
+                    <path d="M18 6 6 18M6 6l12 12"></path>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="pswp__top-bar">
+                <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)">
+                  <svg xmlns="http://www.w3.org/2000/svg" stroke-linecap="square" stroke-linejoin="arcs"
+                    aria-hidden="true" class="icon-theme icon-theme-stroke icon-core-chevron-left-circle"
+                    viewBox="0 0 24 24">
+                    <path
+                      d="M12 2C6.477 2 2 6.479 2 12c0 5.523 4.477 10 10 10s10-4.477 10-10c0-5.521-4.477-10-10-10Zm1.5 14-4-4 4-4">
+                    </path>
+                  </svg>
+                </button>
+                <div class="pswp__counter"></div>
+                <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)">
+                  <svg xmlns="http://www.w3.org/2000/svg" stroke-linecap="square" stroke-linejoin="arcs"
+                    aria-hidden="true" class="icon-theme icon-theme-stroke icon-core-chevron-right-circle"
+                    viewBox="0 0 24 24">
+                    <path
+                      d="M12 22c5.523 0 10-4.478 10-10 0-5.523-4.477-10-10-10S2 6.477 2 12c0 5.522 4.477 10 10 10ZM10.5 8l4 4-4 4">
+                    </path>
+                  </svg>
+                </button>
+
+                <div class="pswp__preloader">
+                  <div class="pswp__preloader__icn">
+                  </div>
+                </div>
+              </div>
+
+              <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <script type="application/json" id="ModelJson-template--19689179906238__main">
+  []
+</script>
+
+        <script data-product-json="" type="application/json">
+  {
+    "handle": "teddy-bear-chou",
+    "media": [
+      
+        {
+          "src": "./images/TEDDYBEARChou.jpg",
+          "width": 1000,
+          "height": 1000,
+          
+          "alt": "Bánh su gấu Teddy",
+          "media_type": "image",
+          "id": "30430551539902"
+        },
+      
+        {
+          "src": "./images/BAKES_TEDDY_BEAR6778-2.jpg",
+          "width": 3059,
+          "height": 3059,
+          
+          "alt": "Bánh su gấu Teddy",
+          "media_type": "image",
+          "id": "30137347670206"
+        },
+      
+        {
+          "src": "./images/BAKES_TEDDY_BEAR6798.jpg",
+          "width": 4201,
+          "height": 4201,
+          
+          "alt": "Bánh su gấu Teddy",
+          "media_type": "image",
+          "id": "30137347702974"
+        },
+      
+        {
+          "src": "./images/BAKES_TEDDY_BEAR6817.jpg",
+          "width": 2821,
+          "height": 2821,
+          
+          "alt": "Bánh su gấu Teddy",
+          "media_type": "image",
+          "id": "30137347637438"
+        },
+      
+        {
+          "src": "./images/3_df75c35d-ac23-47cd-91d9-0c3aa95bb16f.png",
+          "width": 1080,
+          "height": 1080,
+          
+          "alt": "Bánh su gấu Teddy",
+          "media_type": "image",
+          "id": "30137352487102"
+        }
+      
+    ]
+  }
+</script>
+
+      </div>
+
+    </div>
+    <div id="banhngot-section-template--19689179906238__165286952604614165" class="banhngot-section">
+
+      <div class="section-collection palette--light bg--neutral"
+        data-section-id="template--19689179906238__165286952604614165" data-section-type="collection-row"
+        style="--PT: 36px; --PB: 36px;">
+        <div class="wrapper section-padding">
+
+          <h2 class="kicker-flourished mb-r11">Thêm đồ uống</h2>
+
+          <div class="js-grid" data-grid-large="3" data-grid-small="2">
+
+            <product-grid-item aria-label="Cà Phê Đen" class="product-grid-item group/product-grid-item"
+              data-item-id="6752074072254">
+
+              <product-grid-item-variant class="
+    product-grid-item__content
+    
+     is-slideshow
+  " style="
+    --enter-animation-duration: 225ms;
+    --exit-animation-duration: 400ms;
+  " data-grid-item="6752074072254" data-slideshow-style="cycle_images" data-grid-item-variant="39903974850750"
+                aria-label="Đá">
+                <div class="product-grid-item__container" data-error-boundary="">
+                  <div data-error-display="" class="product-grid-item__error-display">�</div>
+                  <a href="#" data-grid-link="" aria-label="Cà Phê Đen">
+                    <div class="product-grid-item__images aspect-[--wh-ratio]" data-grid-images="" data-grid-slide=""
+                      style="
+          --wh-ratio: 0.9;
+        ">
+
+                      <product-grid-item-image class="
+                product-grid-item__image-wrapper
+                is-active
+              " data-grid-image="0" data-grid-image-target="28835575890110" data-variant-id="" loading="lazy"
+                        data-grid-current-image="">
+
+                        <div class="relative block w-full h-full overflow-hidden aspect-[--wh-ratio]"
+                          style="--wh-ratio: 0.9;  " data-needs-loading-animation="">
+                          <img src="images/vietnamese-black-coffee-343787.jpg" alt="Vietnamese Black Coffee - "
+                            width="1000" height="1000" loading="lazy"
+                            class="block overflow-hidden w-full h-full object-cover transition-opacity duration-300 ease-linear product-grid-item__image"
+                            srcset="images/vietnamese-black-coffee-343787_1.jpg 1000w, images/vietnamese-black-coffee-343787_7.jpg 164w, images/vietnamese-black-coffee-343787_5.jpg 328w, images/vietnamese-black-coffee-343787_2.jpg 232w, images/vietnamese-black-coffee-343787_10.jpg 464w, images/vietnamese-black-coffee-343787_4.jpg 317w, images/vietnamese-black-coffee-343787_11.jpg 634w, images/vietnamese-black-coffee-343787_6.jpg 343w, images/vietnamese-black-coffee-343787_8.jpg 686w, images/vietnamese-black-coffee-343787_9.jpg 400w, images/vietnamese-black-coffee-343787_3.jpg 800w"
+                            sizes="(min-width: 1024px) calc(min(100vw, 1200px) / 3),
+(min-width: 768px) calc(min(100vw, 1200px) / 3),
+calc(min(100vw, 1200px) / 2)
+
+" fetchpriority="high" style="object-position: center center; ">
+                        </div>
+
+                      </product-grid-item-image>
+                    </div>
+
+                  </a>
+
+                  <div class="
+      group/quick-actions-toolbar
+      absolute
+      flex flex-col justify-end items-end overflow-hidden
+      top-[calc(var(--inner)/2)]
+      right-[calc(var(--inner)/2)]
+      bottom-[calc(var(--inner)/2)]
+      left-[calc(var(--inner)/2)]
+      transition duration-[--exit-animation-duration]
+      md:items-normal
+      md:opacity-0
+      md:translate-y-r4
+      md:group-hover/product-grid-item:opacity-100
+      md:group-hover/product-grid-item:translate-y-0
+      md:group-focus-within/product-grid-item:opacity-100
+      md:group-focus-within/product-grid-item:translate-y-0
+
+      
+      pointer-events-none
+    " x-data="productGridItemQuickAddMenu()">
+                    <button class="
+            
+      stain-button-canvas
+      group/quick-action-button
+      bg-button
+      flex items-center justify-center
+      type-accent font-bold text-r3
+      transition-opacity duration-[--enter-animation-duration]
+      pointer-events-auto
+      w-r12 aspect-square
+      min-w-[40px]
+      min-h-[40px]
+      md:min-h-[48px]
+      md:px-r8 md:py-r5 md:w-full md:aspect-auto
+      
+    
+            transition-opacity
+          " title="Thêm nhanh" aria-haspopup="true" :aria-expanded="isOpen" :id="$id('quick-add-menu-button')"
+                      :aria-controls="$id('quick-add-menu-slideover')" @click.stop="open()" @mouseover="open()"
+                      x-ref="button" :class="
+            isOpen ?
+              'duration-[--enter-animation-duration] delay-0 opacity-0 md:opacity-100' :
+              'duration-[--exit-animation-duration] delay-[--exit-animation-duration] opacity-100'
+          " aria-label="Thêm nhanh">
+                      <span class="
+              whitespace-nowrap
+              text-button-contrast
+              transition translate-y-0 transform
+            " :class="
+              isOpen ?
+                'duration-[--enter-animation-duration] delay-0 translate-y-full opacity-0' :
+                'duration-[--exit-animation-duration] delay-[calc(var(--exit-animation-duration))] translate-y-0 opacity-100'
+            ">
+                        <span class="hidden md:block">
+                          Thêm nhanh
+                        </span>
+                        <span aria-hidden="" class="block md:hidden">
+                          <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true"
+                            class="icon-theme icon-theme-stroke icon-set-classic-cart" viewBox="0 0 24 24">
+                            <path
+                              d="M20.5 16.5H5.715l1.082-4.195-2.126-7.456L3.715 1.5H1.5m5.22 10h11.702l3.002-6.13s.428-.87-.745-.87H4.5m2 16.986a1 1 0 1 0 2 .028 1 1 0 0 0-2-.028Zm11 .014a1 1 0 1 0 2 0 1 1 0 0 0-2 0Z">
+                            </path>
+                            <circle class="icon-cart-full" cx="13" cy="4.5" r="4"></circle>
+                          </svg>
+                        </span>
+                      </span>
+                    </button>
+
+                    <div class="absolute top-0 right-0 bottom-0 left-0 overflow-hidden flex flex-col justify-end"
+                      role="popover" x-show="isOpen" x-cloak="" :aria-labelledby="$id('quick-add-menu-button')">
+                      <div class="
+              stain-button-canvas
+              top-0 right-0 bottom-0 left-0 top-auto max-h-full overflow-scroll scrollbar-hide
+              pointer-events-auto
+              transition transform
+              absolute
+              origin-bottom
+              bg-button
+              md:opacity-100
+            " x-show="isOpen"
+                        x-transition:enter="duration-[calc(var(--enter-animation-duration)*2)] delay-[calc(var(--enter-animation-duration)/2)]"
+                        x-transition:enter-start="invisible translate-y-full opacity-0 md:opacity-100"
+                        x-transition:enter-end="visible translate-y-0 opacity-100 md:opacity-100"
+                        x-transition:leave="duration-[calc(var(--exit-animation-duration)*2)] delay-[calc(var(--exit-animation-duration)/4)]"
+                        x-transition:leave-start="visible translate-y-0 opacity-100 md:opacity-100"
+                        x-transition:leave-end="invisible translate-y-full opacity-0 md:opacity-100">
+                        <div class="transition transform" x-show="isOpen"
+                          x-transition:enter="duration-[calc(var(--enter-animation-duration)*2)] delay-[calc(var(--enter-animation-duration)/2)]"
+                          x-transition:enter-start="translate-y-1/2 opacity-0"
+                          x-transition:enter-end="translate-y-0 opacity-full"
+                          x-transition:leave="duration-[calc(var(--exit-animation-duration))] delay-0"
+                          x-transition:leave-start="translate-y-0 opacity-full"
+                          x-transition:leave-end="translate-y-1/2 opacity-0">
+
+                          <div :id="$id('quick-add-menu-toolbar')" role="toolbar"
+                            @keydown.right.prevent.stop="$focus.wrap().next()"
+                            @keydown.left.prevent.stop="$focus.wrap().prev()" class="
+    flex flex-row items-center flex-wrap justify-center
+    space-x-r2
+    py-r4
+    min-h-[40px]
+    md:gap-y-r2
+    md:min-h-[48px]
+  ">
+
+                            <div x-data="productAddButtonForm()" class="">
+                              <form method="post" action="/cart/add" id="product_form_6752074072254"
+                                accept-charset="UTF-8" class="banhngot-product-form" enctype="multipart/form-data">
+                                <input type="hidden" name="form_type" value="product"><input type="hidden" name="utf8"
+                                  value="✓">
+                                <input type="hidden" name="id" value="39903974850750">
+
+                                <button data-add-to-cart="" name="add" class="
+          block
+          group/option-button
+          whitespace-nowrap type-accent text-r2
+        " :class="{
+          'has-success': isSuccess,
+          'loading': isLoading
+        }" :disabled="false || isDisabled" :aria-busy="isLoading" title="Add Đá to Cart" aria-label="Add Đá to Cart">
+                                  <span class="
+          btn-state-ready
+          inline-block whitespace-nowrap rounded-[calc(min(2px, var(--radius)))]
+          text-button-contrast
+          px-r4 py-r4
+          
+            group-hover/option-button:text-button-contrast
+            group-hover/option-button:bg-button-contrast/5
+          
+        ">
+                                    Đá
+                                  </span>
+                                  <span class="btn-state-loading">
+                                    <svg height="18" width="18" class="svg-loader"
+                                      style="--border: rgb(var(--rgb-button-contrast) / 50%); --text: rgb(var(--rgb-button-contrast));">
+                                      <circle r="7" cx="9" cy="9"></circle>
+                                      <circle stroke-dasharray="87.96459430051421 87.96459430051421" r="7" cx="9"
+                                        cy="9"></circle>
+                                    </svg>
+                                  </span>
+                                  <span class="btn-state-complete"
+                                    style="--primary: rgb(var(--rgb-button-contrast));"></span>
+                                </button>
+
+                                <input type="hidden" name="product-id" value="6752074072254"><input type="hidden"
+                                  name="section-id" value="template--19689179906238__165286952604614165">
+                              </form>
+                            </div>
+
+                            <div x-data="productAddButtonForm()" class="">
+                              <form method="post" action="/cart/add" id="product_form_6752074072254"
+                                accept-charset="UTF-8" class="banhngot-product-form" enctype="multipart/form-data">
+                                <input type="hidden" name="form_type" value="product"><input type="hidden" name="utf8"
+                                  value="✓">
+                                <input type="hidden" name="id" value="39903974817982">
+
+                                <button data-add-to-cart="" name="add" class="
+          block
+          group/option-button
+          whitespace-nowrap type-accent text-r2
+        " :class="{
+          'has-success': isSuccess,
+          'loading': isLoading
+        }" :disabled="false || isDisabled" :aria-busy="isLoading" title="Add Nóng to Cart"
+                                  aria-label="Add Nóng to Cart">
+                                  <span class="
+          btn-state-ready
+          inline-block whitespace-nowrap rounded-[calc(min(2px, var(--radius)))]
+          text-button-contrast
+          px-r4 py-r4
+          
+            group-hover/option-button:text-button-contrast
+            group-hover/option-button:bg-button-contrast/5
+          
+        ">
+                                    Nóng
+                                  </span>
+                                  <span class="btn-state-loading">
+                                    <svg height="18" width="18" class="svg-loader"
+                                      style="--border: rgb(var(--rgb-button-contrast) / 50%); --text: rgb(var(--rgb-button-contrast));">
+                                      <circle r="7" cx="9" cy="9"></circle>
+                                      <circle stroke-dasharray="87.96459430051421 87.96459430051421" r="7" cx="9"
+                                        cy="9"></circle>
+                                    </svg>
+                                  </span>
+                                  <span class="btn-state-complete"
+                                    style="--primary: rgb(var(--rgb-button-contrast));"></span>
+                                </button>
+
+                                <input type="hidden" name="product-id" value="6752074072254"><input type="hidden"
+                                  name="section-id" value="template--19689179906238__165286952604614165">
+                              </form>
+                            </div>
+
+                          </div>
+
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </product-grid-item-variant>
+
+              <div class="product__grid__info text-center">
+                <a href="#" data-grid-link="" aria-label="Cà Phê Đen" tabindex="-1">
+                  <p class="visually-hidden">Cà Phê Đen</p>
+
+                  <div class="product__grid__title__wrapper">
+                    <p id="product-6752074072254-title" class="product__grid__title">
+                      Cà Phê Đen
+                    </p>
+                  </div>
+
+                  <div class="product__grid__price  product__grid__price--nowrap"><span
+                      class="product__grid__cutline"></span><span class="price">
+
+                      50.000₫
+                    </span>
+
+                  </div>
+
+
+                </a>
+              </div>
+            </product-grid-item>
+
+            <product-grid-item aria-label="Cà Phê Sữa" class="product-grid-item group/product-grid-item"
+              data-item-id="6752071450814">
+
+              <product-grid-item-variant class="
+    product-grid-item__content
+    
+     is-slideshow
+  " style="
+    --enter-animation-duration: 225ms;
+    --exit-animation-duration: 400ms;
+  " data-grid-item="6752071450814" data-slideshow-style="cycle_images" data-grid-item-variant="39903967248574"
+                aria-label="Đá">
+                <div class="product-grid-item__container" data-error-boundary="">
+                  <div data-error-display="" class="product-grid-item__error-display">�</div>
+                  <a href="#" data-grid-link="" aria-label="Cà Phê Sữa">
+                    <div class="product-grid-item__images aspect-[--wh-ratio]" data-grid-images="" data-grid-slide=""
+                      style="
+          --wh-ratio: 0.9;
+        ">
+
+                      <product-grid-item-image class="
+                product-grid-item__image-wrapper
+                is-active
+              " data-grid-image="0" data-grid-image-target="28835583328446" data-variant-id="" loading="lazy"
+                        data-grid-current-image="" data-slide-for-variant-media="">
+
+                        <div class="relative block w-full h-full overflow-hidden aspect-[--wh-ratio]"
+                          style="--wh-ratio: 0.9;  " data-needs-loading-animation="">
+                          <img src="images/vietnamese-milk-coffee-877393.jpg" alt="Vietnamese Milk Coffee - "
+                            width="1000" height="1000" loading="lazy"
+                            class="block overflow-hidden w-full h-full object-cover transition-opacity duration-300 ease-linear product-grid-item__image"
+                            srcset="images/vietnamese-milk-coffee-877393_1.jpg 1000w, images/vietnamese-milk-coffee-877393_9.jpg 164w, images/vietnamese-milk-coffee-877393_2.jpg 328w, images/vietnamese-milk-coffee-877393_6.jpg 232w, images/vietnamese-milk-coffee-877393_7.jpg 464w, images/vietnamese-milk-coffee-877393_3.jpg 317w, images/vietnamese-milk-coffee-877393_8.jpg 634w, images/vietnamese-milk-coffee-877393_5.jpg 343w, images/vietnamese-milk-coffee-877393_11.jpg 686w, images/vietnamese-milk-coffee-877393_10.jpg 400w, images/vietnamese-milk-coffee-877393_4.jpg 800w"
+                            sizes="(min-width: 1024px) calc(min(100vw, 1200px) / 3),
+(min-width: 768px) calc(min(100vw, 1200px) / 3),
+calc(min(100vw, 1200px) / 2)
+
+" fetchpriority="high" style="object-position: center center; ">
+                        </div>
+
+
+                      </product-grid-item-image>
+
+                      <product-grid-item-image class="
+                product-grid-item__image-wrapper
+                
+              " data-grid-image="1" data-grid-image-target="28835581460670" data-variant-id="" loading="lazy">
+                        <template>
+
+                          <div class="relative block w-full h-full overflow-hidden aspect-[--wh-ratio]"
+                            style="--wh-ratio: 0.9;  " data-needs-loading-animation="">
+                            <img src="images/vietnamese-milk-coffee-667669.jpg" alt="Vietnamese Milk Coffee - "
+                              width="1000" height="1000" loading="lazy"
+                              class="block overflow-hidden w-full h-full object-cover transition-opacity duration-300 ease-linear product-grid-item__image"
+                              srcset="images/vietnamese-milk-coffee-667669_8.jpg 1000w, images/vietnamese-milk-coffee-667669_5.jpg 164w, images/vietnamese-milk-coffee-667669_11.jpg 328w, images/vietnamese-milk-coffee-667669_3.jpg 232w, images/vietnamese-milk-coffee-667669_2.jpg 464w, images/vietnamese-milk-coffee-667669_1.jpg 317w, images/vietnamese-milk-coffee-667669_6.jpg 634w, images/vietnamese-milk-coffee-667669_9.jpg 343w, images/vietnamese-milk-coffee-667669_10.jpg 686w, images/vietnamese-milk-coffee-667669_4.jpg 400w, images/vietnamese-milk-coffee-667669_7.jpg 800w"
+                              sizes="(min-width: 1024px) calc(min(100vw, 1200px) / 3),
+(min-width: 768px) calc(min(100vw, 1200px) / 3),
+calc(min(100vw, 1200px) / 2)
+
+" fetchpriority="low" style="object-position: center center; ">
+                          </div>
+
+                        </template>
+                      </product-grid-item-image>
+                    </div>
+
+                  </a>
+
+                  <div class="
+      group/quick-actions-toolbar
+      absolute
+      flex flex-col justify-end items-end overflow-hidden
+      top-[calc(var(--inner)/2)]
+      right-[calc(var(--inner)/2)]
+      bottom-[calc(var(--inner)/2)]
+      left-[calc(var(--inner)/2)]
+      transition duration-[--exit-animation-duration]
+      md:items-normal
+      md:opacity-0
+      md:translate-y-r4
+      md:group-hover/product-grid-item:opacity-100
+      md:group-hover/product-grid-item:translate-y-0
+      md:group-focus-within/product-grid-item:opacity-100
+      md:group-focus-within/product-grid-item:translate-y-0
+
+      
+      pointer-events-none
+    " x-data="productGridItemQuickAddMenu()">
+                    <button class="
+            
+      stain-button-canvas
+      group/quick-action-button
+      bg-button
+      flex items-center justify-center
+      type-accent font-bold text-r3
+      transition-opacity duration-[--enter-animation-duration]
+      pointer-events-auto
+      w-r12 aspect-square
+      min-w-[40px]
+      min-h-[40px]
+      md:min-h-[48px]
+      md:px-r8 md:py-r5 md:w-full md:aspect-auto
+      
+    
+            transition-opacity
+          " title="Thêm nhanh" aria-haspopup="true" :aria-expanded="isOpen" :id="$id('quick-add-menu-button')"
+                      :aria-controls="$id('quick-add-menu-slideover')" @click.stop="open()" @mouseover="open()"
+                      x-ref="button" :class="
+            isOpen ?
+              'duration-[--enter-animation-duration] delay-0 opacity-0 md:opacity-100' :
+              'duration-[--exit-animation-duration] delay-[--exit-animation-duration] opacity-100'
+          " aria-label="Thêm nhanh">
+                      <span class="
+              whitespace-nowrap
+              text-button-contrast
+              transition translate-y-0 transform
+            " :class="
+              isOpen ?
+                'duration-[--enter-animation-duration] delay-0 translate-y-full opacity-0' :
+                'duration-[--exit-animation-duration] delay-[calc(var(--exit-animation-duration))] translate-y-0 opacity-100'
+            ">
+                        <span class="hidden md:block">
+                          Thêm nhanh
+                        </span>
+                        <span aria-hidden="" class="block md:hidden">
+                          <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true"
+                            class="icon-theme icon-theme-stroke icon-set-classic-cart" viewBox="0 0 24 24">
+                            <path
+                              d="M20.5 16.5H5.715l1.082-4.195-2.126-7.456L3.715 1.5H1.5m5.22 10h11.702l3.002-6.13s.428-.87-.745-.87H4.5m2 16.986a1 1 0 1 0 2 .028 1 1 0 0 0-2-.028Zm11 .014a1 1 0 1 0 2 0 1 1 0 0 0-2 0Z">
+                            </path>
+                            <circle class="icon-cart-full" cx="13" cy="4.5" r="4"></circle>
+                          </svg>
+                        </span>
+                      </span>
+                    </button>
+
+                    <div class="absolute top-0 right-0 bottom-0 left-0 overflow-hidden flex flex-col justify-end"
+                      role="popover" x-show="isOpen" x-cloak="" :aria-labelledby="$id('quick-add-menu-button')">
+                      <div class="
+              stain-button-canvas
+              top-0 right-0 bottom-0 left-0 top-auto max-h-full overflow-scroll scrollbar-hide
+              pointer-events-auto
+              transition transform
+              absolute
+              origin-bottom
+              bg-button
+              md:opacity-100
+            " x-show="isOpen"
+                        x-transition:enter="duration-[calc(var(--enter-animation-duration)*2)] delay-[calc(var(--enter-animation-duration)/2)]"
+                        x-transition:enter-start="invisible translate-y-full opacity-0 md:opacity-100"
+                        x-transition:enter-end="visible translate-y-0 opacity-100 md:opacity-100"
+                        x-transition:leave="duration-[calc(var(--exit-animation-duration)*2)] delay-[calc(var(--exit-animation-duration)/4)]"
+                        x-transition:leave-start="visible translate-y-0 opacity-100 md:opacity-100"
+                        x-transition:leave-end="invisible translate-y-full opacity-0 md:opacity-100">
+                        <div class="transition transform" x-show="isOpen"
+                          x-transition:enter="duration-[calc(var(--enter-animation-duration)*2)] delay-[calc(var(--enter-animation-duration)/2)]"
+                          x-transition:enter-start="translate-y-1/2 opacity-0"
+                          x-transition:enter-end="translate-y-0 opacity-full"
+                          x-transition:leave="duration-[calc(var(--exit-animation-duration))] delay-0"
+                          x-transition:leave-start="translate-y-0 opacity-full"
+                          x-transition:leave-end="translate-y-1/2 opacity-0">
+
+                          <div :id="$id('quick-add-menu-toolbar')" role="toolbar"
+                            @keydown.right.prevent.stop="$focus.wrap().next()"
+                            @keydown.left.prevent.stop="$focus.wrap().prev()" class="
+    flex flex-row items-center flex-wrap justify-center
+    space-x-r2
+    py-r4
+    min-h-[40px]
+    md:gap-y-r2
+    md:min-h-[48px]
+  ">
+
+                            <div x-data="productAddButtonForm()" class="">
+                              <form method="post" action="/cart/add" id="product_form_6752071450814"
+                                accept-charset="UTF-8" class="banhngot-product-form" enctype="multipart/form-data">
+                                <input type="hidden" name="form_type" value="product"><input type="hidden" name="utf8"
+                                  value="✓">
+                                <input type="hidden" name="id" value="39903967248574">
+
+                                <button data-add-to-cart="" name="add" class="
+          block
+          group/option-button
+          whitespace-nowrap type-accent text-r2
+        " :class="{
+          'has-success': isSuccess,
+          'loading': isLoading
+        }" :disabled="false || isDisabled" :aria-busy="isLoading" title="Add Đá to Cart" aria-label="Add Đá to Cart">
+                                  <span class="
+          btn-state-ready
+          inline-block whitespace-nowrap rounded-[calc(min(2px, var(--radius)))]
+          text-button-contrast
+          px-r4 py-r4
+          
+            group-hover/option-button:text-button-contrast
+            group-hover/option-button:bg-button-contrast/5
+          
+        ">
+                                    Đá
+                                  </span>
+                                  <span class="btn-state-loading">
+                                    <svg height="18" width="18" class="svg-loader"
+                                      style="--border: rgb(var(--rgb-button-contrast) / 50%); --text: rgb(var(--rgb-button-contrast));">
+                                      <circle r="7" cx="9" cy="9"></circle>
+                                      <circle stroke-dasharray="87.96459430051421 87.96459430051421" r="7" cx="9"
+                                        cy="9"></circle>
+                                    </svg>
+                                  </span>
+                                  <span class="btn-state-complete"
+                                    style="--primary: rgb(var(--rgb-button-contrast));"></span>
+                                </button>
+
+                                <input type="hidden" name="product-id" value="6752071450814"><input type="hidden"
+                                  name="section-id" value="template--19689179906238__165286952604614165">
+                              </form>
+                            </div>
+
+                            <div x-data="productAddButtonForm()" class="">
+                              <form method="post" action="/cart/add" id="product_form_6752071450814"
+                                accept-charset="UTF-8" class="banhngot-product-form" enctype="multipart/form-data">
+                                <input type="hidden" name="form_type" value="product"><input type="hidden" name="utf8"
+                                  value="✓">
+                                <input type="hidden" name="id" value="39903967215806">
+
+                                <button data-add-to-cart="" name="add" class="
+          block
+          group/option-button
+          whitespace-nowrap type-accent text-r2
+        " :class="{
+          'has-success': isSuccess,
+          'loading': isLoading
+        }" :disabled="false || isDisabled" :aria-busy="isLoading" title="Add Nóng to Cart"
+                                  aria-label="Add Nóng to Cart">
+                                  <span class="
+          btn-state-ready
+          inline-block whitespace-nowrap rounded-[calc(min(2px, var(--radius)))]
+          text-button-contrast
+          px-r4 py-r4
+          
+            group-hover/option-button:text-button-contrast
+            group-hover/option-button:bg-button-contrast/5
+          
+        ">
+                                    Nóng
+                                  </span>
+                                  <span class="btn-state-loading">
+                                    <svg height="18" width="18" class="svg-loader"
+                                      style="--border: rgb(var(--rgb-button-contrast) / 50%); --text: rgb(var(--rgb-button-contrast));">
+                                      <circle r="7" cx="9" cy="9"></circle>
+                                      <circle stroke-dasharray="87.96459430051421 87.96459430051421" r="7" cx="9"
+                                        cy="9"></circle>
+                                    </svg>
+                                  </span>
+                                  <span class="btn-state-complete"
+                                    style="--primary: rgb(var(--rgb-button-contrast));"></span>
+                                </button>
+
+                                <input type="hidden" name="product-id" value="6752071450814"><input type="hidden"
+                                  name="section-id" value="template--19689179906238__165286952604614165">
+                              </form>
+                            </div>
+
+                          </div>
+
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </product-grid-item-variant>
+
+              <div class="product__grid__info text-center">
+                <a href="#" data-grid-link="" aria-label="Cà Phê Sữa" tabindex="-1">
+                  <p class="visually-hidden">Cà Phê Sữa</p>
+
+                  <div class="product__grid__title__wrapper">
+                    <p id="product-6752071450814-title" class="product__grid__title">
+                      Cà Phê Sữa
+                    </p>
+                  </div>
+
+                  <div class="product__grid__price  product__grid__price--nowrap"><span
+                      class="product__grid__cutline"></span><span class="price">
+
+                      55.000₫
+                    </span>
+
+                  </div>
+
+                </a>
+              </div>
+            </product-grid-item>
+
+            <product-grid-item aria-label="Cà Phê Bạc Xỉu" class="product-grid-item group/product-grid-item"
+              data-item-id="7375504572606">
+
+              <product-grid-item-variant class="
+    product-grid-item__content
+    
+     is-slideshow
+  " style="
+    --enter-animation-duration: 225ms;
+    --exit-animation-duration: 400ms;
+  " data-grid-item="7375504572606" data-slideshow-style="cycle_images" data-grid-item-variant="41992774582462"
+                aria-label="Nóng">
+                <div class="product-grid-item__container" data-error-boundary="">
+                  <div data-error-display="" class="product-grid-item__error-display">�</div>
+                  <a href="#" data-grid-link="" aria-label="Cà Phê Bạc Xỉu">
+                    <div class="product-grid-item__images aspect-[--wh-ratio]" data-grid-images="" data-grid-slide=""
+                      style="
+          --wh-ratio: 0.9;
+        ">
+
+
+                      <product-grid-item-image class="
+                product-grid-item__image-wrapper
+                is-active
+              " data-grid-image="0" data-grid-image-target="28835566420158" data-variant-id="" loading="lazy"
+                        data-grid-current-image="">
+
+                        <div class="relative block w-full h-full overflow-hidden aspect-[--wh-ratio]"
+                          style="--wh-ratio: 0.9;  " data-needs-loading-animation="">
+                          <img src="images/vietnamese-white-coffee-703381.jpg" alt="Vietnamese White Coffee - "
+                            width="1000" height="1000" loading="lazy"
+                            class="block overflow-hidden w-full h-full object-cover transition-opacity duration-300 ease-linear product-grid-item__image"
+                            srcset="images/vietnamese-white-coffee-703381_5.jpg 1000w, images/vietnamese-white-coffee-703381_10.jpg 164w, images/vietnamese-white-coffee-703381_9.jpg 328w, images/vietnamese-white-coffee-703381_8.jpg 232w, images/vietnamese-white-coffee-703381_4.jpg 464w, images/vietnamese-white-coffee-703381_2.jpg 317w, images/vietnamese-white-coffee-703381_11.jpg 634w, images/vietnamese-white-coffee-703381_6.jpg 343w, images/vietnamese-white-coffee-703381_3.jpg 686w, images/vietnamese-white-coffee-703381_1.jpg 400w, images/vietnamese-white-coffee-703381_7.jpg 800w"
+                            sizes="(min-width: 1024px) calc(min(100vw, 1200px) / 3),
+(min-width: 768px) calc(min(100vw, 1200px) / 3),
+calc(min(100vw, 1200px) / 2)
+
+" fetchpriority="high" style="object-position: center center; ">
+                        </div>
+
+                      </product-grid-item-image>
+                    </div>
+
+                  </a>
+
+                  <div class="
+      group/quick-actions-toolbar
+      absolute
+      flex flex-col justify-end items-end overflow-hidden
+      top-[calc(var(--inner)/2)]
+      right-[calc(var(--inner)/2)]
+      bottom-[calc(var(--inner)/2)]
+      left-[calc(var(--inner)/2)]
+      transition duration-[--exit-animation-duration]
+      md:items-normal
+      md:opacity-0
+      md:translate-y-r4
+      md:group-hover/product-grid-item:opacity-100
+      md:group-hover/product-grid-item:translate-y-0
+      md:group-focus-within/product-grid-item:opacity-100
+      md:group-focus-within/product-grid-item:translate-y-0
+
+      
+      pointer-events-none
+    " x-data="productGridItemQuickAddMenu()">
+                    <button class="
+            
+      stain-button-canvas
+      group/quick-action-button
+      bg-button
+      flex items-center justify-center
+      type-accent font-bold text-r3
+      transition-opacity duration-[--enter-animation-duration]
+      pointer-events-auto
+      w-r12 aspect-square
+      min-w-[40px]
+      min-h-[40px]
+      md:min-h-[48px]
+      md:px-r8 md:py-r5 md:w-full md:aspect-auto
+      
+            transition-opacity
+          " title="Thêm nhanh" aria-haspopup="true" :aria-expanded="isOpen" :id="$id('quick-add-menu-button')"
+                      :aria-controls="$id('quick-add-menu-slideover')" @click.stop="open()" @mouseover="open()"
+                      x-ref="button" :class="
+            isOpen ?
+              'duration-[--enter-animation-duration] delay-0 opacity-0 md:opacity-100' :
+              'duration-[--exit-animation-duration] delay-[--exit-animation-duration] opacity-100'
+          " aria-label="Thêm nhanh">
+                      <span class="
+              whitespace-nowrap
+              text-button-contrast
+              transition translate-y-0 transform
+            " :class="
+              isOpen ?
+                'duration-[--enter-animation-duration] delay-0 translate-y-full opacity-0' :
+                'duration-[--exit-animation-duration] delay-[calc(var(--exit-animation-duration))] translate-y-0 opacity-100'
+            ">
+                        <span class="hidden md:block">
+                          Thêm nhanh
+                        </span>
+                        <span aria-hidden="" class="block md:hidden">
+                          <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true"
+                            class="icon-theme icon-theme-stroke icon-set-classic-cart" viewBox="0 0 24 24">
+                            <path
+                              d="M20.5 16.5H5.715l1.082-4.195-2.126-7.456L3.715 1.5H1.5m5.22 10h11.702l3.002-6.13s.428-.87-.745-.87H4.5m2 16.986a1 1 0 1 0 2 .028 1 1 0 0 0-2-.028Zm11 .014a1 1 0 1 0 2 0 1 1 0 0 0-2 0Z">
+                            </path>
+                            <circle class="icon-cart-full" cx="13" cy="4.5" r="4"></circle>
+                          </svg>
+                        </span>
+                      </span>
+                    </button>
+
+                    <div class="absolute top-0 right-0 bottom-0 left-0 overflow-hidden flex flex-col justify-end"
+                      role="popover" x-show="isOpen" x-cloak="" :aria-labelledby="$id('quick-add-menu-button')">
+                      <div class="
+              stain-button-canvas
+              top-0 right-0 bottom-0 left-0 top-auto max-h-full overflow-scroll scrollbar-hide
+              pointer-events-auto
+              transition transform
+              absolute
+              origin-bottom
+              bg-button
+              md:opacity-100
+            " x-show="isOpen"
+                        x-transition:enter="duration-[calc(var(--enter-animation-duration)*2)] delay-[calc(var(--enter-animation-duration)/2)]"
+                        x-transition:enter-start="invisible translate-y-full opacity-0 md:opacity-100"
+                        x-transition:enter-end="visible translate-y-0 opacity-100 md:opacity-100"
+                        x-transition:leave="duration-[calc(var(--exit-animation-duration)*2)] delay-[calc(var(--exit-animation-duration)/4)]"
+                        x-transition:leave-start="visible translate-y-0 opacity-100 md:opacity-100"
+                        x-transition:leave-end="invisible translate-y-full opacity-0 md:opacity-100">
+                        <div class="transition transform" x-show="isOpen"
+                          x-transition:enter="duration-[calc(var(--enter-animation-duration)*2)] delay-[calc(var(--enter-animation-duration)/2)]"
+                          x-transition:enter-start="translate-y-1/2 opacity-0"
+                          x-transition:enter-end="translate-y-0 opacity-full"
+                          x-transition:leave="duration-[calc(var(--exit-animation-duration))] delay-0"
+                          x-transition:leave-start="translate-y-0 opacity-full"
+                          x-transition:leave-end="translate-y-1/2 opacity-0">
+
+                          <div :id="$id('quick-add-menu-toolbar')" role="toolbar"
+                            @keydown.right.prevent.stop="$focus.wrap().next()"
+                            @keydown.left.prevent.stop="$focus.wrap().prev()" class="
+    flex flex-row items-center flex-wrap justify-center
+    space-x-r2
+    py-r4
+    min-h-[40px]
+    md:gap-y-r2
+    md:min-h-[48px]
+  ">
+
+                            <div x-data="productAddButtonForm()" class="">
+                              <form method="post" action="/cart/add" id="product_form_7375504572606"
+                                accept-charset="UTF-8" class="banhngot-product-form" enctype="multipart/form-data">
+                                <input type="hidden" name="form_type" value="product"><input type="hidden" name="utf8"
+                                  value="✓">
+                                <input type="hidden" name="id" value="41992774582462">
+
+                                <button data-add-to-cart="" name="add" class="
+          block
+          group/option-button
+          whitespace-nowrap type-accent text-r2
+        " :class="{
+          'has-success': isSuccess,
+          'loading': isLoading
+        }" :disabled="false || isDisabled" :aria-busy="isLoading" title="Add Nóng to Cart"
+                                  aria-label="Add Nóng to Cart">
+                                  <span class="
+          btn-state-ready
+          inline-block whitespace-nowrap rounded-[calc(min(2px, var(--radius)))]
+          text-button-contrast
+          px-r4 py-r4
+          
+            group-hover/option-button:text-button-contrast
+            group-hover/option-button:bg-button-contrast/5
+          
+        ">
+                                    Nóng
+                                  </span>
+                                  <span class="btn-state-loading">
+                                    <svg height="18" width="18" class="svg-loader"
+                                      style="--border: rgb(var(--rgb-button-contrast) / 50%); --text: rgb(var(--rgb-button-contrast));">
+                                      <circle r="7" cx="9" cy="9"></circle>
+                                      <circle stroke-dasharray="87.96459430051421 87.96459430051421" r="7" cx="9"
+                                        cy="9"></circle>
+                                    </svg>
+                                  </span>
+                                  <span class="btn-state-complete"
+                                    style="--primary: rgb(var(--rgb-button-contrast));"></span>
+                                </button>
+
+                                <input type="hidden" name="product-id" value="7375504572606"><input type="hidden"
+                                  name="section-id" value="template--19689179906238__165286952604614165">
+                              </form>
+                            </div>
+
+                            <div x-data="productAddButtonForm()" class="">
+                              <form method="post" action="/cart/add" id="product_form_7375504572606"
+                                accept-charset="UTF-8" class="banhngot-product-form" enctype="multipart/form-data">
+                                <input type="hidden" name="form_type" value="product"><input type="hidden" name="utf8"
+                                  value="✓">
+                                <input type="hidden" name="id" value="41992774615230">
+
+                                <button data-add-to-cart="" name="add" class="
+          block
+          group/option-button
+          whitespace-nowrap type-accent text-r2
+        " :class="{
+          'has-success': isSuccess,
+          'loading': isLoading
+        }" :disabled="false || isDisabled" :aria-busy="isLoading" title="Add Đá to Cart" aria-label="Add Đá to Cart">
+                                  <span class="
+          btn-state-ready
+          inline-block whitespace-nowrap rounded-[calc(min(2px, var(--radius)))]
+          text-button-contrast
+          px-r4 py-r4
+          
+            group-hover/option-button:text-button-contrast
+            group-hover/option-button:bg-button-contrast/5
+          
+        ">
+                                    Đá
+                                  </span>
+                                  <span class="btn-state-loading">
+                                    <svg height="18" width="18" class="svg-loader"
+                                      style="--border: rgb(var(--rgb-button-contrast) / 50%); --text: rgb(var(--rgb-button-contrast));">
+                                      <circle r="7" cx="9" cy="9"></circle>
+                                      <circle stroke-dasharray="87.96459430051421 87.96459430051421" r="7" cx="9"
+                                        cy="9"></circle>
+                                    </svg>
+                                  </span>
+                                  <span class="btn-state-complete"
+                                    style="--primary: rgb(var(--rgb-button-contrast));"></span>
+                                </button>
+
+                                <input type="hidden" name="product-id" value="7375504572606"><input type="hidden"
+                                  name="section-id" value="template--19689179906238__165286952604614165">
+                              </form>
+                            </div>
+
+                          </div>
+
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </product-grid-item-variant>
+
+              <div class="product__grid__info text-center">
+                <a href="#" data-grid-link="" aria-label="Cà Phê Bạc Xỉu" tabindex="-1">
+                  <p class="visually-hidden">Cà Phê Bạc Xỉu</p>
+
+                  <div class="product__grid__title__wrapper">
+                    <p id="product-7375504572606-title" class="product__grid__title">
+                      Cà Phê Bạc Xỉu
+                    </p>
+                  </div>
+
+                  <div class="product__grid__price  product__grid__price--nowrap"><span
+                      class="product__grid__cutline"></span><span class="price">
+
+                      60.000₫
+                    </span>
+
+                  </div>
+
+
+                </a>
+              </div>
+            </product-grid-item>
+
+          </div>
+
+          <div class="text-center mt-r8">
+            <a href="#" class="btn--outline">
+              Xem tất cả
+            </a>
+          </div>
+
+        </div>
+      </div>
+
+
+    </div>
+    <div id="banhngot-section-template--19689179906238__1638634381a72889d0" class="banhngot-section">
+
+      <div class="section-newsletter palette--light bg--accent" style="--PT: 36px; --PB: 36px;">
+        <div class="wrapper section-padding">
+          <div class="one-whole text-center">
+
+            <h2 class="kicker-flourished mb-r11">YÊU BÁNH MÌ? BẠN SẼ YÊU 🥐 BAKES CLUB 🍰</h2>
+
+
+            <div class="rte body-size-4">
+              <p>Tích lũy điểm để được giảm giá và quà tặng. Nhận lời nhắc sinh nhật, ưu đãi đặc biệt, nếm thử sớm và
+                hơn thế nữa! (Miễn phí!)</p>
+            </div>
+
+            <div class="newsletter__contain">
+
+              <form method="post" action="javascript:void(0)" id="MinhAnh" accept-charset="UTF-8"
+                class="newsletter--default-messages" data-newsletter-form=""
+                onsubmit="alert('Đăng ký email thành công!'); location.reload(); return false;">
+
+                <input type="hidden" name="form_type" value="customer">
+                <input type="hidden" name="utf8" value="✓">
+
+                <p class="newsletter__message newsletter__message--error">
+                  <em>Bạn đã ở trong Câu lạc bộ!</em>
+                </p>
+
+                <input type="hidden" name="contact[tags]" value="newsletter">
+                <input type="hidden" name="contact[accepts_marketing]" value="true">
+
+                <div class="input-group input-group--inner-button float__wrapper">
+                  <label for="mail-MinhAnh">
+                    E-mail
+                  </label>
+                  <input class="input-group-field" type="email" placeholder="Email của bạn" id="mail-MinhAnh"
+                    aria-label="Email của bạn" autocorrect="off" autocapitalize="off" name="contact[email]"
+                    data-newsletter-field="" required>
+                  <span class="input-group-button">
+                    <button type="submit" class="btn btn--secondary" aria-label="Tham gia" name="subscribe"
+                      id="subscribe-MinhAnh">
+                      Tham gia
+                    </button>
+                  </span>
+                </div>
+              </form>
+
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+    </div>
+  </main>
+
+  <div id="banhngot-section-sections--19689178431678__footer"
+    class="banhngot-section banhngot-section-group-group-footer">
+
+    <footer class="footer" data-section-id="sections--19689178431678__footer" data-section-type="footer"
+      style="--PT: 50px; --PB: 50px;">
+      <div class="footer__holder">
+        <div class="wrapper--full section-padding-custom">
+          <div class="footer__container footer__container--reversed">
+            <div class="footer__block footer__aside"
+              style="--text: rgba(255, 255, 255, 0.9); --text-dark: #ffffff; --bg: #da5036;">
+              <div class="footer__newsletter">
+                <div class="footer__newsletter__body">
+                  <h3>Join Bakes Club</h3>
+                  <div class="rte body-size-7">
+                    <p>Get the occasional news and special offers only for our members by following </p>
+                    <p><a style="text-decoration: underline;" href="https://zalo.me/1592279760487466872"
+                        title="https://zalo.me/1592279760487466872">Bakes
+                        Zalo Official Account</a></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="footer__content">
+              <div class="footer__content__inner">
+                <div class="footer__logo__wrapper">
+                  <a href="../index.html" class="footer__logo" style="width: 120px;" data-footer-logo="">
+
+                    <img src="images/monogramz-01.png" alt="BAKES SAIGON" width="120" height="86" loading="lazy"
+                      sizes="120px" srcset="images/monogramz-01_1.png 2x, images/monogramz-01.png">
+                  </a>
+                </div>
+                <div class="float-grid grid--uniform" data-accordion-group="">
+                  <div class="grid__item medium-up--one-third footer__block">
+                    <p class="footer__title footer__accordion__head js "
+                      data-accordion-trigger="accordion-b299556c-cca0-46fd-9044-23329a111f98-1"
+                      aria-controls="accordion-b299556c-cca0-46fd-9044-23329a111f98-1" role="button"
+                      aria-haspopup="true" aria-expanded="false">
+                      ABOUT BAKES
+                      <svg xmlns="http://www.w3.org/2000/svg" stroke-linecap="square" stroke-linejoin="arcs"
+                        aria-hidden="true" class="icon-theme icon-theme-stroke icon-core-chevron-right"
+                        viewBox="0 0 24 24">
+                        <path d="m9 18 6-6-6-6"></path>
+                      </svg>
+                    </p>
+
+                    <input type="checkbox" name="accordion-b299556c-cca0-46fd-9044-23329a111f98-1"
+                      id="accordion-b299556c-cca0-46fd-9044-23329a111f98-1-checkbox" class="no-js no-js-checkbox">
+
+                    <label for="accordion-b299556c-cca0-46fd-9044-23329a111f98-1-checkbox"
+                      class="footer__title footer__accordion__head no-js">
+                      ABOUT BAKES
+                      <svg xmlns="http://www.w3.org/2000/svg" stroke-linecap="square" stroke-linejoin="arcs"
+                        aria-hidden="true" class="icon-theme icon-theme-stroke icon-core-chevron-right"
+                        viewBox="0 0 24 24">
+                        <path d="m9 18 6-6-6-6"></path>
+                      </svg>
+                    </label>
+
+                    <div class="footer__column footer__accordion__body no-js-accordion" data-accordion-body=""
+                      data-accordion-body-mobile="" id="accordion-b299556c-cca0-46fd-9044-23329a111f98-1">
+
+                      <div class="rte body-size-4">
+                        <p>Bakes is a French pâtisserie that believes pastry should be like <em>love</em>: exciting,
+                          thoughtful, honest. <br>The rest is just packaging.</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="grid__item medium-up--one-third footer__block">
+                    <p class="footer__title footer__accordion__head js " data-accordion-trigger="accordion-text-2"
+                      aria-controls="accordion-text-2" role="button" aria-haspopup="true" aria-expanded="false">
+                      CUSTOMER SERVICE
+                      <svg xmlns="http://www.w3.org/2000/svg" stroke-linecap="square" stroke-linejoin="arcs"
+                        aria-hidden="true" class="icon-theme icon-theme-stroke icon-core-chevron-right"
+                        viewBox="0 0 24 24">
+                        <path d="m9 18 6-6-6-6"></path>
+                      </svg>
+                    </p>
+
+                    <input type="checkbox" name="accordion-text-2" id="accordion-text-2-checkbox"
+                      class="no-js no-js-checkbox">
+
+                    <label for="accordion-text-2-checkbox" class="footer__title footer__accordion__head no-js">
+                      CUSTOMER SERVICE
+                      <svg xmlns="http://www.w3.org/2000/svg" stroke-linecap="square" stroke-linejoin="arcs"
+                        aria-hidden="true" class="icon-theme icon-theme-stroke icon-core-chevron-right"
+                        viewBox="0 0 24 24">
+                        <path d="m9 18 6-6-6-6"></path>
+                      </svg>
+                    </label>
+
+                    <div class="footer__column footer__accordion__body no-js-accordion" data-accordion-body=""
+                      data-accordion-body-mobile="" id="accordion-text-2">
+
+                      <div class="rte body-size-4">
+                        <p>Hotline: +84 902 77 42 44 <br>Brand Partners: +84 909 55 88 49 <br>(Mon - Fri, 09:00 -
+                          18:00)<br>Email: team@bakes-saigon.com</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="grid__item medium-up--one-third footer__block">
+                    <p class="footer__title footer__accordion__head js "
+                      data-accordion-trigger="accordion-a62b883a-f61e-413c-949b-e7aa0cb41e77-3"
+                      aria-controls="accordion-a62b883a-f61e-413c-949b-e7aa0cb41e77-3" role="button"
+                      aria-haspopup="true" aria-expanded="false">
+                      VISIT US
+                      <svg xmlns="http://www.w3.org/2000/svg" stroke-linecap="square" stroke-linejoin="arcs"
+                        aria-hidden="true" class="icon-theme icon-theme-stroke icon-core-chevron-right"
+                        viewBox="0 0 24 24">
+                        <path d="m9 18 6-6-6-6"></path>
+                      </svg>
+                    </p>
+
+                    <input type="checkbox" name="accordion-a62b883a-f61e-413c-949b-e7aa0cb41e77-3"
+                      id="accordion-a62b883a-f61e-413c-949b-e7aa0cb41e77-3-checkbox" class="no-js no-js-checkbox">
+
+                    <label for="accordion-a62b883a-f61e-413c-949b-e7aa0cb41e77-3-checkbox"
+                      class="footer__title footer__accordion__head no-js">
+                      VISIT US
+                      <svg xmlns="http://www.w3.org/2000/svg" stroke-linecap="square" stroke-linejoin="arcs"
+                        aria-hidden="true" class="icon-theme icon-theme-stroke icon-core-chevron-right"
+                        viewBox="0 0 24 24">
+                        <path d="m9 18 6-6-6-6"></path>
+                      </svg>
+                    </label>
+
+                    <div class="footer__column footer__accordion__body no-js-accordion" data-accordion-body=""
+                      data-accordion-body-mobile="" id="accordion-a62b883a-f61e-413c-949b-e7aa0cb41e77-3">
+
+                      <div class="rte body-size-4">
+                        <p><strong>Bakes Thao Dien</strong><br>Bakery, Patisserie<br>16 Thao Dien, District 2,
+                          HCMC<br><br><strong>Bakes Turtle Lake</strong><br>Bakery, Patisserie<br>47B Tran Cao Van,
+                          District 3, HCMC</p>
+                        <p><strong>Bakes Phu My Hung</strong><br>Bakery, Patisserie<br>169 Nguyen Duc Canh, District 7,
+                          HCMC</p>
+                        <p></p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+
+  </div>
+  <div id="banhngot-section-sections--19689178431678__subfooter"
+    class="banhngot-section banhngot-section-group-group-footer">
+    <section class="subfooter" data-section-id="sections--19689178431678__subfooter" data-section-type="footer"
+      style="--PT: 36px; --PB: 36px;">
+      <div class="section-padding wrapper--full">
+
+        <div class="subfooter__items subfooter__items--1">
+          <div class="subfooter__item subfooter__item--selects">
+            <form method="post" action="#" id="localization-form-footer" accept-charset="UTF-8" class="popout--footer"
+              enctype="multipart/form-data"><input type="hidden" name="form_type" value="localization"><input
+                type="hidden" name="utf8" value="✓"><input type="hidden" name="_method" value="put"><input type="hidden"
+                name="return_to" value="/products/teddy-bear-chou">
+              <div class="subfooter__select subfooter__select--locale js">
+                <h2 class="visually-hidden" id="lang-heading-localization-form-footer">
+                  Ngôn ngữ
+                </h2>
+
+                <popout-select>
+                  <div class="popout" data-popout="">
+                    <button type="button" class="popout__toggle js" aria-expanded="false"
+                      aria-controls="lang-list-localization-form-footer"
+                      aria-describedby="lang-heading-localization-form-footer" data-popout-toggle="">
+                      Tiếng Việt
+                      <svg xmlns="http://www.w3.org/2000/svg" stroke-linecap="square" stroke-linejoin="arcs"
+                        aria-hidden="true" class="icon-theme icon-theme-stroke icon-core-chevron-down"
+                        viewBox="0 0 24 24">
+                        <path d="m6 9 6 6 6-6"></path>
+                      </svg></button>
+
+                    <input type="checkbox" name="lang-list-toggle"
+                      id="lang-list-toggle-localization-form-footer-checkbox" class="no-js no-js-checkbox">
+
+                    <label for="lang-list-toggle-localization-form-footer-checkbox" class="popout__toggle no-js">
+                      Tiếng Việt
+                      <svg xmlns="http://www.w3.org/2000/svg" stroke-linecap="square" stroke-linejoin="arcs"
+                        aria-hidden="true" class="icon-theme icon-theme-stroke icon-core-chevron-down"
+                        viewBox="0 0 24 24">
+                        <path d="m6 9 6 6 6-6"></path>
+                      </svg></label>
+
+                    <ul id="lang-list-localization-form-footer" class="popout-list no-js-dropdown" data-popout-list=""
+                      data-scroll-lock-scrollable="">
+
+                      <li class="popout-list__item popout-list__item--current">
+                        <a class="popout-list__option" href="index.html" lang="vi" aria-current="true" data-value="vi"
+                          data-popout-option="">
+                          <span>Tiếng Việt</span>
+                        </a>
+                      </li>
+                      <li class="popout-list__item ">
+                        <a class="popout-list__option" href="index.html" lang="en" data-value="en"
+                          data-popout-option="">
+                          <span>English</span>
+                        </a>
+                      </li>
+                    </ul>
+
+                    <input type="hidden" name="language_code" id="LocaleSelector-localization-form-footer" value="vi"
+                      data-popout-input="">
+                  </div>
+                </popout-select>
+              </div>
+            </form><noscript>
+              <form method="post" action="#" id="localization-form-footer-noscript" accept-charset="UTF-8"
+                class="locale-footer-nojs" enctype="multipart/form-data"><input type="hidden" name="form_type"
+                  value="localization" /><input type="hidden" name="utf8" value="✓" /><input type="hidden"
+                  name="_method" value="put" /><input type="hidden" name="return_to"
+                  value="/products/teddy-bear-chou" />
+                <h2 class="visually-hidden" id="localization-form-footer-noscript-locale-heading">
+                  Ngôn ngữ
+                </h2>
+                <select name="locale_code" aria-labelledby="localization-form-footer-noscript-locale-heading">
+                  <option value="vi" lang="vi" selected>
+                    Tiếng việt
+                  </option>
+                  <option value="en" lang="en">
+                    English
+                  </option>
+                </select><button class="btn btn--primary btn--full">Update</button>
+              </form>
+            </noscript>
+          </div>
+
+          <div class="subfooter__item subfooter__item--copyright">
+            <span class="subfooter__copyright"> � <a href="../index.html" title="">BAKES SAIGON</a> 2025 </span>
+
+            <span class="subfooter__copyright"><a href="#">Gửi lời nhắn đến Bakes</a></span>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="search--popdown">
+    <style main="">
+      :root {
+        /* ================ Layout Variables (Biến bố cục) ================ */
+        /* Quy định khung sườn và khoảng cách của trang web */
+
+        --LAYOUT-WIDTH: 1200px;
+        /* Chiều rộng tối đa của nội dung hiển thị */
+        --LAYOUT-GUTTER: 20px;
+        /* Khoảng cách đệm chuẩn giữa các cột/phần tử nội bộ */
+        --LAYOUT-GUTTER-OFFSET: -20px;
+        /* Giá trị bù trừ âm để triệt tiêu lề khi cần căn lề sát mép */
+        --NAV-GUTTER: 15px;
+        /* Khoảng cách giữa các mục menu trên thanh điều hướng */
+        --LAYOUT-OUTER: 36px;
+        /* Khoảng cách từ mép màn hình vào đến nội dung chính (lề ngoài) */
+
+        /* ================ Product video (Video sản phẩm) ================ */
+
+        --COLOR-VIDEO-BG: #f2f2f2;
+        /* Màu nền của khu vực chứa video sản phẩm */
+
+
+        /* ================ Color Variables (Hệ thống màu sắc) ================ */
+        /* Thiết lập các tông màu thương hiệu sử dụng trên toàn trang */
+
+        /* === Backgrounds (Màu nền) ===*/
+        --COLOR-BG: #ffffff;
+        /* Màu nền trắng chủ đạo của website */
+        --COLOR-BG-ACCENT: #fcfaf7;
+        /* Màu nền phụ (trắng kem nhạt) để phân tách các khối nội dung */
+
+        /* === Text colors (Màu chữ) ===*/
+        --COLOR-TEXT-DARK: #af2d15;
+        /* Màu chữ đậm/tối (tông đỏ nâu đậm) */
+        --COLOR-TEXT: #da5036;
+        /* Màu chữ chính hiển thị nội dung (tông cam gạch) */
+        --COLOR-TEXT-LIGHT: #e58572;
+        /* Màu chữ nhạt cho các thông tin phụ hoặc mô tả nhỏ */
+
+        /* === Bright color (Màu sắc rực rỡ/Màu thương hiệu chính) ===*/
+        --COLOR-PRIMARY: #da5036;
+        /* Màu sắc chủ đạo dùng cho nút bấm, liên kết chính */
+        --COLOR-PRIMARY-HOVER: #b42a10;
+        /* Màu khi người dùng di chuột (hover) vào thành phần chính */
+        --COLOR-PRIMARY-FADE: rgba(218, 80, 54, 0.05);
+        /* Màu chủ đạo với độ trong suốt cực thấp (5%) */
+        --COLOR-PRIMARY-FADE-HOVER: rgba(218, 80, 54, 0.1);
+        /* Màu chủ đạo độ trong suốt 10% khi hover */
+        --COLOR-PRIMARY-OPPOSITE: #ffffff;
+        /* Màu tương phản hiển thị trên nền màu chính (chữ trắng trên nền cam) */
+
+        /* === Secondary/link Color (Màu phụ và liên kết) ===*/
+        --COLOR-SECONDARY: #f3f2ec;
+        /* Màu sắc phụ (tông màu kem/be) */
+        --COLOR-SECONDARY-HOVER: #dcd9b6;
+        /* Màu sắc phụ khi di chuột qua */
+        --COLOR-SECONDARY-FADE: rgba(243, 242, 236, 0.05);
+        /* Màu phụ độ trong suốt 5% */
+        --COLOR-SECONDARY-FADE-HOVER: rgba(243, 242, 236, 0.1);
+        /* Màu phụ độ trong suốt 10% khi hover */
+        --COLOR-SECONDARY-OPPOSITE: #000000;
+        /* Màu tương phản hiển thị trên nền màu phụ (chữ đen trên nền kem) */
+
+        /* === Shades (Các sắc độ màu cam gạch) ===*/
+        /* Tập hợp các biến màu cam với các mức độ trong suốt khác nhau từ 5% đến 95% */
+        --COLOR-A5: rgba(218, 80, 54, 0.05);
+        --COLOR-A10: rgba(218, 80, 54, 0.1);
+        --COLOR-A20: rgba(218, 80, 54, 0.2);
+        --COLOR-A35: rgba(218, 80, 54, 0.35);
+        --COLOR-A50: rgba(218, 80, 54, 0.5);
+        --COLOR-A80: rgba(218, 80, 54, 0.8);
+        --COLOR-A90: rgba(218, 80, 54, 0.9);
+        --COLOR-A95: rgba(218, 80, 54, 0.95);
+
+
+        /* ================ Inverted Color Variables (Biến màu đảo ngược) ================ */
+        /* Sử dụng khi phần tử có nền tối (ví dụ: footer hoặc các banner màu sẫm) */
+
+        --INVERSE-BG: #191008;
+        /* Màu nền đảo ngược chính (tông nâu đen gỗ) */
+        --INVERSE-BG-ACCENT: #191008;
+        /* Màu nền nhấn đảo ngược */
+
+        /* === Text colors (Màu chữ trên nền tối) ===*/
+        --INVERSE-TEXT-DARK: #ffffff;
+        /* Màu chữ tối nhất (trong chế độ này là màu trắng) */
+        --INVERSE-TEXT: #FFFFFF;
+        /* Màu chữ chính (Trắng) */
+        --INVERSE-TEXT-LIGHT: #bab7b5;
+        /* Màu chữ nhạt/phụ trên nền tối (Xám nhạt) */
+
+        /* === Bright color (Màu sắc rực rỡ/Màu chính ở chế độ đảo ngược) ===*/
+        --INVERSE-PRIMARY: #da5036;
+        /* Màu chủ đạo khi hiển thị trên nền tối (Cam gạch) */
+        --INVERSE-PRIMARY-HOVER: #b42a10;
+        /* Màu chủ đạo khi di chuột (hover) trong chế độ đảo ngược */
+        --INVERSE-PRIMARY-FADE: rgba(218, 80, 54, 0.05);
+        /* Màu chủ đạo mờ 5% */
+        --INVERSE-PRIMARY-FADE-HOVER: rgba(218, 80, 54, 0.1);
+        /* Màu chủ đạo mờ 10% khi hover */
+        --INVERSE-PRIMARY-OPPOSITE: #ffffff;
+        /* Màu tương phản trên nền màu chính đảo ngược (Trắng) */
+
+
+        /* === Second Color (Màu phụ ở chế độ đảo ngược) ===*/
+        --INVERSE-SECONDARY: #da5036;
+        /* Màu phụ ở chế độ đảo ngược */
+        --INVERSE-SECONDARY-HOVER: #b42a10;
+        /* Màu phụ khi di chuột qua */
+        --INVERSE-SECONDARY-FADE: rgba(218, 80, 54, 0.05);
+        --INVERSE-SECONDARY-FADE-HOVER: rgba(218, 80, 54, 0.1);
+        --INVERSE-SECONDARY-OPPOSITE: #ffffff;
+
+
+        /* === Shades (Các sắc độ trắng trên nền tối) ===*/
+        /* Tập hợp các biến màu trắng với độ trong suốt khác nhau để tạo lớp phủ hoặc đường kẻ viền */
+        --INVERSE-A5: rgba(255, 255, 255, 0.05);
+        /* Trắng mờ 5% */
+        --INVERSE-A10: rgba(255, 255, 255, 0.1);
+        /* Trắng mờ 10% */
+        --INVERSE-A20: rgba(255, 255, 255, 0.2);
+        /* Trắng mờ 20% */
+        --INVERSE-A35: rgba(255, 255, 255, 0.3);
+        /* Trắng mờ 30% */
+        --INVERSE-A80: rgba(255, 255, 255, 0.8);
+        /* Trắng mờ 80% */
+        --INVERSE-A90: rgba(255, 255, 255, 0.9);
+        /* Trắng mờ 90% */
+        --INVERSE-A95: rgba(255, 255, 255, 0.95);
+        /* Trắng mờ 95% */
+
+
+        /* ================ Bright Color Variables (Biến màu sắc rực rỡ) ================ */
+        /* Thường dùng cho các chương trình khuyến mãi hoặc các khối nội dung cần sự chú ý cao */
+
+        --BRIGHT-BG: #FFF9D9;
+        /* Màu nền rực rỡ (Vàng nhạt) */
+        --BRIGHT-BG-ACCENT: #FFF333;
+        /* Màu nền nhấn rực rỡ (Vàng tươi) */
+
+        /* === Text colors (Màu chữ trong khối rực rỡ) ===*/
+        --BRIGHT-TEXT-DARK: #eeaea2;
+        /* Màu chữ tối */
+        --BRIGHT-TEXT: #da5036;
+        /* Màu chữ chính (Cam gạch) */
+        --BRIGHT-TEXT-LIGHT: #e58367;
+        /* Màu chữ nhạt */
+
+        /* === Bright color (Màu chủ đạo trong khối rực rỡ) ===*/
+        --BRIGHT-PRIMARY: #EFBD1E;
+        /* Màu chính (Vàng nghệ) */
+        --BRIGHT-PRIMARY-HOVER: #c19200;
+        /* Màu khi di chuột qua */
+        --BRIGHT-PRIMARY-FADE: rgba(239, 189, 30, 0.05);
+        /* Màu chính mờ 5% */
+        --BRIGHT-PRIMARY-FADE-HOVER: rgba(239, 189, 30, 0.1);
+        /* Màu chính mờ 10% khi hover */
+        --BRIGHT-PRIMARY-OPPOSITE: #000000;
+        /* Màu tương phản (Đen) */
+
+
+        /* === Second Color (Màu phụ trong khối rực rỡ) ===*/
+        --BRIGHT-SECONDARY: #E7B000;
+        /* Màu phụ */
+        --BRIGHT-SECONDARY-HOVER: #9b7600;
+        --BRIGHT-SECONDARY-FADE: rgba(231, 176, 0, 0.05);
+        --BRIGHT-SECONDARY-FADE-HOVER: rgba(231, 176, 0, 0.1);
+        --BRIGHT-SECONDARY-OPPOSITE: #000000;
+
+
+        /* === Shades (Các sắc độ màu cam trong khối rực rỡ) ===*/
+        --BRIGHT-A5: rgba(218, 80, 54, 0.05);
+        --BRIGHT-A10: rgba(218, 80, 54, 0.1);
+        --BRIGHT-A20: rgba(218, 80, 54, 0.2);
+        --BRIGHT-A35: rgba(218, 80, 54, 0.3);
+        --BRIGHT-A80: rgba(218, 80, 54, 0.8);
+        --BRIGHT-A90: rgba(218, 80, 54, 0.9);
+        --BRIGHT-A95: rgba(218, 80, 54, 0.95);
+
+
+        /* === Account Bar (Thanh thông báo đầu trang) ===*/
+        --COLOR-ANNOUNCEMENT-BG: #da5036;
+        /* Màu nền thanh thông báo (Cam gạch) */
+        --COLOR-ANNOUNCEMENT-TEXT: #f3f2ec;
+        /* Màu chữ thanh thông báo (Kem nhạt) */
+
+        /* === Nav and dropdown link background (Thanh điều hướng và Menu thả xuống) ===*/
+        --COLOR-NAV: #ffffff;
+        /* Màu nền Menu (Trắng) */
+        --COLOR-NAV-TEXT: #da5036;
+        /* Màu chữ Menu chính */
+        --COLOR-NAV-TEXT-DARK: #af2d15;
+        /* Màu chữ Menu khi nhấn mạnh */
+        --COLOR-NAV-TEXT-LIGHT: #e58572;
+        /* Màu chữ Menu nhạt */
+        --COLOR-NAV-BORDER: #f3f2ec;
+        /* Màu đường kẻ viền Menu */
+        --COLOR-NAV-A10: rgba(218, 80, 54, 0.1);
+        /* Độ trong suốt màu Nav 10% */
+        --COLOR-NAV-A50: rgba(218, 80, 54, 0.5);
+        /* Độ trong suốt màu Nav 50% */
+        --COLOR-HIGHLIGHT-LINK: #da5036;
+        /* Màu sắc làm nổi bật liên kết */
+
+        /* === Site Footer (Chân trang chính) ===*/
+        --COLOR-FOOTER-BG: #f3f2ec;
+        /* Màu nền chân trang */
+        --COLOR-FOOTER-TEXT: #191008;
+        /* Màu chữ chân trang (Nâu đen) */
+        --COLOR-FOOTER-A5: rgba(25, 16, 8, 0.05);
+        /* Các sắc độ trong suốt của màu chữ chân trang */
+        --COLOR-FOOTER-A15: rgba(25, 16, 8, 0.15);
+        --COLOR-FOOTER-A90: rgba(25, 16, 8, 0.9);
+
+        /* === Sub-Footer (Phần chân trang phụ/bản quyền) ===*/
+        --COLOR-SUB-FOOTER-BG: #f0f0f0;
+        /* Màu nền chân trang phụ */
+        --COLOR-SUB-FOOTER-TEXT: #191008;
+        /* Màu chữ chân trang phụ */
+        --COLOR-SUB-FOOTER-A5: rgba(25, 16, 8, 0.05);
+        --COLOR-SUB-FOOTER-A15: rgba(25, 16, 8, 0.15);
+        --COLOR-SUB-FOOTER-A90: rgba(25, 16, 8, 0.9);
+
+        /* === Products (Cấu hình sản phẩm) ===*/
+        --PRODUCT-GRID-ASPECT-RATIO: 90.0%;
+        /* Tỷ lệ khung hình của ảnh sản phẩm trong lưới (Chiều cao bằng 90% chiều rộng) */
+
+        /* === Product badges (Nhãn sản phẩm như: New, Sale, Signature) ===*/
+        --COLOR-BADGE: #FFFFFF;
+        /* Màu nền của nhãn */
+        --COLOR-BADGE-TEXT: #545454;
+        /* Màu chữ của nhãn */
+        --COLOR-BADGE-TEXT-DARK: #322929;
+        /* Màu chữ nhãn tông tối */
+        --COLOR-BADGE-TEXT-HOVER: #7a7a7a;
+        /* Màu chữ nhãn khi di chuột qua */
+        --COLOR-BADGE-HAIRLINE: #f6f6f6;
+        /* Màu đường viền mảnh của nhãn */
+
+        /* === Product item slider (Thanh trượt ảnh sản phẩm) ===*/
+        --COLOR-PRODUCT-SLIDER: #FFFFFF;
+        /* Màu chính của bộ trượt */
+        --COLOR-PRODUCT-SLIDER-OPPOSITE: rgba(13, 13, 13, 0.06);
+        /* Màu tương phản nhẹ của bộ trượt */
+
+        /* === Disabled form colors (Màu sắc khi các ô nhập/nút bị vô hiệu hóa) ===*/
+        --COLOR-DISABLED-BG: #fbeeeb;
+        /* Màu nền khi bị vô hiệu hóa (tông hồng nhạt) */
+        --COLOR-DISABLED-TEXT: #f2c2b9;
+        /* Màu chữ khi bị vô hiệu hóa */
+
+        --INVERSE-DISABLED-BG: #302821;
+        /* Màu nền vô hiệu hóa cho chế độ nền tối */
+        --INVERSE-DISABLED-TEXT: #6a645e;
+        /* Màu chữ vô hiệu hóa cho chế độ nền tối */
+
+
+        /* === Tailwind RGBA Palette (Bảng màu RGBA định dạng số nguyên) ===*/
+        /* Sử dụng để kết hợp với các mức độ trong suốt (opacity) trong CSS/Tailwind */
+
+        /* Chế độ mặc định (Canvas trắng) */
+        --RGB-CANVAS: 255 255 255;
+        /* Màu nền trang */
+        --RGB-CONTENT: 218 80 54;
+        /* Màu nội dung chính */
+        --RGB-PRIMARY: 218 80 54;
+        /* Màu chủ đạo */
+        --RGB-SECONDARY: 243 242 236;
+        /* Màu phụ */
+
+        /* Chế độ tối (Dark Canvas) */
+        --RGB-DARK-CANVAS: 25 16 8;
+        /* Màu nền tối */
+        --RGB-DARK-CONTENT: 255 255 255;
+        /* Màu chữ/nội dung sáng */
+        --RGB-DARK-PRIMARY: 218 80 54;
+        /* Màu chủ đạo trong nền tối */
+        --RGB-DARK-SECONDARY: 218 80 54;
+        /* Màu phụ trong nền tối */
+
+        /* Chế độ rực rỡ (Bright Canvas) */
+        --RGB-BRIGHT-CANVAS: 255 249 217;
+        /* Màu nền vàng nhạt */
+        --RGB-BRIGHT-CONTENT: 218 80 54;
+        /* Màu nội dung */
+        --RGB-BRIGHT-PRIMARY: 239 189 30;
+        /* Màu chủ đạo vàng nghệ */
+        --RGB-BRIGHT-SECONDARY: 231 176 0;
+        /* Màu phụ vàng tươi */
+
+        /* Màu tương phản (Contrast) - Dùng cho chữ hiển thị trên nền màu Primary/Secondary */
+        --RGB-PRIMARY-CONTRAST: 255 255 255;
+        /* Trắng */
+        --RGB-SECONDARY-CONTRAST: 0 0 0;
+        /* Đen */
+
+        --RGB-DARK-PRIMARY-CONTRAST: 255 255 255;
+        --RGB-DARK-SECONDARY-CONTRAST: 255 255 255;
+
+        --RGB-BRIGHT-PRIMARY-CONTRAST: 0 0 0;
+        --RGB-BRIGHT-SECONDARY-CONTRAST: 0 0 0;
+
+
+        /* === Button Radius (Độ bo góc của nút bấm) === */
+        --BUTTON-RADIUS: 0px;
+        /* 0px nghĩa là nút bấm vuông vức, không bo góc */
+
+
+        /* === Icon Stroke Width (Độ dày nét vẽ của biểu tượng) === */
+        --ICON-STROKE-WIDTH: 2px;
+        /* Độ dày nét vẽ cho toàn bộ hệ thống icon */
+
+
+        /* ================ Typography (Hệ thống kiểu chữ) ================ */
+        /* Quy định phông chữ, độ dày và định dạng chữ trên toàn bộ website */
+
+        /* --- Phông chữ nội dung chính (Body) --- */
+        --FONT-STACK-BODY: Poppins, sans-serif;
+        /* Bộ phông chữ sử dụng cho các đoạn văn bản chính */
+        --FONT-STYLE-BODY: normal;
+        /* Kiểu chữ (thường/in nghiêng) */
+        --FONT-WEIGHT-BODY: 400;
+        /* Độ dày chữ mặc định */
+        --FONT-WEIGHT-BODY-BOLD: 500;
+        /* Độ dày chữ khi được in đậm */
+        --FONT-ADJUST-BODY: 1.0;
+        /* Hệ số điều chỉnh kích thước phông chữ */
+
+        --FONT-BODY-TRANSFORM: none;
+        /* Định dạng chuyển đổi chữ (viết hoa/thường) */
+        --FONT-BODY-LETTER-SPACING: normal;
+        /* Khoảng cách giữa các chữ cái mặc định */
+
+
+        /* --- Phông chữ tiêu đề (Heading) --- */
+        --FONT-STACK-HEADING: "Tenor Sans", sans-serif;
+        /* Phông chữ dành riêng cho các tiêu đề (H1, H2,...) */
+        --FONT-STYLE-HEADING: normal;
+        --FONT-WEIGHT-HEADING: 400;
+        --FONT-WEIGHT-HEADING-BOLD: 700;
+        --FONT-ADJUST-HEADING: 1.0;
+
+        --FONT-HEADING-TRANSFORM: none;
+        --FONT-HEADING-LETTER-SPACING: normal;
+
+
+        /* --- Phông chữ nhấn mạnh (Accent) --- */
+        --FONT-STACK-ACCENT: Poppins, sans-serif;
+        --FONT-STYLE-ACCENT: normal;
+        --FONT-WEIGHT-ACCENT: 400;
+        --FONT-WEIGHT-ACCENT-BOLD: 500;
+        --FONT-ADJUST-ACCENT: 1.0;
+
+        --FONT-ACCENT-TRANSFORM: uppercase;
+        /* Luôn hiển thị chữ in HOA cho các phần nhấn mạnh */
+        --FONT-ACCENT-LETTER-SPACING: 0.09em;
+        /* Khoảng cách giữa các chữ cái rộng hơn (0.09em) */
+
+
+        /* --- Kiểu chữ thanh điều hướng (Navigation) --- */
+        --TYPE-STACK-NAV: Poppins, sans-serif;
+        /* Phông chữ cho các mục trên Menu */
+        --TYPE-STYLE-NAV: normal;
+        --TYPE-ADJUST-NAV: 1.0;
+        --TYPE-WEIGHT-NAV: 400;
+
+        --FONT-NAV-TRANSFORM: uppercase;
+        /* Viết HOA toàn bộ các mục menu điều hướng */
+        --FONT-NAV-LETTER-SPACING: 0.09em;
+        /* Khoảng cách chữ thưa tạo cảm giác sang trọng */
+
+
+        /* --- Kiểu chữ cho nút bấm (Button) --- */
+        --TYPE-STACK-BUTTON: Poppins, sans-serif;
+        /* Phông chữ hiển thị trên các nút bấm */
+        --TYPE-STYLE-BUTTON: normal;
+        --TYPE-ADJUST-BUTTON: 1.0;
+        --TYPE-WEIGHT-BUTTON: 500;
+        /* Độ dày chữ trên nút (hơi đậm hơn chữ body) */
+
+        --FONT-BUTTON-TRANSFORM: uppercase;
+        /* Viết HOA toàn bộ chữ trên nút bấm */
+        --FONT-BUTTON-LETTER-SPACING: 0.09em;
+
+
+        /* --- Kiểu chữ tiêu đề phụ/nhỏ (Kicker) --- */
+        /* Thường dùng cho các nhãn nhỏ nằm phía trên tiêu đề chính */
+        --TYPE-STACK-KICKER: Poppins, sans-serif;
+        --TYPE-STYLE-KICKER: normal;
+        --TYPE-ADJUST-KICKER: 1.0;
+        --TYPE-WEIGHT-KICKER: 500;
+
+        --FONT-KICKER-TRANSFORM: uppercase;
+        /* Viết HOA toàn bộ tiêu đề phụ */
+        --FONT-KICKER-LETTER-SPACING: 0.09em;
+
+
+
+        /* Đường dẫn đến biểu tượng mũi tên cho các ô chọn (select box) */
+        --ICO-SELECT: url('images/ico-select.svg');
+
+
+        /* ================ Photo correction (Hiệu chỉnh hình ảnh) ================ */
+        /* Thiết lập mức độ hiệu chỉnh độ sáng hoặc tương phản cho ảnh */
+        --PHOTO-CORRECTION: 100%;
+
+
+
+      }
+
+
+      /* ================ Typography (Hệ thống kích thước chữ) ================ */
+      /* Sử dụng nguyên lý Type Scale để tạo sự cân đối về thị giác */
+      /* Tham khảo từ: type-scale.com */
+
+      /* --- Cấu hình cho thiết bị di động (Mobile) --- */
+      /* Tỷ lệ 1.16 với kích thước cơ sở (base) là 13px */
+      :root {
+        --font-1: 10px;
+        /* Kích thước cực nhỏ */
+        --font-2: 11.3px;
+        --font-3: 12px;
+        --font-4: 13px;
+        /* Kích thước chữ nội dung chuẩn trên mobile */
+        --font-5: 15.5px;
+        --font-6: 17px;
+        --font-7: 20px;
+        --font-8: 23.5px;
+        --font-9: 27px;
+        --font-10: 32px;
+        /* Tiêu đề cấp độ vừa */
+        --font-11: 37px;
+        --font-12: 43px;
+        --font-13: 49px;
+        --font-14: 57px;
+        --font-15: 67px;
+        /* Tiêu đề cực lớn */
+      }
+
+      /* --- Cấu hình cho máy tính bảng (Tablet) --- */
+      /* Màn hình từ 480px đến 1099px */
+      /* Tỷ lệ 1.175 với kích thước cơ sở là 13.5px */
+      @media only screen and (min-width: 480px) and (max-width: 1099px) {
+        :root {
+          --font-1: 10px;
+          --font-2: 11.5px;
+          --font-3: 12.5px;
+          --font-4: 13.5px;
+          --font-5: 16px;
+          --font-6: 18px;
+          --font-7: 21px;
+          --font-8: 25px;
+          --font-9: 29px;
+          --font-10: 34px;
+          --font-11: 40px;
+          --font-12: 47px;
+          --font-13: 56px;
+          --font-14: 65px;
+          --font-15: 77px;
+        }
+      }
+
+      /* --- Cấu hình cho máy tính để bàn (Desktop) --- */
+      /* Màn hình từ 1100px trở lên */
+      /* Tỷ lệ 1.22 với kích thước cơ sở là 14.5px */
+      @media only screen and (min-width: 1100px) {
+        :root {
+          --font-1: 10px;
+          --font-2: 11.5px;
+          --font-3: 13px;
+          --font-4: 14.5px;
+          --font-5: 17.5px;
+          --font-6: 22px;
+          --font-7: 26px;
+          --font-8: 32px;
+          --font-9: 39px;
+          --font-10: 48px;
+          --font-11: 58px;
+          --font-12: 71px;
+          --font-13: 87px;
+          --font-14: 106px;
+          --font-15: 129px;
+        }
+      }
+    </style>
+    </body>
+
+</html>

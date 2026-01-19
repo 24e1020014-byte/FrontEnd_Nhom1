@@ -1,0 +1,132 @@
+/* ======================================================
+   CSS RIÊNG CHO TRANG ĐĂNG NHẬP / ĐĂNG KÝ
+   ====================================================== */
+
+/* Khung bao ngoài (Nền màu be giống footer) */
+.auth-wrapper {
+    background-color: #f9f5f0; 
+    min-height: 80vh; 
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; 
+    padding-top: 80px;
+    padding-bottom: 80px;
+}
+
+.auth-container {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 480px; 
+    padding: 50px 40px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.02); 
+}
+
+.auth-title {
+    font-family: 'Jost', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #5d3324;
+    margin-bottom: 30px;
+}
+
+.auth-desc {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.form-group { margin-bottom: 15px; text-align: left; }
+
+.auth-input {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #e5e5e5; 
+    font-family: 'Jost', sans-serif;
+    font-size: 14px;
+    color: #333;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+/* Viền đậm khi click vào */
+.auth-input:focus {
+    border-color: #000 !important;
+    border-width: 1px;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 14px 0;
+    background-color: #ffffff; 
+    border: 1px solid #d34b2c; 
+    color: #d34b2c; 
+    font-family: 'Jost', sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: 600;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-top: 15px;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+}
+
+/* Hover nút: Nền đỏ mận đậm hơn */
+.btn-submit:hover {
+    background-color: #9c281e; /* Đỏ mận đậm */
+    color: #ffffff;
+    border-color: #9c281e;
+}
+
+.auth-actions {
+    font-family: 'Jost', sans-serif;
+    font-size: 13px;
+    color: #5d3324;
+    letter-spacing: 1px;
+    margin-top: 10px;
+}
+
+.link-text {
+    color: #5d3324;
+    text-decoration: none;
+    cursor: pointer;
+    border-bottom: 1px solid transparent; 
+    transition: border-color 0.3s ease;
+    display: inline-block;
+    padding-bottom: 2px;
+}
+
+/* Hover link: Gạch chân */
+.link-text:hover {
+    border-bottom: 1px solid #5d3324;
+}
+
+/* hCaptcha */
+.hcaptcha-note {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 12px;
+    color: #999; 
+    font-style: italic; /* In nghiêng */
+    line-height: 1.5;
+    margin-top: 30px;
+    border-top: 1px solid #eee; 
+    padding-top: 20px;
+}
+
+.hcaptcha-note a {
+    color: #5d3324; 
+    font-weight: 500;
+    text-decoration: none;
+    font-style: normal;
+}
+
+.hcaptcha-note a:hover {
+    text-decoration: underline;
+}
+
+.hidden { display: none !important; }
